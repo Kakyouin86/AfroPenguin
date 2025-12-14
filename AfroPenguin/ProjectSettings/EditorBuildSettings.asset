@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Osaka Studios.unity
+    guid: a49e33b2464f1bd4f912de45f3b88267
+  - enabled: 1
     path: Assets/Scenes/Menu.unity
     guid: d1a17835f9808804984fe57764e35809
   - enabled: 1
