@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45fb4764f558f464f9c523b1894c0cb5, type: 3}
+  m_Name: AfroPenguinSettings
+  m_EditorClassIdentifier: 
+  socialIcons: 1
+  socialIconRow:
+    icons:
+    - network: 1
+      state: 1
+      link: https://osakastudios.itch.io/
+    - network: 2
+      state: 1
+      link: https://www.instagram.com/leomonge1986/
+    - network: 3
+      state: 1
+      link: https://www.youtube.com/@leomonge2626
+    - network: 4
+      state: 1
+      link: 
+    - network: 5
+      state: 1
+      link: 
+    - network: 6
+      state: 1
+      link: 
+    position: {x: 0, y: 0}
+    spacing: 31.7
+    size: 1
