@@ -30,5 +30,16 @@ public static class SharedToolsProject
     public static bool BeforeBuilds() { return true; }
     /// <summary>Runs once after the last platform (also when a build failed). This game: nothing to put back.</summary>
     public static void AfterBuilds() { }
+
+    /// <summary>(2026-12-16 #SOCIAL-LIVE1) SocialIconsPreview: the row of icons of the settings asset; null = hidden.</summary>
+    public static SocialIconsSettings SocialIconsShown() => AfroPenguinSettings.SocialRow;
+    /// <summary>SocialIconsPreview: start of the name of an icon that is never moved ("" = none).</summary>
+    public const string SocialIconThatStays = "";
+    /// <summary>SocialIconsPreview: the social icons of the open scenes (one object per icon).</summary>
+    public static System.Collections.Generic.IEnumerable<UnityEngine.GameObject> SocialIcons()
+    {
+        foreach (MenuSocialLink icon in UnityEngine.Resources.FindObjectsOfTypeAll<MenuSocialLink>())
+            if (icon.gameObject.scene.IsValid()) yield return icon.gameObject;
+    }
 }
 #endif

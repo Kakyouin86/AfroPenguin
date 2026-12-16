@@ -15,7 +15,7 @@ Mac users: if macOS says the app "is damaged" or "can't be opened":
 - xattr -cr removes the "downloaded from the internet" mark that blocks it.
 - chmod gives the game permission to run (zips made on Windows lose it).
 - codesign signs the app locally (needed on Apple Silicon Macs, M1 and newer).
-- The * means "any .app in this folder", so you don't have to type the name. If you do type it, put a \ before each space and parenthesis: AfroPenguin\ v2.0\ \(Mac\).app
+- The * means "any .app in this folder", so you don't have to type the name. If you do type it, put a \ before each space and parenthesis: AfroPenguin\ v3.0\ \(Mac\).app
 - Without Terminal: try to open it once, then go to System Settings > Privacy & Security and click "Open Anyway".
 
 ------------------------
@@ -33,5 +33,5 @@ Usuarios de Mac: si macOS dice que la app "está dañada" o que "no se puede abr
 - xattr -cr le saca la marca de "descargado de internet" que la bloquea.
 - chmod le da permiso al juego para ejecutarse (los zips hechos en Windows lo pierden).
 - codesign firma la app en tu Mac (hace falta en las Mac con Apple Silicon, de la M1 en adelante).
-- El * quiere decir "cualquier .app de esta carpeta", así que no hace falta escribir el nombre. Si lo escribís, poné una \ antes de cada espacio y de cada paréntesis: AfroPenguin\ v2.0\ \(Mac\).app
+- El * quiere decir "cualquier .app de esta carpeta", así que no hace falta escribir el nombre. Si lo escribís, poné una \ antes de cada espacio y de cada paréntesis: AfroPenguin\ v3.0\ \(Mac\).app
 - Sin Terminal: intentá abrirla una vez y después andá a Configuración del Sistema > Privacidad y seguridad y tocá "Abrir de todos modos".
