@@ -1,0 +1,37 @@
+Updated 2026-12-01 from the old Mac note (Leo asked if it is still valid). Valid on current macOS, with three corrections: cd to the folder that CONTAINS the .app, the backslash does not "mean" a space (it protects it), and on Apple Silicon a third command (codesign) is often needed for builds made on Windows. Not on any itch page right now; paste it where needed.
+
+------------------------
+
+Mac users: if macOS says the app "is damaged" or "can't be opened":
+
+1. Open Terminal.
+2. Go to the folder that contains the .app (type cd, a space, and drag the folder into the Terminal window, then press Enter).
+3. Run these commands, one per line:
+   xattr -cr *.app
+   chmod -R a+xr *.app
+   codesign --force --deep --sign - *.app
+4. Double-click the app.
+
+- xattr -cr removes the "downloaded from the internet" mark that blocks it.
+- chmod gives the game permission to run (zips made on Windows lose it).
+- codesign signs the app locally (needed on Apple Silicon Macs, M1 and newer).
+- The * means "any .app in this folder", so you don't have to type the name. If you do type it, put a \ before each space and parenthesis: AfroPenguin\ v2.0\ \(Mac\).app
+- Without Terminal: try to open it once, then go to System Settings > Privacy & Security and click "Open Anyway".
+
+------------------------
+
+Usuarios de Mac: si macOS dice que la app "está dañada" o que "no se puede abrir":
+
+1. Abrí la Terminal.
+2. Andá a la carpeta donde está el .app (escribí cd, un espacio, arrastrá la carpeta a la Terminal y apretá Enter).
+3. Corré estos comandos, uno por línea:
+   xattr -cr *.app
+   chmod -R a+xr *.app
+   codesign --force --deep --sign - *.app
+4. Hacé doble clic en la app.
+
+- xattr -cr le saca la marca de "descargado de internet" que la bloquea.
+- chmod le da permiso al juego para ejecutarse (los zips hechos en Windows lo pierden).
+- codesign firma la app en tu Mac (hace falta en las Mac con Apple Silicon, de la M1 en adelante).
+- El * quiere decir "cualquier .app de esta carpeta", así que no hace falta escribir el nombre. Si lo escribís, poné una \ antes de cada espacio y de cada paréntesis: AfroPenguin\ v2.0\ \(Mac\).app
+- Sin Terminal: intentá abrirla una vez y después andá a Configuración del Sistema > Privacidad y seguridad y tocá "Abrir de todos modos".
