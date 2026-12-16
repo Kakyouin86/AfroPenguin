@@ -1,11 +1,12 @@
 # AfroPenguin: documentation
 
-Unity 2020.3.27f1. The project is at the root of the repo.
+Unity 2020.3.49f1. The project is at the root of the repo.
 
 | Document | What it is |
 |---|---|
 | [Changelog-2026-12-16.md](Changelog-2026-12-16.md) | Project at the root, fonts, marketing, build tool; what to test and how to undo |
 | [Changelog-2026-12-16b.md](Changelog-2026-12-16b.md) | Five more fonts, "(Not Used)" (#FONTS-SYNC3) |
+| [Changelog-2026-12-16c.md](Changelog-2026-12-16c.md) | Unity 2020.3.27f1 > 2020.3.49f1, the security fix (#UNITY-2020-49) |
 | [Revision-Console-Cleanup-2026-12-16.md](Revision-Console-Cleanup-2026-12-16.md) | The console cleanup (#CONSOLE-CLEAN1), file by file |
 
 ## Make a build
