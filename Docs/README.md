@@ -15,11 +15,12 @@ Unity 2020.3.49f1. The project is at the root of the repo.
 | [Changelog-2026-12-18.md](Changelog-2026-12-18.md) | Screen shape: the same 16:9 picture on every screen, black bars where it does not fit, canvases on Expand (#SCREEN-SHAPE1) |
 | [Changelog-2026-12-18b.md](Changelog-2026-12-18b.md) | Review of the revision: shots that can hit (only once the punches are turned on, see 18c), falling out of the level is a game over, cheat jump from the pause, Play's default scene (#AFRO-SHOTS2, #AFRO-FALL1, #AFRO-CHEATS2, #AFRO-SCENES2) |
 | [Changelog-2026-12-18c.md](Changelog-2026-12-18c.md) | Second review, the whole game: the punches are off in the level (since v1.0), shots ready for when they are on; duplicate mountains off; terrain drawn instanced (#AFRO-PUNCH-OFF1, #AFRO-PERF1) |
+| [Changelog-2026-12-18d.md](Changelog-2026-12-18d.md) | Scenes renamed in English (Main Menu, PreLoad, Level 01), the Osaka logo keeps its shape, web size 960 x 540; Leo's decisions (#AFRO-SCENES3, #AFRO-LOGO1, #AFRO-PROJECT1) |
 | [Revision-Screen-Shape-2026-12-18.md](Revision-Screen-Shape-2026-12-18.md) | The screen shape in detail, with before/after screenshots (`Screenshots/Screen-Shape-2026-12-18`) |
 
 ## Scenes
 
-Numbered in play order, as in the other games: `00 - Osaka Studios`, `01 - Menu`, `02 - Intro 01` to `04 - Intro 03`, `05 - Pre-Nivel 01`, `06 - Nivel 01`, `07 - Good Ending`, `08 - Bad Ending`, `09 - Super Bad Ending`. The names typed in scenes (Next Scene, Scene To Load, Scene Name) use the name WITHOUT the number ("Nivel 01"): `AfroPenguinScenes` finds the scene either way. No code loads a scene by its number.
+Numbered in play order, as in the other games: `00 - Osaka Studios`, `01 - Main Menu`, `02 - Intro 01` to `04 - Intro 03`, `05 - PreLoad`, `06 - Level 01`, `07 - Good Ending`, `08 - Bad Ending`, `09 - Super Bad Ending`. The names typed in scenes (Next Scene, Scene To Load, Scene Name) use the name WITHOUT the number ("Level 01"): `AfroPenguinScenes` finds the scene either way. No code loads a scene by its number.
 
 ## Settings
 

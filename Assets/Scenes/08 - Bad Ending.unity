@@ -283,7 +283,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e827139f9ebf71045a6722cd4f8801c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneName: Menu
+  sceneName: Main Menu
   loadSceneBtn: {fileID: 596159557}
 --- !u!114 &719361852
 MonoBehaviour:

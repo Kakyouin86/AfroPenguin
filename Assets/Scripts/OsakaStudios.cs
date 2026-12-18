@@ -26,8 +26,8 @@ public class OsakaStudios : MonoBehaviour
         NoSkip = 2,
     }
 
-    [Tooltip("Name of the scene loaded after the logo (it must be in File > Build Settings), with or without its number (\"01 - Menu\" or \"Menu\").")]
-    public string nextScene = "01 - Menu";   // (2026-12-17 #AFRO-SCENES1) was "Menu"
+    [Tooltip("Name of the scene loaded after the logo (it must be in File > Build Settings), with or without its number (\"01 - Main Menu\" or \"Main Menu\").")]
+    public string nextScene = "01 - Main Menu";   // (2026-12-18 #AFRO-SCENES3) was "Menu", then "01 - Menu"
     [Tooltip("Full-screen black UI Image used for the fade in and the fade out.")]
     public Image fadeScreen;
     [Tooltip("How fast the picture fades: alpha per second (0.25 = 4 seconds from black to clear, and back).")]

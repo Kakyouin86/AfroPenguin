@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// The music of Nivel 01: the level song, and the win and game over songs (the level song stops for them). The pause
+/// The music of Level 01: the level song, and the win and game over songs (the level song stops for them). The pause
 /// pauses the level song.
 /// (2026-12-17 #AFRO-MUSIC1) Null-safe; the read-outs say which song plays.
 /// </summary>

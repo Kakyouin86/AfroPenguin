@@ -8,7 +8,7 @@ using UnityEngine;
 public class MenuUI : MonoBehaviour
 {
     [Tooltip("The scene Play loads, with or without its number (\"Intro 01\" or \"02 - Intro 01\").")]
-    public string sceneToLoad = "Intro 01";   // (2026-12-18 #AFRO-SCENES2) as the scene has it (was "Nivel 01": a reset skipped the intros)
+    public string sceneToLoad = "Intro 01";   // (2026-12-18 #AFRO-SCENES2) as the scene has it (was "Level 01": a reset skipped the intros)
 
     private bool loading;
 

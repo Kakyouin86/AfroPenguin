@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 
 /// <summary>
-/// The penguin (Player of Nivel 01): walks and turns (arrows / W A S D), jumps (Space), punches (Fire1 / Fire2, the
+/// The penguin (Player of Level 01): walks and turns (arrows / W A S D), jumps (Space), punches (Fire1 / Fire2, the
 /// shots are Golpe / GolpeBlazer), picks up coins and notes (score), hearts (health), and dies at 0 health.
 /// (2026-12-17 #AFRO-DEATH1) The game over was checked only when the penguin touched an enemy AND its health was already
 /// at 0: Unity runs the two objects' trigger code in any order, so the hit that took the health to 0 often did not end

@@ -531,13 +531,13 @@ public class AfroPenguinCheatPanel : MonoBehaviour
         switch (cheat)
         {
             case Cheat.WinLevel:
-                if (game == null) { p.Say("No level here (Nivel 01 only)."); break; }
+                if (game == null) { p.Say("No level here (Level 01 only)."); break; }
                 if (game.ended) { p.Say("The level is already over: use the end screen's buttons, or Restart."); break; }
                 game.LevelEnd();
                 p.Say("Win, as if the penguin reached the goal (score {0}).", game.score.ToString());
                 break;
             case Cheat.GameOver:
-                if (game == null) { p.Say("No level here (Nivel 01 only)."); break; }
+                if (game == null) { p.Say("No level here (Level 01 only)."); break; }
                 if (game.ended) { p.Say("The level is already over."); break; }
                 game.GameOver();
                 p.Say("Game over (score {0}).", game.score.ToString());
@@ -553,14 +553,14 @@ public class AfroPenguinCheatPanel : MonoBehaviour
                               : "God mode off: they hurt again.");
                 break;
             case Cheat.FullHealth:
-                if (penguin == null) { p.Say("No penguin here (Nivel 01 only)."); break; }
+                if (penguin == null) { p.Say("No penguin here (Level 01 only)."); break; }
                 penguin.Heal(penguin.maxHealth);
                 p.Say("Health full: {0}.", penguin.currentHealth.ToString());
                 break;
             case Cheat.ScorePlus100:
             case Cheat.ScoreMinus100:
             case Cheat.ScoreZero:
-                if (game == null) { p.Say("No level here (Nivel 01 only)."); break; }
+                if (game == null) { p.Say("No level here (Level 01 only)."); break; }
                 if (cheat == Cheat.ScoreZero) game.ResetScore();
                 else game.AddScore(cheat == Cheat.ScorePlus100 ? 100 : -100);
                 p.Say("Score {0}: the ending would be the {1}.", game.score.ToString(), GameUI.EndingFor(game.score));
@@ -572,7 +572,7 @@ public class AfroPenguinCheatPanel : MonoBehaviour
         }
     }
 
-    /// <summary>The file name of a build scene ("06 - Nivel 01").</summary>
+    /// <summary>The file name of a build scene ("06 - Level 01").</summary>
     static string SceneName(int buildIndex)
     {
         return System.IO.Path.GetFileNameWithoutExtension(
@@ -667,9 +667,9 @@ public class AfroPenguinCheatPanel : MonoBehaviour
     {
         switch (cheat)
         {
-            case Cheat.WinLevel: return "Wins the level as if the penguin reached the goal: the win music and the end screen (View Ending, Restart, Menu). Nivel 01 only.";
-            case Cheat.GameOver: return "Ends the level as if the health reached 0: the game over music and the end screen. Nivel 01 only.";
-            case Cheat.RestartLevel: return "Loads Pre-Nivel 01, then the level from the start with 0 points (as the end screen's Restart).";
+            case Cheat.WinLevel: return "Wins the level as if the penguin reached the goal: the win music and the end screen (View Ending, Restart, Menu). Level 01 only.";
+            case Cheat.GameOver: return "Ends the level as if the health reached 0: the game over music and the end screen. Level 01 only.";
+            case Cheat.RestartLevel: return "Loads PreLoad, then the level from the start with 0 points (as the end screen's Restart).";
             case Cheat.GodMode: return "ON: enemies, fires and the AFIP inspector take no health. This Play only.";
             case Cheat.FullHealth: return "Health back to the top now.";
             case Cheat.ScorePlus100: return "Adds 100 points. The ending: more than 100 = Good, below 0 = Super Bad, else Bad.";
