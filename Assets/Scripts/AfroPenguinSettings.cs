@@ -28,16 +28,24 @@ public class AfroPenguinSettings : ScriptableObject
         On = 1,
     }
 
+    /// <summary>What happens when the penguin falls out of the level. (2026-12-18 #AFRO-FALL1)</summary>
+    public enum FallRule
+    {
+        [Tooltip("Falling below the level is a game over.")]
+        GameOver = 0,
+        [Tooltip("Nothing happens, as in v2.0: the penguin falls for good.")]
+        Nothing = 1,
+    }
+
     /// <summary>What the penguin's shots (Fire1 / Fire2) destroy when they hit it. (2026-12-17 #AFRO-SHOTS1)</summary>
     public enum ShotTargets
     {
         [Tooltip("Enemies only (and fires). Coins, notes, hearts, the goal and the scenery are left alone.")]
         EnemiesOnly = 0,
-        [Tooltip("Enemies and the pickups (coins, notes, cigarettes, beer, hearts): as v2.0 played, without destroying the "
-            + "scenery or the goal.")]
+        [Tooltip("Enemies and the pickups (coins, notes, cigarettes, beer, hearts), never the scenery or the goal.")]
         EnemiesAndPickups = 1,
-        [Tooltip("Everything the shot touches but the penguin, as v2.0: the platforms, the floor pieces and the goal too "
-            + "(shooting the goal made the level impossible to finish).")]
+        [Tooltip("Everything the shot touches but the penguin, as the v2.0 code asked: the goal too (shooting the goal makes "
+            + "the level impossible to finish). In v2.0 itself the shots never hit anything (#AFRO-SHOTS2).")]
         EverythingAsV2 = 2,
     }
 
@@ -70,12 +78,22 @@ public class AfroPenguinSettings : ScriptableObject
         + "clicks on the cheat panel never skip it. Live in Play.")]
     public OsakaStudios.SkipMode osakaStudiosSkip = OsakaStudios.SkipMode.KeyButtonOrClick;
 
-    // (2026-12-17 #AFRO-SHOTS1) v2.0's shots destroyed anything they touched but the penguin, the goal included.
+    // (2026-12-17 #AFRO-SHOTS1) v2.0's shot code destroyed anything it touched but the penguin, the goal included.
+    // (2026-12-18 #AFRO-SHOTS2) In v2.0 the shots never hit anything at all: no Rigidbody on the shots, the enemies or the
+    // pickups, so Unity sent no trigger. The shot prefabs now carry a kinematic Rigidbody.
     [Header("Level")]
-    [Tooltip("What a shot destroys when it hits it. Enemies And Pickups (default) = enemies, fires and the pickups, as v2.0 "
-        + "played, but never the scenery or the goal. Enemies Only = only enemies and fires. Everything As V2 = anything but "
-        + "the penguin, as v2.0 (the goal too: the level could not be finished). Live in Play.")]
+    [Tooltip("What a shot destroys when it hits it. Enemies And Pickups (default) = enemies, fires and the pickups, never "
+        + "the scenery or the goal. Enemies Only = only enemies and fires. Everything As V2 = anything but the penguin, as "
+        + "the v2.0 code asked (the goal too: the level could not be finished). Live in Play.")]
     public ShotTargets shotsDestroy = ShotTargets.EnemiesAndPickups;
+
+    // (2026-12-18 #AFRO-FALL1) Nothing caught a penguin that fell out of the level: it fell for good, no game over.
+    [Tooltip("What happens when the penguin falls below the level (Fall Depth under the lowest point the ground can have). "
+        + "Game Over (default) = the same game over as health at 0. Nothing = as v2.0: it falls for good (Pause > Restart). "
+        + "God mode does not cover it.")]
+    public FallRule fallOutOfLevel = FallRule.GameOver;
+    [Tooltip("How far (units) under the lowest point of the ground the penguin has to fall before it counts.")]
+    [Range(1f, 200f)] public float fallDepth = 20f;
 
     [Header("Social icons")]
     [Tooltip("The itch.io, Instagram and YouTube icons at the bottom right of the main menu. Hidden or Shown (default). "
@@ -106,11 +124,17 @@ public class AfroPenguinSettings : ScriptableObject
     /// <summary>The key that opens / closes the cheat panel (no asset: F2).</summary>
     public static KeyCode CheatPanelKey { get { return Current.cheatPanelKey; } }
 
-    /// <summary>How the Osaka Studios logo can be skipped (no asset: key, button or click).</summary>
     /// <summary>(#SCREEN-SHAPE1) How the picture fits a screen that is not 16:9 (GameScreenShape reads it).</summary>
     public static GameScreenShape.Mode ScreenShape { get { return Current.screenShape; } }
 
+    /// <summary>How the Osaka Studios logo can be skipped (no asset: key, button or click).</summary>
     public static OsakaStudios.SkipMode OsakaStudiosSkip { get { return Current.osakaStudiosSkip; } }
+
+    /// <summary>(#AFRO-FALL1) Falling out of the level is a game over (no asset: yes).</summary>
+    public static bool FallIsGameOver { get { return Current.fallOutOfLevel == FallRule.GameOver; } }
+
+    /// <summary>(#AFRO-FALL1) How far under the ground's lowest point a fall counts (no asset: 20).</summary>
+    public static float FallDepth { get { return Mathf.Max(1f, Current.fallDepth); } }
 
     /// <summary>What a shot destroys (no asset: enemies and pickups).</summary>
     public static ShotTargets ShotsDestroy { get { return Current.shotsDestroy; } }

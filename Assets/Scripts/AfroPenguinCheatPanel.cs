@@ -12,7 +12,8 @@
  *  it spawns itself once (DontDestroyOnLoad) after the first scene loads. Esc or a click outside the panel also closes it
  *  (that Esc does not pause the game: GameManager skips it). While it is open the EventSystem's input module is off, so a
  *  click on the panel does not also click a menu button behind it; it goes back on when the panel closes. The game
- *  keeps running (the penguin still walks and jumps; its punches and the mouse camera wait until the panel closes).
+ *  keeps running (enemies and coins go on); the penguin waits where it is until the panel closes (no walking, jumping,
+ *  punches or mouse camera while it is open).
  *
  *  Every button except Go to scene is also in Tools ▸ AfroPenguin Settings ("QA cheats (Play only)"): both
  *  call the shared Do / PickSpeed below. Every cheat is logged as [Cheats] and as a [Diag] EVENT [Cheats] line.
@@ -943,6 +944,9 @@ public class AfroPenguinCheatPanel : MonoBehaviour
     /// <summary>Loads the scene and closes the panel, so it can be played at once. The run goes on (times and deaths).</summary>
     private void GoToScene(int buildIndex, string sceneName)
     {
+        // (2026-12-18 #AFRO-CHEATS2) From the pause or the end screen time stayed at 0: the Osaka Studios logo stayed
+        // black for good and a level opened frozen. Time runs again at the speed picked in the panel.
+        Time.timeScale = speed;
         UnityEngine.SceneManagement.SceneManager.LoadScene(buildIndex);
         Say("Loading {0}.", sceneName);
         SetOpen(false);

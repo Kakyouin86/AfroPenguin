@@ -5,7 +5,7 @@ Leo, 2026-12-18: "las DIMENSIONES DE LA PANTALLA!!! ... esto de mantener la vert
 ## What was wrong
 
 - The level's HUD canvas (1920x1080) matched the height: on 4:3 / 16:10 its sides were cut, and the 3D view lost the sides (`Nivel 01 - 4x3 - before.png`).
-- **The text screens (the three intros and the three endings) ran off the bottom on 4:3 and 16:10**: their canvases were laid out at 800x600, so a narrower screen wrapped the text into more lines than fit (`Good Ending - 4x3 - before.png`; it already happened in v2.0).
+- **The text screens (the three intros and the three endings) ran off the bottom on 4:3 and 16:10**: their canvases were laid out at 800x600, so a narrower screen wrapped the text into more lines than fit (it already happened in v2.0). Note (2026-12-18 review): the Intro 01 and Good Ending "before" screenshots are byte-identical to their "after" ones (they were taken with the fix already in), so they do not show this; only the Menu and Nivel 01 pairs show a before and an after.
 - On 21:9 the menu's background did not reach the right side: the camera's default blue showed (`Menu - 21x9 - before.png`).
 - The default window was 1024x768 (4:3).
 
