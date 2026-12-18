@@ -16,6 +16,7 @@ Unity 2020.3.49f1. The project is at the root of the repo.
 | [Changelog-2026-12-18b.md](Changelog-2026-12-18b.md) | Review of the revision: shots that can hit (only once the punches are turned on, see 18c), falling out of the level is a game over, cheat jump from the pause, Play's default scene (#AFRO-SHOTS2, #AFRO-FALL1, #AFRO-CHEATS2, #AFRO-SCENES2) |
 | [Changelog-2026-12-18c.md](Changelog-2026-12-18c.md) | Second review, the whole game: the punches are off in the level (since v1.0), shots ready for when they are on; duplicate mountains off; terrain drawn instanced (#AFRO-PUNCH-OFF1, #AFRO-PERF1) |
 | [Changelog-2026-12-18d.md](Changelog-2026-12-18d.md) | Scenes renamed in English (Main Menu, PreLoad, Level 01), the Osaka logo keeps its shape, web size 960 x 540; Leo's decisions (#AFRO-SCENES3, #AFRO-LOGO1, #AFRO-PROJECT1) |
+| [Changelog-2026-12-18e.md](Changelog-2026-12-18e.md) | Missing references and animations checked: nothing broken in the build; 12 unused font assets out of Resources (about 3 MB less in every build); TMP line-breaking files back; audit_animators fix (#AFRO-FONTS1, #AFRO-TMP1, #TOOLS-ANIM1) |
 | [Revision-Screen-Shape-2026-12-18.md](Revision-Screen-Shape-2026-12-18.md) | The screen shape in detail, with before/after screenshots (`Screenshots/Screen-Shape-2026-12-18`) |
 
 ## Scenes

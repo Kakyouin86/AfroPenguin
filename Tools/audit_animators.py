@@ -125,8 +125,10 @@ for dp, _, fs in os.walk(ASSETS):
                     if int(tm.group(1)) not in ids:
                         issues["state transition object missing"].append(f"{name} :: {sname}")
             elif cls in (1101, 1109):   # AnimatorStateTransition / AnimatorTransition
-                dst = int(re.search(r"m_DstState: \{fileID: (-?\d+)\}", body).group(1))
-                dsm = int(re.search(r"m_DstStateMachine: \{fileID: (-?\d+)\}", body).group(1))
+                # (Rev-2026-12-18 #TOOLS-ANIM1) old third-party controllers point at a state in ANOTHER file
+                # ({fileID: N, guid: ...}): read the fileID either way instead of crashing.
+                dst = int(re.search(r"m_DstState: \{fileID: (-?\d+)", body).group(1))
+                dsm = int(re.search(r"m_DstStateMachine: \{fileID: (-?\d+)", body).group(1))
                 is_exit = re.search(r"m_IsExit: 1", body) is not None
                 if dst == 0 and dsm == 0 and not is_exit:
                     issues["transition with NO destination (not Exit)"].append(f"{name} :: transition &{fid}")
