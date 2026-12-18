@@ -22,6 +22,7 @@ Unity 2020.3.49f1. The project is at the root of the repo.
 | [Changelog-2026-12-18-User-Settings.md](Changelog-2026-12-18-User-Settings.md) | Unity's UserSettings folder (this computer's editor preferences) ignored by git, as in every other game (#GIT-USERSETTINGS1). |
 | [Changelog-2026-12-18-Itch.md](Changelog-2026-12-18-Itch.md) | itch.io: v3.0 up (v2.0 hidden), frame 960 x 540, 16:9 screenshots, Last update December 18, devlog 01 (#ITCH-UP5) |
 | [Changelog-2026-12-18-Itch-b.md](Changelog-2026-12-18-Itch-b.md) | Main menu without the W.I.P. badge (#AFRO-WIP1); Screenshot 02 under 3 MB; old v2.0 files deleted from itch, 2021 screenshots deleted (#ITCH-UP6) |
+| [Changelog-2026-12-18-Itch-c.md](Changelog-2026-12-18-Itch-c.md) | itch.io: 7 gameplay screenshots, no menu and no ending; files renumbered to the page order (#ITCH-SHOTS7) |
 | [Revision-Screen-Shape-2026-12-18.md](Revision-Screen-Shape-2026-12-18.md) | The screen shape in detail, with before/after screenshots (`Screenshots/Screen-Shape-2026-12-18`) |
 
 ## Scenes
