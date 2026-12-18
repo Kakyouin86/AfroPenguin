@@ -662,8 +662,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "Argentina: La AFIP termin\xF3 de ahogar a todos los contribuyentes y lanza
-    su nueva cruzada contra la fauna local.\r\n\r\n\n\nAyuda a AFROPENGUIN a ahorrar
-    en moneda pesada y vivir el resto de sus d\xEDas sin laburar.\r\n\n\n\r\nPero
+    su nueva cruzada contra la fauna local.\r\n\r\n\r\nAyuda a AFROPENGUIN a ahorrar
+    en moneda pesada y vivir el resto de sus d\xEDas sin laburar.\r\n\r\n\r\nPero
     ojo... AFROPENGUIN carga con una pesada mochila enemigos y vicios que le sacar\xE1n
     hasta la \xFAltima cana de su hermoso afro..."
   m_isRightToLeft: 0
@@ -729,7 +729,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 1
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 5.4313965}
+  m_margin: {x: 60, y: 0, z: 60, w: 5.4313965}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
