@@ -1,44 +1,68 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 using TMPro;
-using UnityEngine.SceneManagement;
 
+/// <summary>
+/// The level's screen (Canvas of Nivel 01): the score, the pause screen and the end screen with its buttons.
+/// (2026-12-17 #AFRO-ENDINGS1) The buttons loaded scenes by their NUMBER in Build Settings (7, 0, 4, 5, 6). When the
+/// Osaka Studios logo became scene 0 (v2.0), every number pointed one scene too early: Restart opened the Super Bad
+/// Ending, Menu opened the logo again, View Ending with more than 100 points opened Intro 03 and the other two endings
+/// were swapped. They now name the scene (AfroPenguinScenes): Restart = Pre-Nivel 01, Menu = Menu, View Ending = Good
+/// (more than 100) / Super Bad (below 0) / Bad (the rest), as in v1.
+/// (2026-12-17 #AFRO-TIME1) Every button sets the time running again before it loads (v2.0 could load the next scene
+/// with time stopped); one load only; every button goes to the diagnostics log.
+/// </summary>
 public class GameUI : MonoBehaviour
 {
+    [Tooltip("The pause screen (Esc): Resume and Menu.")]
     public GameObject pauseScreen;
+    [Tooltip("The end screen: You Win or Game Over, the score, and its buttons.")]
     public GameObject endScreen;
+    [Tooltip("The score at the top of the screen (\"Score: 12\").")]
     public TextMeshProUGUI scoreText;
+    [Tooltip("The end screen's title: \"You Win\" (green) or \"Game Over\" (red).")]
     public TextMeshProUGUI endScreenHeader;
+    [Tooltip("The end screen's score.")]
     public TextMeshProUGUI endScreenScoreText;
 
-
-    // instance
     public static GameUI instance;
 
-    void Awake ()
+    private bool loading;
+
+    void Awake()
     {
         instance = this;
     }
 
-    void Start ()
+    void OnDestroy()
+    {
+        if (instance == this)
+            instance = null;
+    }
+
+    void Start()
     {
         UpdateScoreText();
     }
 
-    // updates the player's score text
-    public void UpdateScoreText ()
+    /// <summary>Writes the score at the top of the screen.</summary>
+    public void UpdateScoreText()
     {
-        scoreText.text = "Score: " + GameManager.instance.score;
+        if (scoreText != null && GameManager.instance != null)
+            scoreText.text = "Score: " + GameManager.instance.score;
     }
 
-    // sets the end screen for a win or game over
-    public void SetEndScreen (bool hasWon)
+    /// <summary>Shows the end screen for a win or a game over.</summary>
+    public void SetEndScreen(bool hasWon)
     {
-        endScreen.SetActive(true);
-        endScreenScoreText.text = "<b>Score</b>\n" + GameManager.instance.score;
-
-        if(hasWon)
+        if (pauseScreen != null)
+            pauseScreen.SetActive(false);
+        if (endScreen != null)
+            endScreen.SetActive(true);
+        if (endScreenScoreText != null && GameManager.instance != null)
+            endScreenScoreText.text = "<b>Score</b>\n" + GameManager.instance.score;
+        if (endScreenHeader == null)
+            return;
+        if (hasWon)
         {
             endScreenHeader.text = "You Win";
             endScreenHeader.color = Color.green;
@@ -50,57 +74,57 @@ public class GameUI : MonoBehaviour
         }
     }
 
-    // called when the "Restart" button is pressed
-    public void OnRestartButton ()
+    /// <summary>The "Restart" button: the level again, from the screen before it, with 0 points.</summary>
+    public void OnRestartButton()
     {
-        GameManager.instance.ResetScore();
-        GameManager.instance.TogglePauseGame();
-        SceneManager.LoadScene(7);
+        GoTo(AfroPenguinScenes.PreLevel, "Restart");
     }
 
-    // called when the "Menu" button is pressed
-    public void OnMenuButton ()
+    /// <summary>The "Menu" button.</summary>
+    public void OnMenuButton()
     {
-        if(GameManager.instance.paused)
-        GameManager.instance.TogglePauseGame();
-        SceneManager.LoadScene(0);
+        GoTo(AfroPenguinScenes.Menu, "Menu");
     }
 
+    /// <summary>The "View Ending" button: more than 100 points = Good Ending, below 0 = Super Bad Ending, else Bad Ending.</summary>
     public void OnViewEndingButton()
     {
-
-        GameManager.instance.TogglePauseGame();
-        if (GameManager.instance.score > 100)
-        {
-            SceneManager.LoadScene(4);
-            GameManager.instance.ResetScore();
-        }
-        else if (GameManager.instance.score < 0)
-        { 
-            SceneManager.LoadScene(6);
-            GameManager.instance.ResetScore();
-        }
-        else
-        {
-            SceneManager.LoadScene(5);
-            GameManager.instance.ResetScore(); 
-        }
+        int score = GameManager.instance != null ? GameManager.instance.score : 0;
+        GoTo(EndingFor(score), "View Ending (score " + score + ")");
     }
 
-    // called when the game is paused or un-paused
+    /// <summary>The ending a score leads to.</summary>
+    public static string EndingFor(int score)
+    {
+        if (score > 100) return AfroPenguinScenes.GoodEnding;
+        if (score < 0) return AfroPenguinScenes.SuperBadEnding;
+        return AfroPenguinScenes.BadEnding;
+    }
+
+    void GoTo(string scene, string button)
+    {
+        if (loading)
+            return;
+        loading = true;
+        Time.timeScale = 1f;
+        GameDiagnostics.Event("Menu", button + " > " + scene);
+        AfroPenguinScenes.Load(scene);
+    }
+
+    /// <summary>Shows or hides the pause screen (never over the end screen).</summary>
     public void TogglePauseScreen(bool paused)
     {
-        if (endScreen.activeSelf == true)
-        { 
-            Time.timeScale = 0.0f;
-        }
-        else
+        if (pauseScreen == null)
+            return;
+        if (endScreen != null && endScreen.activeSelf)
+            return;
         pauseScreen.SetActive(paused);
     }
 
-    // called when the "Resume" button is pressed
-    public void OnResumeButton ()
+    /// <summary>The "Resume" button.</summary>
+    public void OnResumeButton()
     {
-        GameManager.instance.TogglePauseGame();
+        if (GameManager.instance != null)
+            GameManager.instance.SetPaused(false);
     }
 }

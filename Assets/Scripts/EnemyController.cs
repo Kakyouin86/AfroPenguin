@@ -1,33 +1,28 @@
-﻿using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// An enemy that walks back and forth between where it starts and Offset End Pos, at Speed.
+/// </summary>
 public class EnemyController : MonoBehaviour
 {
+    [Tooltip("Walking speed (units per second).")]
     public float speed;
+    [Tooltip("Where it turns back, from where it starts (units).")]
     public Vector3 offsetEndPos;
 
     private Vector3 startPos;
     private Vector3 targetPos;
 
-    void Awake ()
+    void Awake()
     {
         startPos = transform.position;
         targetPos = startPos + offsetEndPos;
     }
 
-    void Update ()
+    void Update()
     {
-        // move towards the target position
         transform.position = Vector3.MoveTowards(transform.position, targetPos, speed * Time.deltaTime);
-
-        // are we at the target position?
-        if(transform.position == targetPos)
-        {
-            if(targetPos == startPos)
-                targetPos = startPos + offsetEndPos;
-            else if(targetPos == startPos + offsetEndPos)
-                targetPos = startPos;
-        }
+        if (transform.position == targetPos)
+            targetPos = targetPos == startPos ? startPos + offsetEndPos : startPos;
     }
 }

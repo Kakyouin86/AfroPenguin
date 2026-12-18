@@ -1,246 +1,256 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.SceneManagement;
+﻿using UnityEngine;
 
+/// <summary>
+/// The penguin (Player of Nivel 01): walks and turns (arrows / W A S D), jumps (Space), punches (Fire1 / Fire2, the
+/// shots are Golpe / GolpeBlazer), picks up coins and notes (score), hearts (health), and dies at 0 health.
+/// (2026-12-17 #AFRO-DEATH1) The game over was checked only when the penguin touched an enemy AND its health was already
+/// at 0: Unity runs the two objects' trigger code in any order, so the hit that took the health to 0 often did not end
+/// the game; the fires (DamageFuego) never did, the health went below 0 and the penguin went on. Every damage now goes
+/// through TakeDamage, and health at 0 is a game over at once, whatever hurt it.
+/// (2026-12-17 #AFRO-HEALTH1) Hearts could take the health over 100 (98 + 5 = 103), and then a heart was never
+/// "full" again. Health stays between 0 and Max Health.
+/// (2026-12-17 #AFRO-PAUSE1) No input while paused, after the end, or while the cheat panel is open (a jump pressed during
+/// the pause went off when the game resumed; a click on the panel punched).
+/// Pickups, hits and death go to the diagnostics log.
+/// </summary>
 public class Jugador1 : MonoBehaviour
 {
-
     private CharacterController controlador;
     private Animator anim;
+
+    [Tooltip("Sound of a 1 Euro coin.")]
     public AudioClip unEuro;
+    [Tooltip("Sound of a 10 Pesos note.")]
     public AudioClip diezPesos;
+    [Tooltip("Sound of a 100 Dollars note.")]
     public AudioClip cienDólares;
+    [Tooltip("Sound of a 100 Pesos note.")]
     public AudioClip cienPesos;
+    [Tooltip("Sound of a 500 Yen coin.")]
     public AudioClip quinientosYen;
+    [Tooltip("Not used by the code (the game over music is on the Music Control).")]
     public AudioClip GameOver;
+    [Tooltip("Sound of a heart, when it heals.")]
     public AudioClip miniHeart;
+    [Tooltip("Sound of the cigarettes.")]
     public AudioClip Puchos;
+    [Tooltip("Sound of a beer.")]
     public AudioClip Birra;
+    [Tooltip("The penguin's own AudioSource (found at start).")]
     public AudioSource audioSource;
+    [Tooltip("Not used by the code.")]
     public bool alreadyPlayed = false;
 
-
     [Header("Movimientos")]
+    [Tooltip("Walking speed (units per second).")]
     public int Velocidad;
+    [Tooltip("Gravity (units per second, per second).")]
     public float gravedad;
+    [Tooltip("Jump strength (upward speed at the start of a jump).")]
     public float fuerzaSalto;
+    [Tooltip("Turning speed in the air (degrees per second).")]
     public float VelGiroAire;
+    [Tooltip("Turning speed on the ground (degrees per second).")]
     public float VelGiroPiso;
 
     [Header("Energía Personaje")]
+    [Tooltip("Health at the start, and the most hearts can give back.")]
     public int maxHealth = 100;
+    [Tooltip("Read-out (Play): health now. At 0: game over.")]
     public int currentHealth;
+    [Tooltip("The health bar on the screen.")]
     public HealthBar healthBar;
-    //private bool isCoroutineExecuting = false;
 
+    [Tooltip("Not used by the code (an explosion meant for the death).")]
     public ParticleSystem MorirEplosión;
 
     private Vector3 moverDireccion;
+    private bool dead;
 
-    void Start()
-    {
-        controlador = GetComponent<CharacterController>();
-        anim = gameObject.GetComponent<Animator>();
-        currentHealth = maxHealth;
-        healthBar.SetMaxHealth(maxHealth);
-    }
+    /// <summary>The penguin of the level (null outside it).</summary>
+    public static Jugador1 instance;
 
     void Awake()
     {
+        instance = this;
         audioSource = GetComponent<AudioSource>();
         Time.timeScale = 1.0f;
     }
 
+    void OnDestroy()
+    {
+        if (instance == this)
+            instance = null;
+    }
+
+    void Start()
+    {
+        controlador = GetComponent<CharacterController>();
+        anim = GetComponent<Animator>();
+        currentHealth = maxHealth;
+        if (healthBar != null)
+            healthBar.SetMaxHealth(maxHealth);
+    }
+
     void Update()
     {
-        healthBar.SetHealth(currentHealth);
+        if (healthBar != null)
+            healthBar.SetHealth(currentHealth);
+
+        if (!dead && currentHealth <= 0)
+            Die("health at 0");
+
+        if (!GameManager.Playing || AfroPenguinCheatPanel.IsOpen || controlador == null)
+            return;
 
         float girar = Input.GetAxis("Horizontal");
         if (controlador.isGrounded)
         {
-
             if (Input.GetButton("Vertical"))
             {
                 moverDireccion = transform.forward * Input.GetAxis("Vertical") * Velocidad;
-                anim.SetInteger("AnimaParam", 1);
+                SetAnim(1);
             }
             else
             {
-                anim.SetInteger("AnimaParam", 0);
-                moverDireccion = transform.forward * Input.GetAxis("Vertical") * 0;
+                SetAnim(0);
+                moverDireccion = Vector3.zero;
             }
 
             if (Input.GetButton("Jump"))
             {
-                anim.SetInteger("AnimaParam", 2);
+                SetAnim(2);
                 moverDireccion.y = fuerzaSalto;
             }
-            //Giro en el piso.
+            // Turning on the ground.
             transform.Rotate(0, VelGiroPiso * girar * Time.deltaTime, 0);
         }
         else
-        // Giro en el aire si no está grounded.
         {
+            // Turning in the air.
             transform.Rotate(0, VelGiroAire * girar * Time.deltaTime, 0);
         }
 
         controlador.Move(moverDireccion * Time.deltaTime);
         moverDireccion.y -= gravedad * Time.deltaTime;
 
-        /////////////////Termina movimiento acá.
-
-        //if (ShooterAgent.AllowedToShoot == false) return; // if not allowed to shoot, don't run the code bellow
-                                             // your code
-
         if (Input.GetButton("Fire1"))
-                anim.SetInteger("AnimaParam", 3);
-            else if (Input.GetButton("Fire2"))
-                anim.SetInteger("AnimaParam", 5);
-        
-        /////////////////Termina ataque acá.
+            SetAnim(3);
+        else if (Input.GetButton("Fire2"))
+            SetAnim(5);
+    }
 
+    void SetAnim(int value)
+    {
+        if (anim != null)
+            anim.SetInteger("AnimaParam", value);
+    }
+
+    /// <summary>(#AFRO-DEATH1) Takes health away (an enemy, a fire, the AFIP inspector); at 0 it is a game over. Nothing
+    /// while God mode (cheat panel) is on.</summary>
+    public void TakeDamage(int amount, string from)
+    {
+        if (dead || amount <= 0)
+            return;
+        if (AfroPenguinCheatPanel.GodMode)
+        {
+            GameDiagnostics.Event("Player", "Hit by '" + from + "' (" + amount + "): ignored, God mode");
+            return;
+        }
+        currentHealth = Mathf.Max(0, currentHealth - amount);
+        GameDiagnostics.Event("Player", "Hit by '" + from + "': -" + amount + ", health " + currentHealth);
+        if (currentHealth <= 0)
+            Die("hit by '" + from + "'");
+    }
+
+    /// <summary>(#AFRO-HEALTH1) Gives health back, never above Max Health.</summary>
+    public void Heal(int amount)
+    {
+        if (dead)
+            return;
+        currentHealth = Mathf.Clamp(currentHealth + amount, 0, maxHealth);
+    }
+
+    /// <summary>Health is below the top: a heart can heal it.</summary>
+    public bool CanHeal { get { return !dead && currentHealth < maxHealth; } }
+
+    /// <summary>(#AFRO-HEALTH1) A heart (DarVida) touched: heals and plays the heart sound when health is below the top;
+    /// false (the heart stays) when it is full. One place, so the sound and the healing always agree (v2.0 decided them
+    /// in two scripts that ran in any order).</summary>
+    public bool PickHeart(int amount)
+    {
+        if (!CanHeal)
+            return false;
+        Heal(amount);
+        Play(miniHeart, 0.3f);
+        GameDiagnostics.Event("Player", "Heart +" + amount + ", health " + currentHealth);
+        return true;
+    }
+
+    void Die(string why)
+    {
+        dead = true;
+        SetAnim(4);
+        GameDiagnostics.Event("Player", "Died (" + why + ")");
+        if (GameManager.instance != null)
+            GameManager.instance.GameOver();
     }
 
     public void OnTriggerEnter(Collider other)
     {
-        //Did I hit an enemy?
+        if (dead)
+            return;
+
+        // Did I touch an enemy?
         if (other.CompareTag("Enemy"))
         {
-            anim.SetInteger("AnimaParam", 4);
-            if (currentHealth <= 0)
-            {
-                //gameObject.SetActive(false);
-                //Instantiate(MorirEplosión, transform.position, transform.rotation);
-                //Invoke("DelayAntesDeMorir", 2f);
-                //StartCoroutine(ExecuteAfterTime(2));
-                //Invoke("EjecutarGameOver", 2);
-                GameManager.instance.GameOver();
-                //anim.SetInteger("AnimaParam", 4);
-            }
-
+            SetAnim(4);
+            return;   // the damage itself comes from the enemy's Damage script (TakeDamage)
         }
+
         if (other.CompareTag("Heart"))
-        {
-            if (currentHealth != 100)
-            audioSource.PlayOneShot(miniHeart, 0.3f);
+            return;   // DarVida calls PickHeart
 
+        if (other.CompareTag("Goal"))
+        {
+            GameDiagnostics.Event("Level", "Goal reached");
+            if (GameManager.instance != null)
+                GameManager.instance.LevelEnd();
+            return;
         }
 
-        //Did I hit a coin?
-        else if (other.CompareTag("Coin 500 Yen"))
+        int points;
+        AudioClip clip;
+        float volume = 0.3f;
+        switch (other.tag)
         {
-            GameManager.instance.AddScore(5);
-
-            //audioSource.Play();
-            //audioSource.clip = sonidoMoneda;
-            //audioSource.PlayOneshot = variable del clip
-            Destroy(other.gameObject);
-            audioSource.PlayOneShot(quinientosYen, 0.3f);
-            //alreadyPlayed = true;
+            case "Coin 500 Yen": points = 5; clip = quinientosYen; break;
+            case "Note 100 Dólares": points = 100; clip = cienDólares; break;
+            case "Note 10 Pesos": points = -50; clip = diezPesos; volume = 0.4f; break;
+            case "Note 100 Pesos": points = -100; clip = cienPesos; break;
+            case "Coin 1 Euro": points = 1; clip = unEuro; break;
+            case "Puchos": points = -5; clip = Puchos; break;
+            case "Cerveza": points = -2; clip = Birra; break;
+            default: return;
         }
-
-        else if (other.CompareTag("Note 100 Dólares"))
-        {
-            GameManager.instance.AddScore(100);
-
-            //audioSource.Play();
-            //audioSource.clip = sonidoMoneda;
-            //audioSource.PlayOneshot = variable del clip
-            Destroy(other.gameObject);
-            audioSource.PlayOneShot(cienDólares, 0.3f);
-            //alreadyPlayed = true;
-        }
-
-        else if (other.CompareTag("Note 10 Pesos"))
-        {
-            GameManager.instance.AddScore(-50);
-
-            //audioSource.Play();
-            //audioSource.clip = sonidoMoneda;
-            //audioSource.PlayOneshot = variable del clip
-            Destroy(other.gameObject);
-            audioSource.PlayOneShot(diezPesos, 0.4f);
-            //alreadyPlayed = true;
-        }
-
-        else if (other.CompareTag("Note 100 Pesos"))
-        {
-            GameManager.instance.AddScore(-100);
-
-            //audioSource.Play();
-            //audioSource.clip = sonidoMoneda;
-            //audioSource.PlayOneshot = variable del clip
-            Destroy(other.gameObject);
-            audioSource.PlayOneShot(cienPesos, 0.3f);
-            //alreadyPlayed = true;
-        }
-
-        else if (other.CompareTag("Coin 1 Euro"))
-        {
-            GameManager.instance.AddScore(1);
-
-            //audioSource.Play();
-            //audioSource.clip = sonidoMoneda;
-            //audioSource.PlayOneshot = variable del clip
-            Destroy(other.gameObject);
-            audioSource.PlayOneShot(unEuro, 0.3f);
-            //alreadyPlayed = true;
-        }
-
-        else if (other.CompareTag("Puchos"))
-        {
-            GameManager.instance.AddScore(-5);
-
-            //audioSource.Play();
-            //audioSource.clip = sonidoMoneda;
-            //audioSource.PlayOneshot = variable del clip
-            Destroy(other.gameObject);
-            audioSource.PlayOneShot(Puchos, 0.3f);
-            //alreadyPlayed = true;
-        }
-
-        else if (other.CompareTag("Cerveza"))
-        {
-            GameManager.instance.AddScore(-2);
-
-            //audioSource.Play();
-            //audioSource.clip = sonidoMoneda;
-            //audioSource.PlayOneshot = variable del clip
-            Destroy(other.gameObject);
-            audioSource.PlayOneShot(Birra, 0.3f);
-            //alreadyPlayed = true;
-        }
-
-        //Did I hit the Goal?
-        else if (other.CompareTag("Goal"))
-        {
-            GameManager.instance.LevelEnd();
-
-        }
+        if (GameManager.instance != null)
+            GameManager.instance.AddScore(points);
+        GameDiagnostics.Event("Score", other.tag + " " + (points > 0 ? "+" : "") + points + ": score "
+            + (GameManager.instance != null ? GameManager.instance.score : 0));
+        Destroy(other.gameObject);
+        Play(clip, volume);
     }
-    public void EjecutarGameOver()
 
+    void Play(AudioClip clip, float volume)
     {
-        GameManager.instance.GameOver();
+        if (audioSource != null && clip != null)
+            audioSource.PlayOneShot(clip, volume);
+    }
+
+    /// <summary>Kept for any old reference: the game over now.</summary>
+    public void EjecutarGameOver()
+    {
+        if (GameManager.instance != null)
+            GameManager.instance.GameOver();
     }
 }
-
-
-
-//if (condition)
-//{
-//    // executed only if "condition" is true
-//}
-//else if (other condition)
-//{
-//    // executed only if "condition" was false and "other condition" is true
-//}
-//else
-//{
-    // executed only if both "condition" and "other condition" were false
-//}
-//The if portion is the only block that is absolutely mandatory. else if allows you to say "ok, if the previous condition was not true, 
-//then if this condition is true...". The else says "if none of the conditions above were true..."
-//You can have multiple else if blocks, but only one if block and only one (or zero) else blocks.
-

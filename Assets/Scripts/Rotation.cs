@@ -1,27 +1,18 @@
-﻿using UnityEngine;
+using UnityEngine;
 
-//Attach this script to a GameObject to rotate around the target position.
+/// <summary>
+/// Turns this object around another one (Corazón), Velocidad Rotación degrees per second, around the vertical axis.
+/// </summary>
 public class Rotation : MonoBehaviour
 {
-    //Assign a GameObject in the Inspector to rotate around
+    [Tooltip("The object to turn around.")]
     public GameObject Corazón;
+    [Tooltip("Degrees per second.")]
     public float VelocidadRotación;
-    //public float spawnTime = 20f;
-
-    //void Start()
-    //{
-    //    InvokeRepeating("spawnCorazón", spawnTime, spawnTime);
-    //}
 
     void Update()
     {
-        transform.RotateAround(Corazón.transform.position, Vector3.up, VelocidadRotación * Time.deltaTime);
+        if (Corazón != null)
+            transform.RotateAround(Corazón.transform.position, Vector3.up, VelocidadRotación * Time.deltaTime);
     }
-
-    //void spawnCorazón()
-    //{
-    //var newCorazón = GameObject.Instantiate(Corazón);
-    //}
 }
-
-

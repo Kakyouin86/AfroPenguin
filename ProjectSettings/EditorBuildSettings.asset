@@ -6,33 +6,33 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Osaka Studios.unity
+    path: Assets/Scenes/00 - Osaka Studios.unity
     guid: a49e33b2464f1bd4f912de45f3b88267
   - enabled: 1
-    path: Assets/Scenes/Menu.unity
+    path: Assets/Scenes/01 - Menu.unity
     guid: d1a17835f9808804984fe57764e35809
   - enabled: 1
-    path: Assets/Scenes/Intro 01.unity
+    path: Assets/Scenes/02 - Intro 01.unity
     guid: 675055364ebf91b4594cf269649b3b19
   - enabled: 1
-    path: Assets/Scenes/Intro 02.unity
+    path: Assets/Scenes/03 - Intro 02.unity
     guid: 374c2b9ccf5c80a43b84c85cfc9ab3e1
   - enabled: 1
-    path: Assets/Scenes/Intro 03.unity
+    path: Assets/Scenes/04 - Intro 03.unity
     guid: 4dfe5e066945c654a9bfb6370a64e4ae
   - enabled: 1
-    path: Assets/Scenes/Good Ending.unity
-    guid: ec54bf38baced8d4793554fab0c266b2
-  - enabled: 1
-    path: Assets/Scenes/Bad Ending.unity
-    guid: 55e0b594ce555ef4eaa4a9a45655fb67
-  - enabled: 1
-    path: Assets/Scenes/Super Bad Ending.unity
-    guid: 4ebe987f4840f644885f44ac1b1d6ba1
-  - enabled: 1
-    path: Assets/Scenes/Pre-Nivel 01.unity
+    path: Assets/Scenes/05 - Pre-Nivel 01.unity
     guid: 1f139d7f9ecfe8543877010d3d90574f
   - enabled: 1
-    path: Assets/Scenes/Nivel 01.unity
+    path: Assets/Scenes/06 - Nivel 01.unity
     guid: 4c2b9e6272d59ac439e4ff0f79ed7fba
+  - enabled: 1
+    path: Assets/Scenes/07 - Good Ending.unity
+    guid: ec54bf38baced8d4793554fab0c266b2
+  - enabled: 1
+    path: Assets/Scenes/08 - Bad Ending.unity
+    guid: 55e0b594ce555ef4eaa4a9a45655fb67
+  - enabled: 1
+    path: Assets/Scenes/09 - Super Bad Ending.unity
+    guid: 4ebe987f4840f644885f44ac1b1d6ba1
   m_configObjects: {}
