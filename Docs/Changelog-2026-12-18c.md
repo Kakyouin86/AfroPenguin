@@ -15,7 +15,7 @@ PERFORMANCE (#AFRO-PERF1). Mountains 07 was an exact copy of Mountains 01 (same 
 ```
 
 ### Not changed (for Leo)
-- **Turn the punches on?** AfroPenguin 7b > Golpe and GolpeBlazer. Then test: an enemy and a fire go, the goal stays, the penguin is never blocked by its own punch.
+- **Punches: Leo decided to leave them OFF (2026-12-18)**, as every version so far played. If they are ever turned on (AfroPenguin 7b > Golpe and GolpeBlazer): an enemy and a fire go, the goal stays, the penguin is never blocked by its own punch.
 - **View Ending after a Game Over** still opens an ending (0 points = Bad, over 100 = Good), as in v1.0.
 - Touching an enemy plays the death animation even when it is not lethal (or in God mode); in the air it lasts until landing.
 - Main Camera has HDR on and the Frost effect does a full-screen pass every frame; the web build starts on quality High.
