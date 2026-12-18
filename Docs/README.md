@@ -18,6 +18,7 @@ Unity 2020.3.49f1. The project is at the root of the repo.
 | [Changelog-2026-12-18d.md](Changelog-2026-12-18d.md) | Scenes renamed in English (Main Menu, PreLoad, Level 01), the Osaka logo keeps its shape, web size 960 x 540; Leo's decisions (#AFRO-SCENES3, #AFRO-LOGO1, #AFRO-PROJECT1) |
 | [Changelog-2026-12-18e.md](Changelog-2026-12-18e.md) | Missing references and animations checked: nothing broken in the build; 12 unused font assets out of Resources (about 3 MB less in every build); TMP line-breaking files back; audit_animators fix (#AFRO-FONTS1, #AFRO-TMP1, #TOOLS-ANIM1) |
 | [Changelog-2026-12-18-Screenshots.md](Changelog-2026-12-18-Screenshots.md) | itch.io screenshots in 16:9, 1920 x 1080: menu, level, two intro cards, the Good Ending (#AFRO-SHOTS1) |
+| [Changelog-2026-12-18-Parity.md](Changelog-2026-12-18-Parity.md) | Web Gzip + fallback and memory 32 like every game; README Marketing section (#WEB-GZIP1, #WEB-MEM1, #MARKETING-README1) |
 | [Revision-Screen-Shape-2026-12-18.md](Revision-Screen-Shape-2026-12-18.md) | The screen shape in detail, with before/after screenshots (`Screenshots/Screen-Shape-2026-12-18`) |
 
 ## Scenes
@@ -66,7 +67,15 @@ The shared tools, the same files as in the other games (the pillar games are the
 
 ## Marketing
 
-`Marketing/` holds this game's material: `Logos` (the game's logos; Logo 02 is also the icon, in `Assets`), `Itch.io Page` (texts), `Itch.io Covers` and `Mac Fix (Unsigned Apps).txt` (what to answer a player whose Mac says the app is damaged). When the page changes, change it here too.
+The itch.io page: https://osakastudios.itch.io/afropenguin. `Marketing/` holds this game's material and is the source of truth (a backup of every page lives in the studio's marketing backup):
+
+- `Itch.io Covers`: the 630 x 500 cover itch.io shows, its 1260 x 1000 master and the original art
+- `Itch.io Page`: the page texts (`Description (itch).html` = what is live, `Description.html` = the older text), header, background, theme and section headers
+- `Itch.io Screenshots`: the page screenshots, 16:9; old ones kept as "(Not Used)"
+- `Logos`: the game's logos
+- `Mac Fix (Unsigned Apps).txt`: what to answer a player whose Mac says the app is damaged
+
+When the page changes on itch.io, change it here too (and the backup).
 
 ## Fonts
 
