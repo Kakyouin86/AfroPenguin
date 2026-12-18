@@ -20,6 +20,7 @@ Unity 2020.3.49f1. The project is at the root of the repo.
 | [Changelog-2026-12-18-Screenshots.md](Changelog-2026-12-18-Screenshots.md) | itch.io screenshots in 16:9, 1920 x 1080: menu, level, two intro cards, the Good Ending (#AFRO-SHOTS1) |
 | [Changelog-2026-12-18-Parity.md](Changelog-2026-12-18-Parity.md) | Web Gzip + fallback and memory 32 like every game; README Marketing section (#WEB-GZIP1, #WEB-MEM1, #MARKETING-README1) |
 | [Changelog-2026-12-18-User-Settings.md](Changelog-2026-12-18-User-Settings.md) | Unity's UserSettings folder (this computer's editor preferences) ignored by git, as in every other game (#GIT-USERSETTINGS1). |
+| [Changelog-2026-12-18-Itch.md](Changelog-2026-12-18-Itch.md) | itch.io: v3.0 up (v2.0 hidden), frame 960 x 540, 16:9 screenshots, Last update December 18, devlog 01 (#ITCH-UP5) |
 | [Revision-Screen-Shape-2026-12-18.md](Revision-Screen-Shape-2026-12-18.md) | The screen shape in detail, with before/after screenshots (`Screenshots/Screen-Shape-2026-12-18`) |
 
 ## Scenes
