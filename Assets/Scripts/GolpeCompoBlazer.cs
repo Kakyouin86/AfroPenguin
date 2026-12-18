@@ -7,8 +7,10 @@ using UnityEngine;
 /// not exist, which writes an error in the Console on every hit. Now AfroPenguinSettings > Level > Shots Destroy decides
 /// (default Enemies And Pickups: never the scenery or the goal); a trigger of the scenery stops the shot.
 /// (2026-12-18 #AFRO-SHOTS2) In v2.0 the shots never hit anything: no Rigidbody on the shots, the enemies or the pickups,
-/// so Unity sent no OnTriggerEnter. The shot prefab now has a kinematic Rigidbody (no gravity): it hits the triggers it
-/// flies into (enemies, fires, pickups) and still flies through solid walls, as before.
+/// so Unity sent no OnTriggerEnter. The shot prefab now has a kinematic Rigidbody (no gravity) and a trigger collider: it
+/// hits the triggers it flies into (enemies, fires, pickups) and stops on solid scenery; the penguin never bumps into it.
+/// (2026-12-18 #AFRO-PUNCH-OFF1) Nothing spawns a shot in play: the Golpe and GolpeBlazer components on the penguin are
+/// off in 06 - Nivel 01 (since v1.0), so Fire1 / Fire2 only play the punch animation. Turning them on is Leo's call.
 /// (2026-12-17 #AFRO-LEAK1) The explosion is removed when it is over (v2.0 kept every one in the scene).
 /// </summary>
 public class GolpeCompoBlazer : MonoBehaviour

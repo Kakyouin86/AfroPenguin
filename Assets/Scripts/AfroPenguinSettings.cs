@@ -82,10 +82,14 @@ public class AfroPenguinSettings : ScriptableObject
     // (2026-12-18 #AFRO-SHOTS2) In v2.0 the shots never hit anything at all: no Rigidbody on the shots, the enemies or the
     // pickups, so Unity sent no trigger. The shot prefabs now carry a kinematic Rigidbody.
     [Header("Level")]
-    [Tooltip("What a shot destroys when it hits it. Enemies And Pickups (default) = enemies, fires and the pickups, never "
-        + "the scenery or the goal. Enemies Only = only enemies and fires. Everything As V2 = anything but the penguin, as "
-        + "the v2.0 code asked (the goal too: the level could not be finished). Live in Play.")]
-    public ShotTargets shotsDestroy = ShotTargets.EnemiesAndPickups;
+    // (2026-12-18 #AFRO-PUNCH-OFF1) Only matters once the Golpe / GolpeBlazer components on the penguin are on (off since
+    // v1.0). Default Enemies Only: with pickups, a shot took the bad ones (notes, beer, cigarettes) away with no penalty.
+    [Tooltip("What a shot destroys when it hits it (only once the penguin's Golpe / GolpeBlazer components are on: off in "
+        + "the level since v1.0, the punch keys only play the animation). Enemies Only (default) = enemies and fires. "
+        + "Enemies And Pickups = the pickups too, with no score and no penalty (the bad ones could be shot away). "
+        + "Everything As V2 = anything but the penguin, as the v2.0 code asked (the goal too: the level could not be "
+        + "finished). Live in Play.")]
+    public ShotTargets shotsDestroy = ShotTargets.EnemiesOnly;
 
     // (2026-12-18 #AFRO-FALL1) Nothing caught a penguin that fell out of the level: it fell for good, no game over.
     [Tooltip("What happens when the penguin falls below the level (Fall Depth under the lowest point the ground can have). "
@@ -136,7 +140,7 @@ public class AfroPenguinSettings : ScriptableObject
     /// <summary>(#AFRO-FALL1) How far under the ground's lowest point a fall counts (no asset: 20).</summary>
     public static float FallDepth { get { return Mathf.Max(1f, Current.fallDepth); } }
 
-    /// <summary>What a shot destroys (no asset: enemies and pickups).</summary>
+    /// <summary>What a shot destroys (no asset: enemies only).</summary>
     public static ShotTargets ShotsDestroy { get { return Current.shotsDestroy; } }
 
     private static AfroPenguinSettings loaded;

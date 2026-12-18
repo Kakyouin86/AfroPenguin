@@ -1,5 +1,7 @@
 # AfroPenguin: changelog 2026-12-18b, review of the 12-17/12-18 revision (#AFRO-SHOTS2, #AFRO-FALL1, #AFRO-CHEATS2, #AFRO-SCENES2)
 
+> **Correction (2026-12-18c):** the punches still hit nothing in play. The Golpe and GolpeBlazer components on the penguin are off in 06 - Nivel 01 (since v1.0), so no shot is ever spawned; #AFRO-SHOTS2 only matters once they are turned on. See Changelog-2026-12-18c.md.
+
 ### Summary
 ```
 Review of the revision: the punches hit for the first time (#AFRO-SHOTS2), falling out of the level is a game over (#AFRO-FALL1), a cheat jump from the pause or the end screen no longer freezes the game (#AFRO-CHEATS2), Play's default scene (#AFRO-SCENES2)

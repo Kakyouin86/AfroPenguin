@@ -13,7 +13,8 @@ Unity 2020.3.49f1. The project is at the root of the repo.
 | [Changelog-2026-12-17.md](Changelog-2026-12-17.md) | Revision: end screen buttons open the right scenes again, every hit can end the game, punches no longer destroy the level, diagnostics in the log, F2 cheat panel, settings, infotips, shared tools, intro, numbered scenes, Not Used (#AFRO-*) |
 | [Revision-AfroPenguin-2026-12-17.md](Revision-AfroPenguin-2026-12-17.md) | The revision in detail: every finding, what was done, how it was checked and what to do if it fails |
 | [Changelog-2026-12-18.md](Changelog-2026-12-18.md) | Screen shape: the same 16:9 picture on every screen, black bars where it does not fit, canvases on Expand (#SCREEN-SHAPE1) |
-| [Changelog-2026-12-18b.md](Changelog-2026-12-18b.md) | Review of the revision: the punches hit for the first time, falling out of the level is a game over, cheat jump from the pause, Play's default scene (#AFRO-SHOTS2, #AFRO-FALL1, #AFRO-CHEATS2, #AFRO-SCENES2) |
+| [Changelog-2026-12-18b.md](Changelog-2026-12-18b.md) | Review of the revision: shots that can hit (only once the punches are turned on, see 18c), falling out of the level is a game over, cheat jump from the pause, Play's default scene (#AFRO-SHOTS2, #AFRO-FALL1, #AFRO-CHEATS2, #AFRO-SCENES2) |
+| [Changelog-2026-12-18c.md](Changelog-2026-12-18c.md) | Second review, the whole game: the punches are off in the level (since v1.0), shots ready for when they are on; duplicate mountains off; terrain drawn instanced (#AFRO-PUNCH-OFF1, #AFRO-PERF1) |
 | [Revision-Screen-Shape-2026-12-18.md](Revision-Screen-Shape-2026-12-18.md) | The screen shape in detail, with before/after screenshots (`Screenshots/Screen-Shape-2026-12-18`) |
 
 ## Scenes
@@ -27,7 +28,7 @@ Numbered in play order, as in the other games: `00 - Osaka Studios`, `01 - Menu`
 - **Screen > Screen Shape:** how the picture fits a screen that is not 16:9: Exact 16x9 (default: the 16:9 picture, black bars where it does not fit), Keep 16x9 Picture (bars only on narrower screens), Fill Screen (no bars, the sides are cut). Live in Play.
 - **Cheat panel:** On / Off and its key (F2). On in every build, release too; Off for a build without cheats.
 - **Osaka Studios logo:** how it can be skipped (key, button or click / key or button only / no skip).
-- **Level > Shots Destroy:** what a punch destroys: Enemies And Pickups (default), Enemies Only, or Everything As V2 (the scenery and the goal too, as the v2.0 code asked; in v2.0 the punches never hit anything, #AFRO-SHOTS2).
+- **Level > Shots Destroy:** what a punch destroys once the punches are on (off in the level since v1.0): Enemies Only (default), Enemies And Pickups, or Everything As V2 (the scenery and the goal too, as the v2.0 code asked; in v2.0 the punches never hit anything, #AFRO-SHOTS2).
 - **Level > Fall Out Of Level / Fall Depth:** falling under the level is a game over (default) or nothing (as v2.0); how far under the terrain it counts (20) (#AFRO-FALL1).
 - **Social icons:** Shown or Hidden; which ones, their order and links.
 - Under the settings, **QA cheats (Play only)**: the same buttons as the F2 panel.
