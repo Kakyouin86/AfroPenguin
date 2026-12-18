@@ -14,3 +14,8 @@ Leo, 2026-12-18, on the itch report: "Podriamos sacar el WIP sin duda", "[la cap
 - **Old screenshots:** the three 2021 ones saved this afternoon as "(Not Used)" are deleted here and in the marketing backup (they stay in git history).
 - **Checked:** the scene diff (one line); the edit page after a reload lists only the four v3.0 files. Not played: the menu without the badge is seen in the next build.
 - **To undo:** `Sub Text` back on; the 2021 screenshots from git history (commit 19229b6). The v2.0 uploads cannot be restored, only uploaded again from an old build.
+
+## Rebuilt and uploaded (2026-12-18, evening)
+
+- Leo rebuilt the four v3.0 zips with the badge off (Windows 18:40, Mac 18:43, Linux 18:44, Web 18:48), same names, so they replaced the v3.0 rows on itch in place (platforms kept, 172 / 182 / 188 / 153 MB). The web one is ticked again as played in the browser; frame 960 x 540.
+- **Checked:** the zips open with no CRC error, one folder each (Mac with its permissions .txt), web files gzip; the Windows build ran 30 s headless to the Main Menu with no exception, version 3.0; the web build from a local server shows the menu without the badge; the public itch page lists the three downloads and its embedded game reaches the menu without the badge. Not played further; Mac and Linux not run.
