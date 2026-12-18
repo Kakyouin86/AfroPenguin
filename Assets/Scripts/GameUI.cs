@@ -2,11 +2,11 @@
 using TMPro;
 
 /// <summary>
-/// The level's screen (Canvas of Nivel 01): the score, the pause screen and the end screen with its buttons.
+/// The level's screen (Canvas of Level 01): the score, the pause screen and the end screen with its buttons.
 /// (2026-12-17 #AFRO-ENDINGS1) The buttons loaded scenes by their NUMBER in Build Settings (7, 0, 4, 5, 6). When the
 /// Osaka Studios logo became scene 0 (v2.0), every number pointed one scene too early: Restart opened the Super Bad
 /// Ending, Menu opened the logo again, View Ending with more than 100 points opened Intro 03 and the other two endings
-/// were swapped. They now name the scene (AfroPenguinScenes): Restart = Pre-Nivel 01, Menu = Menu, View Ending = Good
+/// were swapped. They now name the scene (AfroPenguinScenes): Restart = PreLoad, Menu = Menu, View Ending = Good
 /// (more than 100) / Super Bad (below 0) / Bad (the rest), as in v1.
 /// (2026-12-17 #AFRO-TIME1) Every button sets the time running again before it loads (v2.0 could load the next scene
 /// with time stopped); one load only; every button goes to the diagnostics log.

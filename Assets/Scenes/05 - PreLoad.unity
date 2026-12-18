@@ -234,7 +234,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   delayBeforeLoading: 2.5
-  sceneNameToLoad: Nivel 01
+  sceneNameToLoad: Level 01
   timeElapsed: 0
 --- !u!4 &637584175
 Transform:

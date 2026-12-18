@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 
 /// <summary>
-/// The level's rules (on the Game Manager object of Nivel 01): the score, the pause (Esc), the win (the goal) and the
+/// The level's rules (on the Game Manager object of Level 01): the score, the pause (Esc), the win (the goal) and the
 /// game over (health at 0).
 /// (2026-12-17 #AFRO-GM1) One per level. v2.0 kept it alive across scenes (DontDestroyOnLoad): back in the menu, Esc still
 /// paused (time stopped, errors: no music and no pause screen there) and a new game started with the old score. Now it

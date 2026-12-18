@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// A coin or note of Nivel 01: goes up and down (Bob Height, Bob Speed) and turns (Rotate Speed).
+/// A coin or note of Level 01: goes up and down (Bob Height, Bob Speed) and turns (Rotate Speed).
 /// </summary>
 public class CoinController : MonoBehaviour
 {

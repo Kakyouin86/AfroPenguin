@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// A common enemy of Nivel 01: touching it takes Daño health and plays its sound.
+/// A common enemy of Level 01: touching it takes Daño health and plays its sound.
 /// (2026-12-17 #AFRO-DEATH1) The damage goes through Jugador1.TakeDamage: at 0 health the game over comes at once.
 /// </summary>
 public class DamageEnemigosComunes : MonoBehaviour

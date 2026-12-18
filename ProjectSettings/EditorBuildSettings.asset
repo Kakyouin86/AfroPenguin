@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/Scenes/00 - Osaka Studios.unity
     guid: a49e33b2464f1bd4f912de45f3b88267
   - enabled: 1
-    path: Assets/Scenes/01 - Menu.unity
+    path: Assets/Scenes/01 - Main Menu.unity
     guid: d1a17835f9808804984fe57764e35809
   - enabled: 1
     path: Assets/Scenes/02 - Intro 01.unity
@@ -21,10 +21,10 @@ EditorBuildSettings:
     path: Assets/Scenes/04 - Intro 03.unity
     guid: 4dfe5e066945c654a9bfb6370a64e4ae
   - enabled: 1
-    path: Assets/Scenes/05 - Pre-Nivel 01.unity
+    path: Assets/Scenes/05 - PreLoad.unity
     guid: 1f139d7f9ecfe8543877010d3d90574f
   - enabled: 1
-    path: Assets/Scenes/06 - Nivel 01.unity
+    path: Assets/Scenes/06 - Level 01.unity
     guid: 4c2b9e6272d59ac439e4ff0f79ed7fba
   - enabled: 1
     path: Assets/Scenes/07 - Good Ending.unity

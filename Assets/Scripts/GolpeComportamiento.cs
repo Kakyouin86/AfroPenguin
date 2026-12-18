@@ -10,7 +10,7 @@ using UnityEngine;
 /// so Unity sent no OnTriggerEnter. The shot prefab now has a kinematic Rigidbody (no gravity) and a trigger collider: it
 /// hits the triggers it flies into (enemies, fires, pickups) and stops on solid scenery; the penguin never bumps into it.
 /// (2026-12-18 #AFRO-PUNCH-OFF1) Nothing spawns a shot in play: the Golpe and GolpeBlazer components on the penguin are
-/// off in 06 - Nivel 01 (since v1.0), so Fire1 / Fire2 only play the punch animation. Turning them on is Leo's call.
+/// off in 06 - Level 01 (since v1.0), so Fire1 / Fire2 only play the punch animation. Turning them on is Leo's call.
 /// (2026-12-17 #AFRO-LEAK1) The explosion is removed when it is over (v2.0 kept every one in the scene).
 /// </summary>
 public class GolpeComportamiento : MonoBehaviour
