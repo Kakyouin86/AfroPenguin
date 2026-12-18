@@ -118,8 +118,8 @@ MonoBehaviour:
   material: {fileID: -6484488036702951996}
   materialHashCode: -785130800
   m_Version: 1.1.0
-  m_SourceFontFileGUID: ef2ea73364328a542a289618eb3465c9
-  m_SourceFontFile_EditorRef: {fileID: 12800000, guid: ef2ea73364328a542a289618eb3465c9,
+  m_SourceFontFileGUID: f9434197e6464d8438f0c2a4e43853a7
+  m_SourceFontFile_EditorRef: {fileID: 12800000, guid: f9434197e6464d8438f0c2a4e43853a7,
     type: 3}
   m_SourceFontFile: {fileID: 0}
   m_AtlasPopulationMode: 0
@@ -2417,7 +2417,7 @@ MonoBehaviour:
   m_FallbackFontAssetTable: []
   m_CreationSettings:
     sourceFontFileName: 
-    sourceFontFileGUID: ef2ea73364328a542a289618eb3465c9
+    sourceFontFileGUID: f9434197e6464d8438f0c2a4e43853a7
     pointSizeSamplingMode: 0
     pointSize: 73
     padding: 5

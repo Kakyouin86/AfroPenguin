@@ -4,6 +4,9 @@ using UnityEngine;
 /// (2026-12-16 #SOCIAL1) The game's own settings, edited in the Inspector: Assets/Resources/AfroPenguinSettings.asset
 /// (Tools > AfroPenguin Settings selects it). Every option is an enum. While the asset does not exist, the defaults
 /// below are used. Read live: a change made in the Inspector during Play shows at once.
+/// (2026-12-17 #AFRO-SETTINGS1) Cheat panel, logo skip and shots options added; the Inspector (AfroPenguinSettingsEditor)
+/// also has the cheat panel's buttons as "QA cheats (Play only)", and "Restore Defaults" on top puts back the values
+/// written here.
 /// </summary>
 public class AfroPenguinSettings : ScriptableObject
 {
@@ -17,6 +20,62 @@ public class AfroPenguinSettings : ScriptableObject
         [Tooltip("The icons are shown.")]
         Shown = 1,
     }
+
+    /// <summary>An option that is on or off. (2026-12-17 #AFRO-SETTINGS1)</summary>
+    public enum OnOff
+    {
+        Off = 0,
+        On = 1,
+    }
+
+    /// <summary>What the penguin's shots (Fire1 / Fire2) destroy when they hit it. (2026-12-17 #AFRO-SHOTS1)</summary>
+    public enum ShotTargets
+    {
+        [Tooltip("Enemies only (and fires). Coins, notes, hearts, the goal and the scenery are left alone.")]
+        EnemiesOnly = 0,
+        [Tooltip("Enemies and the pickups (coins, notes, cigarettes, beer, hearts): as v2.0 played, without destroying the "
+            + "scenery or the goal.")]
+        EnemiesAndPickups = 1,
+        [Tooltip("Everything the shot touches but the penguin, as v2.0: the platforms, the floor pieces and the goal too "
+            + "(shooting the goal made the level impossible to finish).")]
+        EverythingAsV2 = 2,
+    }
+
+    // (2026-12-17 #AFRO-CHEATS1) Leo: "f2, settings, cheats". Same panel, key and switch as the other games.
+    [Header("Cheat panel (every build, release too)")]
+    [Tooltip("The Cheat Panel Key (F2 by default) opens the cheat panel in EVERY build, release too: win, game over, "
+        + "restart, god mode, full health, score, game speed, hide UI, go to scene. Off = no cheat panel (nothing opens, "
+        + "every cheat back to normal). The Cheat Panel Key again, Esc or a click outside the panel closes it (that Esc "
+        + "does not pause the game).")]
+    public OnOff cheatPanel = OnOff.On;
+
+    [Tooltip("The key that opens and closes the cheat panel (default F2: F1 opens the browser's help in the web build). Any key; "
+        + "pick one the game does not use (arrows, W A S D, Space, the mouse buttons and Esc are the game's). While the panel "
+        + "is open, Esc or a click outside it also closes it. This key never skips the Osaka Studios logo or a \"press any "
+        + "key\" screen. Live in Play.")]
+    public KeyCode cheatPanelKey = KeyCode.F2;
+
+    // (2026-12-17 #OSAKA-SKIP3) The logo's skip, in the settings as in the other games.
+    [Header("Screen")]
+    [Tooltip("(2026-12-18 #SCREEN-SHAPE1) How the picture fits a screen that is not 16:9 (a 16:10 laptop, 4:3, the 960x600 "
+        + "web frame, 21:9). Keep 16x9 Picture = a narrower screen shows the same 16:9 picture with black bars "
+        + "above and below, nothing cut; a wider one shows a little more at the sides. Exact 16x9 = always the 16:9 "
+        + "picture, bars at the sides too on a wider screen (default here: the menus and backgrounds are 16:9 pictures, so a 21:9 screen showed their edges and the camera's blue). Fill Screen = no bars, as the old versions: a narrower "
+        + "screen loses the sides. Live in Play. The menus and the score always fit (canvases on Expand, #UI-EXPAND1).")]
+    public GameScreenShape.Mode screenShape = GameScreenShape.Mode.Exact16x9;   // the menus and backgrounds are 16:9 pictures: a wider screen showed their edges
+
+    [Header("Osaka Studios logo")]
+    [Tooltip("How the Osaka Studios logo can be skipped. Key Button Or Click (default) = any key, joystick button or mouse "
+        + "click. Key Or Button Only = clicks do not skip. No Skip = it always plays to the end. The Cheat Panel Key and "
+        + "clicks on the cheat panel never skip it. Live in Play.")]
+    public OsakaStudios.SkipMode osakaStudiosSkip = OsakaStudios.SkipMode.KeyButtonOrClick;
+
+    // (2026-12-17 #AFRO-SHOTS1) v2.0's shots destroyed anything they touched but the penguin, the goal included.
+    [Header("Level")]
+    [Tooltip("What a shot destroys when it hits it. Enemies And Pickups (default) = enemies, fires and the pickups, as v2.0 "
+        + "played, but never the scenery or the goal. Enemies Only = only enemies and fires. Everything As V2 = anything but "
+        + "the penguin, as v2.0 (the goal too: the level could not be finished). Live in Play.")]
+    public ShotTargets shotsDestroy = ShotTargets.EnemiesAndPickups;
 
     [Header("Social icons")]
     [Tooltip("The itch.io, Instagram and YouTube icons at the bottom right of the main menu. Hidden or Shown (default). "
@@ -40,6 +99,21 @@ public class AfroPenguinSettings : ScriptableObject
     {
         get { return Current.socialIcons == SocialIconsMode.Shown ? Current.socialIconRow : null; }
     }
+
+    /// <summary>The cheat panel is allowed (no asset: on).</summary>
+    public static bool CheatPanelOn { get { return Current.cheatPanel == OnOff.On; } }
+
+    /// <summary>The key that opens / closes the cheat panel (no asset: F2).</summary>
+    public static KeyCode CheatPanelKey { get { return Current.cheatPanelKey; } }
+
+    /// <summary>How the Osaka Studios logo can be skipped (no asset: key, button or click).</summary>
+    /// <summary>(#SCREEN-SHAPE1) How the picture fits a screen that is not 16:9 (GameScreenShape reads it).</summary>
+    public static GameScreenShape.Mode ScreenShape { get { return Current.screenShape; } }
+
+    public static OsakaStudios.SkipMode OsakaStudiosSkip { get { return Current.osakaStudiosSkip; } }
+
+    /// <summary>What a shot destroys (no asset: enemies and pickups).</summary>
+    public static ShotTargets ShotsDestroy { get { return Current.shotsDestroy; } }
 
     private static AfroPenguinSettings loaded;
     private static AfroPenguinSettings defaults;

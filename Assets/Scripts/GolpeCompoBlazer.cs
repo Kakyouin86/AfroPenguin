@@ -1,16 +1,27 @@
-﻿using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// The blazer shot (BalaBlazer prefab, Fire2): the same as the punch shot (GolpeComportamiento), its own look.
+/// (2026-12-17 #AFRO-SHOTS1) v2.0 destroyed ANYTHING the shot touched but the penguin: the platforms, the floor pieces
+/// and the goal too (shooting the goal made the level impossible to finish). It also asked for a tag "Escena" that does
+/// not exist, which writes an error in the Console on every hit. Now AfroPenguinSettings > Level > Shots Destroy decides
+/// (default Enemies And Pickups: as v2.0 played, never the scenery or the goal); solid scenery stops the shot.
+/// (2026-12-17 #AFRO-LEAK1) The explosion is removed when it is over (v2.0 kept every one in the scene).
+/// </summary>
 public class GolpeCompoBlazer : MonoBehaviour
 {
+    [Tooltip("Seconds before the shot disappears by itself.")]
     public float tiempoDeVidaBala;
+    [Tooltip("Speed of the shot (units per second, forward).")]
     public float velocidadBala;
+    [Tooltip("Explosion when the shot hits something.")]
     public ParticleSystem explosion;
+
+    private bool done;
 
     private void Awake()
     {
-        Invoke("Destruir", tiempoDeVidaBala);
+        Destroy(gameObject, tiempoDeVidaBala);
     }
 
     void Update()
@@ -20,16 +31,18 @@ public class GolpeCompoBlazer : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player")) return;
-        if (other.CompareTag("Escena")) return;
-
-        Destroy(other.gameObject);
-        Destruir();
-        Instantiate(explosion, transform.position, transform.rotation);
-
-    }
-    private void Destruir()
-    {
+        if (done)
+            return;
+        GolpeComportamiento.ShotHit hit = GolpeComportamiento.Judge(other);
+        if (hit == GolpeComportamiento.ShotHit.FlyThrough)
+            return;
+        done = true;
+        if (hit == GolpeComportamiento.ShotHit.Destroy)
+        {
+            GameDiagnostics.Event("Shot", "Destroyed '" + other.name + "'");
+            Destroy(other.gameObject);
+        }
+        GolpeComportamiento.Explode(explosion, transform.position, transform.rotation);
         Destroy(gameObject);
     }
 }

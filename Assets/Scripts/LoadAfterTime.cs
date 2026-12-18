@@ -1,22 +1,35 @@
-﻿using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
+/// <summary>
+/// Pre-Nivel 01: loads Scene Name To Load after Delay Before Loading seconds.
+/// (2026-12-17 #AFRO-SCENES1) One load only (v2.0 asked for the scene again every frame until it opened, and set the time
+/// scale every frame); the name is read with or without its number.
+/// </summary>
 public class LoadAfterTime : MonoBehaviour
 {
+    [Tooltip("Seconds before the next scene loads.")]
     public float delayBeforeLoading = 2.5f;
+    [Tooltip("The scene to load, with or without its number (\"Nivel 01\" or \"06 - Nivel 01\").")]
     public string sceneNameToLoad;
+    [Tooltip("Read-out (Play): seconds since the scene opened.")]
     public float timeElapsed = 0.0f;
 
+    private bool loading;
+
+    void Start()
+    {
+        Time.timeScale = 1.0f;
+    }
 
     public void Update()
     {
-        Time.timeScale = 1.0f;
+        if (loading)
+            return;
         timeElapsed += Time.deltaTime;
         if (timeElapsed >= delayBeforeLoading)
         {
-            SceneManager.LoadScene(sceneNameToLoad);
+            loading = true;
+            AfroPenguinScenes.Load(sceneNameToLoad);
         }
     }
 }
