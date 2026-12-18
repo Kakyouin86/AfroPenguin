@@ -66,6 +66,7 @@ public class Jugador1 : MonoBehaviour
 
     private Vector3 moverDireccion;
     private bool dead;
+    private float fallLimit = float.NegativeInfinity;   // (#AFRO-FALL1) under this height = out of the level
 
     /// <summary>The penguin of the level (null outside it).</summary>
     public static Jugador1 instance;
@@ -86,6 +87,10 @@ public class Jugador1 : MonoBehaviour
     void Start()
     {
         controlador = GetComponent<CharacterController>();
+        // (#AFRO-FALL1) The ground can never be lower than the terrain's own position (its heights only go up from there).
+        Terrain ground = Terrain.activeTerrain;
+        float lowest = ground != null ? ground.transform.position.y : transform.position.y - 100f;
+        fallLimit = lowest - AfroPenguinSettings.FallDepth;
         anim = GetComponent<Animator>();
         currentHealth = maxHealth;
         if (healthBar != null)
@@ -99,6 +104,10 @@ public class Jugador1 : MonoBehaviour
 
         if (!dead && currentHealth <= 0)
             Die("health at 0");
+
+        // (2026-12-18 #AFRO-FALL1) Out of the level and falling: a game over (before: it fell for good).
+        if (!dead && AfroPenguinSettings.FallIsGameOver && transform.position.y < fallLimit)
+            Die("fell out of the level");
 
         if (!GameManager.Playing || AfroPenguinCheatPanel.IsOpen || controlador == null)
             return;

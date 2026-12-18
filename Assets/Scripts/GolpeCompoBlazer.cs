@@ -5,7 +5,10 @@ using UnityEngine;
 /// (2026-12-17 #AFRO-SHOTS1) v2.0 destroyed ANYTHING the shot touched but the penguin: the platforms, the floor pieces
 /// and the goal too (shooting the goal made the level impossible to finish). It also asked for a tag "Escena" that does
 /// not exist, which writes an error in the Console on every hit. Now AfroPenguinSettings > Level > Shots Destroy decides
-/// (default Enemies And Pickups: as v2.0 played, never the scenery or the goal); solid scenery stops the shot.
+/// (default Enemies And Pickups: never the scenery or the goal); a trigger of the scenery stops the shot.
+/// (2026-12-18 #AFRO-SHOTS2) In v2.0 the shots never hit anything: no Rigidbody on the shots, the enemies or the pickups,
+/// so Unity sent no OnTriggerEnter. The shot prefab now has a kinematic Rigidbody (no gravity): it hits the triggers it
+/// flies into (enemies, fires, pickups) and still flies through solid walls, as before.
 /// (2026-12-17 #AFRO-LEAK1) The explosion is removed when it is over (v2.0 kept every one in the scene).
 /// </summary>
 public class GolpeCompoBlazer : MonoBehaviour
