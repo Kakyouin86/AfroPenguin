@@ -58,3 +58,6 @@ sysinfo.txt
 # Crashlytics generated file
 crashlytics-build.properties
 
+
+# Unity editor preferences of this computer (recent scenes, last folders): never versioned (#GIT-USERSETTINGS1)
+/[Uu]ser[Ss]ettings/
