@@ -7,9 +7,9 @@ Scenes with English names as the other games (#AFRO-SCENES3), the Osaka Studios 
 
 ### Description
 ```
-SCENES (#AFRO-SCENES3). 01 - Menu = 01 - Main Menu, 05 - Pre-Nivel 01 = 05 - PreLoad, 06 - Nivel 01 = 06 - Level 01 (as Stranded and the other games). Renamed with their .meta (same GUIDs); Build Settings, the names typed in the scenes (Osaka Studios > Next Scene, Intro 03 > Scene Name, PreLoad > Scene Name To Load, the three endings > Scene Name) and AfroPenguinScenes (Menu, PreLevel, Level) follow.
+SCENES (#AFRO-SCENES3). 01 - Menu = 01 - Main Menu, 05 - Pre-Nivel 01 = 05 - PreLoad, 06 - Nivel 01 = 06 - Level 01 (as the other games). Renamed with their .meta (same GUIDs); Build Settings, the names typed in the scenes (Osaka Studios > Next Scene, Intro 03 > Scene Name, PreLoad > Scene Name To Load, the three endings > Scene Name) and AfroPenguinScenes (Menu, PreLevel, Level) follow.
 OSAKA LOGO (#AFRO-LOGO1). The logo (4000 x 2400, 5:3) was drawn into a 1920 x 1080 rect (16:9): 6.7% wider than it is. Preserve Aspect on: 1800 x 1080, centred, same height.
-PROJECT SETTINGS (#AFRO-PROJECT1). Web default size 960 x 540 (was 960 x 600, 16:10; the game is 16:9 and the itch page frame is 960 x 540). Incremental GC on, as Stranded and the pillars (desktop builds: shorter garbage-collection hitches).
+PROJECT SETTINGS (#AFRO-PROJECT1). Web default size 960 x 540 (was 960 x 600, 16:10; the game is 16:9 and the itch page frame is 960 x 540). Incremental GC on, as the other games (desktop builds: shorter garbage-collection hitches).
 ```
 
 ### Decisions (Leo, 2026-12-18)

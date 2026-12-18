@@ -8,7 +8,7 @@ Web Gzip + decompression fallback and memory 32 like every game (#WEB-GZIP1, #WE
 ### Description
 Leo, 2026-12-18: "yo quiero siempre que todos los proyectos queden bien parejos en todo lo que se pueda", and on the open choices "Lo que vos digas".
 
-- **Web compression the same in every game (#WEB-GZIP1).** Player Settings > Publishing Settings (WebGL): **Gzip + Decompression Fallback on**, in all 8 Osaka Studios games (Racer X, Akuma No Yoru and Noir Storm were Brotli; every game but Oki had the fallback off). With the fallback the page loads on any host, whether or not it sends `Content-Encoding`; Gzip unpacks fast in the browser when it has to. The download is a little bigger than Brotli. Nothing changes in Unity or in the desktop builds.
+- **Web compression the same in every game (#WEB-GZIP1).** Player Settings > Publishing Settings (WebGL): **Gzip + Decompression Fallback on**, in every Osaka Studios game (this one was already Gzip; the fallback was off). With the fallback the page loads on any host, whether or not it sends `Content-Encoding`; Gzip unpacks fast in the browser when it has to. The download is a little bigger than Brotli. Nothing changes in Unity or in the desktop builds.
 - **Web memory 32 (#WEB-MEM1).** `webGLMemorySize` 16 -> 32, like the other games (the initial heap; it still grows as needed).
 - **README: Marketing section (#MARKETING-README1).** `Docs/README.md` has the same "Marketing" section as every game: the itch.io address and what each `Marketing/` folder holds. The index of all games is in the studio's marketing backup.
 
