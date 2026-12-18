@@ -1,5 +1,7 @@
 # AfroPenguin: changelog 2026-12-18c, second review: whole game (#AFRO-PUNCH-OFF1, #AFRO-PERF1)
 
+> **Correction (2026-12-18e, #AFRO-PERF1):** Mountains 07 is ON again. It is an exact copy of Mountains 01, but the copy is part of the v1.0 look: in forward rendering each copy adds its own light pass, so the lavender light hits the slopes twice. Without it the left mountain and the snow slope came out clearly darker and greyer (a Play render: about 80,000 pixels changed from the start camera). Turning it off for speed needs the same brightness some other way: Leo decides. The terrain change (instanced, plain shadows) stays: no visible difference.
+
 ### Summary
 ```
 Second review, the whole game: the punches are off in the level since v1.0 (the punch keys only play the animation), shots made safe for the day they are on (#AFRO-PUNCH-OFF1); duplicate mountains off and the terrain drawn instanced (#AFRO-PERF1)
@@ -22,5 +24,5 @@ PERFORMANCE (#AFRO-PERF1). Mountains 07 was an exact copy of Mountains 01 (same 
 - Enemy Model 06 patrols outside the level (no collider, harmless).
 
 ### If something fails
-- Mountains missing somewhere: turn Mountains 07 back on (it was identical to Mountains 01).
+- Mountains 07 was turned back on (see the correction at the top).
 - Compiled with Unity 2020.3.49f1's compiler, 0 errors. **Not played yet.**
