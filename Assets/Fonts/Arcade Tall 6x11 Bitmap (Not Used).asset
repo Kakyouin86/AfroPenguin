@@ -55,7 +55,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 71c1514a6bd24e1e882cebbe1904ce04, type: 3}
-  m_Name: Arcade Tall 6x11 Bitmap
+  m_Name: Arcade Tall 6x11 Bitmap (Not Used)
   m_EditorClassIdentifier:
   m_Version: 1.1.0
   m_FaceInfo:
@@ -80,7 +80,7 @@ MonoBehaviour:
     m_StrikethroughOffset: 5
     m_StrikethroughThickness: 1
     m_TabWidth: 8
-  hashCode: 1737860424
+  hashCode: 1947543099
   material: {fileID: -5718294316094418213}
   materialHashCode: 1666210123
   m_Material: {fileID: -5718294316094418213}
