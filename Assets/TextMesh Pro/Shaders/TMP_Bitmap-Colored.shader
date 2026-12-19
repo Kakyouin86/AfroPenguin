@@ -80,6 +80,15 @@ Shader "TextMeshPro/Bitmap Colored"
 			float _UIMaskSoftnessY;
 			int _UIVertexColorAlwaysGammaSpace;
 
+			// (Rev-2026-12-18 #ARCADE-TALL-FONT2) UnityUI.cginc has UIGammaToLinear only from Unity 2022: Unity 2019 / 2020
+			// stopped on "undeclared identifier 'UIGammaToLinear'". The same curve, here, so the shader compiles in every version.
+			half3 BitmapColoredGammaToLinear(half3 value)
+			{
+				half3 low = 0.0849710 * value - 0.000163029;
+				half3 high = value * (value * (value * 0.265885 + 0.736584) - 0.00980184) + 0.00319697;
+				return (value < (half3)0.0725490) ? low : high; // 18.5 / 255
+			}
+
 			v2f vert (appdata_t v)
 			{
 				float4 vert = v.vertex;
@@ -90,7 +99,7 @@ Shader "TextMeshPro/Bitmap Colored"
 				float4 vPosition = UnityPixelSnap(UnityObjectToClipPos(vert));
 
 				if (_UIVertexColorAlwaysGammaSpace && !IsGammaSpace())
-					v.color.rgb = UIGammaToLinear(v.color.rgb);
+					v.color.rgb = BitmapColoredGammaToLinear(v.color.rgb);
 
 				v2f OUT;
 				OUT.vertex = vPosition;

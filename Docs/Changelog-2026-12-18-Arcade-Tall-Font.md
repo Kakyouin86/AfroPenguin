@@ -8,3 +8,5 @@ Leo, 2026-12-18: "Esta fuente COPIALA A TODOS LOS DEMAS PROYECTOS Y COMITI! TODO
 - **If it fails:** pink or invisible letters → the material lost its shader: check the Bitmap Colored shader is in the project and rerun the generator. Squares → the atlas did not import: reimport `Arcade Tall 6x11 Atlas.png`.
 - **To undo:** delete the three `Arcade Tall 6x11` files (+ `.meta`) and `Tools/arcade_tall_font.py`, and the shader (+ `.meta`).
 - Not seen in Unity yet: imported when the project is opened.
+
+- **Shader fix (#ARCADE-TALL-FONT2):** Unity 2019 / 2020 stopped on "Shader error in 'TextMeshPro/Bitmap Colored': undeclared identifier 'UIGammaToLinear'": that helper is in UnityUI.cginc only from Unity 2022. The shader now carries the same curve itself (BitmapColoredGammaToLinear), so it compiles in every version; the file is the same in every game. If it fails: another "undeclared identifier" in this shader → the same kind of helper missing in this Unity: copy its body into the shader.
