@@ -16,6 +16,8 @@ argument, relative to the project, default Assets/Fonts):
   Arcade Tall 6x11 Atlas.png    the packed atlas the font samples (output)
   Arcade Tall 6x11 Bitmap.asset the TMP font asset (material sub-asset on the Bitmap Colored shader)
   .meta files only when missing, with the fixed GUIDs below, so a rebuild never breaks a reference.
+In a game that does not use the font, Atlas and Bitmap are named "... Atlas (Not Used).png" / "... Bitmap (Not Used).asset"
+(the Sheet keeps its name, like every other font); the script finds that name and keeps it (#ARCADE-TALL-NOTUSED1).
 
 Run from the project root (needs Pillow):  python Tools/arcade_tall_font.py ["Assets/<fonts folder>"]
 The same file in every project; nothing in it is per project.
@@ -30,10 +32,16 @@ ASSETS = os.path.join(ROOT, "Assets")
 NAME = "Arcade Tall 6x11"
 
 
+SUFFIX = ""  # " (Not Used)" in a game that does not use the font (#ARCADE-TALL-NOTUSED1)
+
+
 def find_fonts_folder():
+    global SUFFIX
     for d, _, files in os.walk(ASSETS):
-        if NAME + " Bitmap.asset" in files:
-            return d
+        for suffix in ("", " (Not Used)"):
+            if NAME + " Bitmap" + suffix + ".asset" in files:
+                SUFFIX = suffix
+                return d
     rel = sys.argv[1] if len(sys.argv) > 1 else os.path.join("Assets", "Fonts")
     return os.path.join(ROOT, rel)
 
@@ -381,11 +389,11 @@ def main():
         atlas.paste(img, (x, pad), img)
         rects[ch] = (x, atlas_h - pad - img.height, img.width, img.height)
         x += img.width + pad
-    atlas.save(os.path.join(FONTS, NAME + " Atlas.png"))
+    atlas.save(os.path.join(FONTS, NAME + " Atlas" + SUFFIX + ".png"))
 
     write_if_missing(os.path.join(FONTS, NAME + " Sheet.png.meta"), TEXTURE_META.format(guid=GUID_SHEET))
-    write_if_missing(os.path.join(FONTS, NAME + " Atlas.png.meta"), TEXTURE_META.format(guid=GUID_ATLAS))
-    write_if_missing(os.path.join(FONTS, NAME + " Bitmap.asset.meta"), FONT_META.format(guid=GUID_FONT))
+    write_if_missing(os.path.join(FONTS, NAME + " Atlas" + SUFFIX + ".png.meta"), TEXTURE_META.format(guid=GUID_ATLAS))
+    write_if_missing(os.path.join(FONTS, NAME + " Bitmap" + SUFFIX + ".asset.meta"), FONT_META.format(guid=GUID_FONT))
 
     glyph_rows, char_rows = [], []
     def glyph(index, w, h, bx, by, adv, rx, ry):
@@ -404,7 +412,7 @@ def main():
         glyph(i, w, h, bx, by, ADVANCE, rx, ry)
         char(ord(ch), i)
 
-    font_name = NAME + " Bitmap"
+    font_name = NAME + " Bitmap" + SUFFIX
     asset = f"""%YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
 --- !u!21 &{MATERIAL_FILE_ID}
