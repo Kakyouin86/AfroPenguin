@@ -49,7 +49,7 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
-        if (ended || AfroPenguinCheatPanel.IsOpen)
+        if (ended || AfroPenguinCheatPanel.BlocksGameInput)
             return;
         if (Input.GetButtonDown("Cancel"))
             TogglePauseGame();

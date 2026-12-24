@@ -43,6 +43,8 @@ public static class SceneDefaultsCheckerTools
         int prefabsScanned = 0;
         int prefabsWithDiffs = 0;
         int totalDiffs = 0;
+        int notOpened = 0;        // (2026-12-24 #TOOLS-FIX24)
+        bool cancelled = false;   // (2026-12-24 #TOOLS-FIX24) Cancel used to end in the green "All match"
         bool prevLogEnabled = Debug.unityLogger.logEnabled;
 
         // (Rev-2026-10-03 #AED-12) The progress bar is cleared in a finally: an exception
@@ -60,6 +62,7 @@ public static class SceneDefaultsCheckerTools
                     $"Scanning {System.IO.Path.GetFileName(path)} ({i + 1}/{prefabGuids.Length})",
                     (float)i / prefabGuids.Length))
                 {
+                    cancelled = true;
                     break;
                 }
 
@@ -70,7 +73,7 @@ public static class SceneDefaultsCheckerTools
                     prefabRoot = PrefabUtility.LoadPrefabContents(path);
                     Debug.unityLogger.logEnabled = prevLogEnabled;
 
-                    if (prefabRoot == null) continue;
+                    if (prefabRoot == null) { notOpened++; Debug.LogWarning("[DefaultsChecker][Prefab] Could not open prefab (not scanned): " + path); continue; }
 
                     MonoBehaviour[] components = prefabRoot.GetComponentsInChildren<MonoBehaviour>(true);
                     if (components == null || components.Length == 0) continue;
@@ -97,7 +100,13 @@ public static class SceneDefaultsCheckerTools
             EditorUtility.ClearProgressBar();
         }
 
-        if (totalDiffs == 0)
+        string incomplete = (cancelled ? " <color=orange><b>CANCELLED</b>: the other prefabs were not looked at.</color>" : "")
+            + (notOpened > 0 ? $" <color=orange><b>{notOpened}</b> prefab(s) could NOT be opened.</color>" : "");
+        if (totalDiffs == 0 && incomplete.Length > 0)
+        {
+            Debug.LogWarning($"<color=yellow><b>[DefaultsChecker][Prefab]</b></color> Scanned <b>{prefabsScanned}</b> prefab(s), no differences in those, but the check is not complete." + incomplete);
+        }
+        else if (totalDiffs == 0)
         {
             Debug.Log($"<color=green><b>[DefaultsChecker][Prefab]</b> Scanned <b>{prefabsScanned}</b> prefab(s). All match their script defaults.</color>");
         }
@@ -105,7 +114,7 @@ public static class SceneDefaultsCheckerTools
         {
             Debug.Log($"<color=yellow><b>[DefaultsChecker][Prefab]</b></color> Scanned <b>{prefabsScanned}</b> prefab(s). " +
                       $"<color=orange><b>{prefabsWithDiffs}</b></color> prefab(s) with differences, " +
-                      $"<color=orange><b>{totalDiffs}</b></color> total field(s).");
+                      $"<color=orange><b>{totalDiffs}</b></color> total field(s)." + incomplete);
         }
     }
 

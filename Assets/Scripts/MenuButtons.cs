@@ -1,0 +1,150 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+/// <summary>
+/// (2026-12-24 #AFRO-MENUKEYS1) On a screen with buttons (the main menu, the pause, the end screen): one button is always lit,
+/// the one under the mouse or the one picked with W / S, the arrows or a gamepad; Enter, Space or the gamepad presses it.
+/// It plays the hover and click sounds. The buttons are found by themselves; their colours are on each Button.
+/// (2026-12-24 #SFX-RELEASE1) The click is heard when the mouse button comes up, together with the action. With the keys or a
+/// gamepad both come with the press.
+/// </summary>
+public class MenuButtons : MonoBehaviour
+{
+    private const float QuietTime = 0.15f;   // a screen that opens under the mouse makes no hover sound
+
+    [Tooltip("The button that is lit when the screen opens.")]
+    public Button firstButton;
+    [Tooltip("Seconds before the keys and the gamepad work here. The end screen waits a little: Space also jumps, and a jump at "
+        + "the last moment pressed a button by mistake. The mouse always works.")]
+    [Range(0f, 2f)] public float keysWait = 0f;
+    [Tooltip("Played when a button lights up: the mouse over it, or the keys or gamepad moving to it.")]
+    public AudioClip hoverSound;
+    [Tooltip("Played when a button is pressed.")]
+    public AudioClip clickSound;
+
+    private static AudioSource speaker;
+    private static bool pressHeld;
+
+    private readonly List<Button> buttons = new List<Button>();
+    private float shownAt;
+    private bool ready;
+    private bool quiet;
+    private GameObject selected;   // to light it again after a click on nothing
+    private GameObject underMouse;
+
+    /// <summary>The key that pressed a button is still down: Resume with Space must not make the penguin jump.</summary>
+    public static bool PressStillHeld
+    {
+        get
+        {
+            if (pressHeld && !Input.GetButton("Submit"))
+                pressHeld = false;
+            return pressHeld;
+        }
+    }
+
+    void Awake()
+    {
+        GetComponentsInChildren(true, buttons);
+        for (int i = 0; i < buttons.Count; i++)
+        {
+            buttons[i].onClick.AddListener(Pressed);
+            buttons[i].gameObject.AddComponent<Relay>().menu = this;
+        }
+    }
+
+    void OnEnable()
+    {
+        shownAt = Time.unscaledTime;
+        ready = false;
+        selected = null;
+        underMouse = null;
+    }
+
+    void OnDisable()
+    {
+        EventSystem events = EventSystem.current;
+        if (events != null && !events.alreadySelecting && selected != null && events.currentSelectedGameObject == selected)
+            events.SetSelectedGameObject(null);
+    }
+
+    void Update()
+    {
+        EventSystem events = EventSystem.current;
+        if (events == null)
+            return;
+        if (!ready)
+        {
+            if (Time.unscaledTime - shownAt < keysWait)
+            {
+                if (events.currentSelectedGameObject != null)
+                    events.SetSelectedGameObject(null);
+                return;
+            }
+            ready = true;
+            selected = underMouse != null ? underMouse : firstButton != null ? firstButton.gameObject : null;
+        }
+        if (events.currentSelectedGameObject == null && selected != null)
+        {
+            quiet = true;
+            events.SetSelectedGameObject(selected);
+            quiet = false;
+        }
+    }
+
+    private void MouseOver(GameObject button)
+    {
+        underMouse = button;
+        EventSystem events = EventSystem.current;
+        if (ready && events != null && !events.alreadySelecting && events.currentSelectedGameObject != button)
+            events.SetSelectedGameObject(button);
+    }
+
+    private void Selected(GameObject button)
+    {
+        selected = button;
+        if (ready && !quiet && Time.unscaledTime - shownAt > keysWait + QuietTime)
+            Play(hoverSound);
+    }
+
+    private void Pressed()
+    {
+        pressHeld = Input.GetButton("Submit");
+        Play(clickSound);
+    }
+
+    /// <summary>One speaker for every scene: the click of a button that changes the scene is heard to its end.</summary>
+    private static void Play(AudioClip clip)
+    {
+        if (clip == null)
+            return;
+        if (speaker == null)
+        {
+            GameObject go = new GameObject("Menu Sounds");
+            DontDestroyOnLoad(go);
+            speaker = go.AddComponent<AudioSource>();
+            speaker.playOnAwake = false;
+            speaker.spatialBlend = 0f;
+        }
+        speaker.clip = clip;   // only so that Unity does not unload it, half heard, when the scene changes
+        speaker.PlayOneShot(clip, AfroPenguinSettings.MenuVolume);
+    }
+
+    /// <summary>Tells the screen when the mouse enters one of its buttons and when one is lit.</summary>
+    private class Relay : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, ISelectHandler
+    {
+        public MenuButtons menu;
+
+        public void OnPointerEnter(PointerEventData eventData) { menu.MouseOver(gameObject); }
+
+        public void OnPointerExit(PointerEventData eventData)
+        {
+            if (menu.underMouse == gameObject)
+                menu.underMouse = null;
+        }
+
+        public void OnSelect(BaseEventData eventData) { menu.Selected(gameObject); }
+    }
+}

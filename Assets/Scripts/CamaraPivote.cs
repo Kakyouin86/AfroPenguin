@@ -19,7 +19,7 @@ public class CamaraPivote : MonoBehaviour
         if (objetivo == null)
             return;
         transform.position = objetivo.position;
-        if (AfroPenguinCheatPanel.IsOpen)
+        if (AfroPenguinCheatPanel.BlocksGameInput)
             return;
         Vector3 rotacion = transform.eulerAngles;
         rotacion.y += Input.GetAxis("Mouse X") * velocidadRotacion * Time.deltaTime;

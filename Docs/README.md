@@ -17,6 +17,7 @@ Unity 2020.3.49f1. The project is at the root of the repo.
 | [Changelog-2026-12-18c.md](Changelog-2026-12-18c.md) | Second review, the whole game: the punches are off in the level (since v1.0), shots ready for when they are on; duplicate mountains off; terrain drawn instanced (#AFRO-PUNCH-OFF1, #AFRO-PERF1) |
 | [Changelog-2026-12-18d.md](Changelog-2026-12-18d.md) | Scenes renamed in English (Main Menu, PreLoad, Level 01), the Osaka logo keeps its shape, web size 960 x 540; Leo's decisions (#AFRO-SCENES3, #AFRO-LOGO1, #AFRO-PROJECT1) |
 | [Changelog-2026-12-18e.md](Changelog-2026-12-18e.md) | Missing references and animations checked: nothing broken in the build; 12 unused font assets out of Resources (about 3 MB less in every build); TMP line-breaking files back; audit_animators fix (#AFRO-FONTS1, #AFRO-TMP1, #TOOLS-ANIM1) |
+| [Changelog-2026-12-18f.md](Changelog-2026-12-18f.md) | Story texts of Intro 01 and the three endings off the screen edges (#AFRO-TEXT-MARGIN1) |
 | [Changelog-2026-12-18-Screenshots.md](Changelog-2026-12-18-Screenshots.md) | itch.io screenshots in 16:9, 1920 x 1080: menu, level, two intro cards, the Good Ending (#AFRO-SHOTS1) |
 | [Changelog-2026-12-18-Parity.md](Changelog-2026-12-18-Parity.md) | Web Gzip + fallback and memory 32 like every game; README Marketing section (#WEB-GZIP1, #WEB-MEM1, #MARKETING-README1) |
 | [Changelog-2026-12-18-User-Settings.md](Changelog-2026-12-18-User-Settings.md) | Unity's UserSettings folder (this computer's editor preferences) ignored by git, as in every other game (#GIT-USERSETTINGS1). |
@@ -25,7 +26,10 @@ Unity 2020.3.49f1. The project is at the root of the repo.
 | [Changelog-2026-12-18-Itch-c.md](Changelog-2026-12-18-Itch-c.md) | itch.io: 7 gameplay screenshots, no menu and no ending; files renumbered to the page order (#ITCH-SHOTS7) |
 | [Changelog-2026-12-18-Arcade-Tall-Font.md](Changelog-2026-12-18-Arcade-Tall-Font.md) | Arcade Tall 6x11: an original tall, outlined arcade bitmap font (TextMeshPro) in the Fonts folder, plus its generator `Tools/arcade_tall_font.py`; nothing uses it yet; the Bitmap Colored shader it needs added (#ARCADE-TALL-FONT1) |
 | [Changelog-2026-12-19-Itch.md](Changelog-2026-12-19-Itch.md) | itch.io: tonight's builds uploaded in place, no devlog (#ITCH-UP9) |
+| [Changelog-2026-12-24.md](Changelog-2026-12-24.md) | Shared tools up to date, four new fonts, the F2 panel keeps its clicks and keys, the level music streams, Quit on the web goes back to the logo, the mouse pointer hides in builds, no black screen while editing, menus with keys, gamepad and sounds, bigger pause and end screen (#TOOLS-FIX24, #BUILD-ALL12, #FONTS-EVEN1, #CHEAT-CLICK1, #CHEAT-INPUT1, #CHEAT-CLOSE2, #AUDIO-LOAD1, #WEB-EXIT1, #CURSOR-HIDE1, #EDIT-BLACK1, #SETTINGS-HIDE1, #AFRO-SCORE1, #EDITOR-PACKAGES1, #FONT-WARN1, #GIT-EOL1, #AFRO-MENUKEYS1, #SFX-RELEASE1, #AFRO-MENUSIZE1) |
+| [Curation-2026-12-24.md](Curation-2026-12-24.md) | Everything done in 2026, checked one by one; what was added, what was left as it is, what Leo decided |
 | [Revision-Screen-Shape-2026-12-18.md](Revision-Screen-Shape-2026-12-18.md) | The screen shape in detail, with before/after screenshots (`Screenshots/Screen-Shape-2026-12-18`) |
+| [Transform-Scale-Audit-2026-12-18.md](Transform-Scale-Audit-2026-12-18.md) | Which objects have a scale that is not 1, and how to fix them |
 
 ## Scenes
 
@@ -40,12 +44,16 @@ Numbered in play order, as in the other games: `00 - Osaka Studios`, `01 - Main 
 - **Osaka Studios logo:** how it can be skipped (key, button or click / key or button only / no skip).
 - **Level > Shots Destroy:** what a punch destroys once the punches are on (off in the level since v1.0): Enemies Only (default), Enemies And Pickups, or Everything As V2 (the scenery and the goal too, as the v2.0 code asked; in v2.0 the punches never hit anything, #AFRO-SHOTS2).
 - **Level > Fall Out Of Level / Fall Depth:** falling under the level is a game over (default) or nothing (as v2.0); how far under the terrain it counts (20) (#AFRO-FALL1).
+- **Menus > Menu Volume:** the hover and click sounds of the main menu, the pause and the end screen (0.7; 0 = silent). The sounds and the first lit button are on the `Menu Buttons` component of each screen.
+- **Mouse > Mouse Pointer:** Hidden In Builds Only (default: it hides when a key is used, comes back with the mouse), Hidden With Keys (in the editor too), Always Visible. The pause, the end screen and F2 always show it.
 - **Social icons:** Shown or Hidden; which ones, their order and links.
+- **Editor > Edit Mode Black Screens:** Hidden (default) = the black fade picture of the logo scene is not drawn while you edit. Play and builds do not change.
+- An option that does nothing right now is not shown (Fall Depth when a fall does nothing); its value stays.
 - Under the settings, **QA cheats (Play only)**: the same buttons as the F2 panel.
 
 ## Cheat panel (F2)
 
-F2 in Play (Editor or any build) opens it; F2, Esc or a click outside closes it. Level (win, game over, restart), Penguin (god mode, full health), Score (+100, -100, 0: to see each ending), game speed x0.25 to x6, hide UI, go to scene. Rest the mouse on a button to see what it does.
+F2 in Play (Editor or any build) opens it; F2, Esc or a click outside closes it. While it is open the level goes on but the game gets no mouse or keys: the penguin waits. Level (win, game over, restart), Penguin (god mode, full health), Score (+100, -100, 0: to see each ending), game speed x0.25 to x6, hide UI, go to scene. Rest the mouse on a button to see what it does.
 
 ## Diagnostics (the log)
 
@@ -85,7 +93,7 @@ When the page changes on itch.io, change it here too (and the backup).
 
 ## Fonts
 
-- 112 fonts, the same files in every project. This game uses Barkentina 1, Arcade Classic and Mana, in `Assets/Fonts`. The rest are in `Assets/Fonts/Not Used`.
+- 116 fonts, the same files in every project. This game uses Barkentina 1, Arcade Classic and Mana, in `Assets/Fonts`. The rest are in `Assets/Fonts/Not Used`.
 - A font or text atlas nothing uses ends in "(Not Used)". When the game starts to use one, take the suffix off and move it, always with its `.meta`.
 - The file of *New Super Mario Font U* is missing (source of the atlas `Super Mario Bros 1 Font`). Its texts look right; it is only needed to add letters.
 - A new font goes to every project, as "(Not Used)" where it is not used.

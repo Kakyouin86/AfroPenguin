@@ -20,6 +20,7 @@ public static class MissingReferenceCheckerTools
     private const string PrefabScriptsKey    = KeyPrefix + "PrefabScripts";
     private const string PrefabReferencesKey = KeyPrefix + "PrefabReferences";
     private const string PrefabFailedTexturesKey = KeyPrefix + "PrefabFailedTextures"; // (Rev-2026-11-12 #WEEK-AUDIT R5)
+    private const string PrefabSkippedKey = KeyPrefix + "PrefabSkipped"; // (2026-12-24 #TOOLS-FIX24)
 
     /// <summary>Full check: active scene + every prefab (Tools ▸ Checkers ▸ Run … Now).</summary>
     public static void RunCheck() => Run(forcePrefabScan: true);
@@ -35,6 +36,7 @@ public static class MissingReferenceCheckerTools
             int missingScripts = 0;
             int missingReferences = 0;
             int failedTextures = 0; // (Rev-2026-11-12 #WEEK-AUDIT R5) its own count: a texture that does not import is not a missing reference
+            int skipped = 0; // (2026-12-24 #TOOLS-FIX24) prefabs that could not be opened: not a clean result
             List<string> reportLines = new List<string>();
 
             CheckScene(ref missingScripts, ref missingReferences, reportLines);
@@ -42,7 +44,8 @@ public static class MissingReferenceCheckerTools
             if (forcePrefabScan || !SessionState.GetBool(PrefabsScannedKey, false))
             {
                 int prefabScripts = 0, prefabReferences = 0, prefabFailedTextures = 0;
-                CheckPrefabs(ref prefabScripts, ref prefabReferences, ref prefabFailedTextures, reportLines);
+                CheckPrefabs(ref prefabScripts, ref prefabReferences, ref prefabFailedTextures, ref skipped, reportLines);
+                SessionState.SetInt(PrefabSkippedKey, skipped);
                 SessionState.SetInt(PrefabScriptsKey, prefabScripts);
                 SessionState.SetInt(PrefabReferencesKey, prefabReferences);
                 SessionState.SetInt(PrefabFailedTexturesKey, prefabFailedTextures);
@@ -53,6 +56,7 @@ public static class MissingReferenceCheckerTools
             }
             else
             {
+                skipped = SessionState.GetInt(PrefabSkippedKey, 0);
                 int prefabScripts = SessionState.GetInt(PrefabScriptsKey, 0);
                 int prefabReferences = SessionState.GetInt(PrefabReferencesKey, 0);
                 int prefabFailedTextures = SessionState.GetInt(PrefabFailedTexturesKey, 0);
@@ -65,7 +69,15 @@ public static class MissingReferenceCheckerTools
                 failedTextures += prefabFailedTextures;
             }
 
-            if (missingScripts == 0 && missingReferences == 0 && failedTextures == 0)
+            // (2026-12-24 #TOOLS-FIX24) The green line only when every prefab was opened, as the Missing Script checker does.
+            string skippedNote = skipped > 0
+                ? $" <color=orange><b>{skipped}</b> prefab(s) could NOT be checked</color> (their names are in the warnings of the last full scan)."
+                : "";
+            if (missingScripts == 0 && missingReferences == 0 && failedTextures == 0 && skipped > 0)
+            {
+                Debug.LogWarning("<color=yellow><b>[MissingReferenceChecker]</b></color> Nothing missing in what was checked, but" + skippedNote);
+            }
+            else if (missingScripts == 0 && missingReferences == 0 && failedTextures == 0)
             {
                 Debug.Log("<color=green><b>[MissingReferenceChecker]</b> No missing scripts or references found.</color>");
             }
@@ -73,7 +85,7 @@ public static class MissingReferenceCheckerTools
             {
                 string textures = failedTextures > 0 ? $", textures that do not import: <color=orange><b>{failedTextures}</b></color>" : "";
                 Debug.Log($"<color=yellow><b>[MissingReferenceChecker]</b></color> Missing scripts: <color=orange><b>{missingScripts}</b></color>, " +
-                          $"missing references: <color=orange><b>{missingReferences}</b></color>{textures}");
+                          $"missing references: <color=orange><b>{missingReferences}</b></color>{textures}.{skippedNote}");
             }
 
             if (reportLines.Count > 0)
@@ -165,7 +177,7 @@ public static class MissingReferenceCheckerTools
         return false;
     }
 
-    private static void CheckPrefabs(ref int missingScripts, ref int missingReferences, ref int failedTextures, List<string> reportLines)
+    private static void CheckPrefabs(ref int missingScripts, ref int missingReferences, ref int failedTextures, ref int skipped, List<string> reportLines)
     {
         // (Rev-2026-11-11 #TEX-IMPORT1) Failed texture imports first: they make sprites look missing in the prefabs.
         CheckFailedTextureImports(ref failedTextures, reportLines); // (#WEEK-AUDIT R5) own counter
@@ -183,10 +195,21 @@ public static class MissingReferenceCheckerTools
                 continue;
 
             GameObject asset = AssetDatabase.LoadAssetAtPath<GameObject>(path);
-            if (asset == null) continue;
+            if (asset == null)
+            {
+                skipped++; // (2026-12-24 #TOOLS-FIX24)
+                Debug.LogWarning($"[MissingReferenceChecker] Could not load prefab (not scanned): {path}");
+                continue;
+            }
 
             PrefabAssetType prefabType = PrefabUtility.GetPrefabAssetType(asset);
-            if (prefabType == PrefabAssetType.NotAPrefab || prefabType == PrefabAssetType.MissingAsset)
+            if (prefabType == PrefabAssetType.MissingAsset)
+            {
+                skipped++; // (2026-12-24 #TOOLS-FIX24)
+                Debug.LogWarning($"[MissingReferenceChecker] The prefab this one is made from is missing (not scanned): {path}", asset);
+                continue;
+            }
+            if (prefabType == PrefabAssetType.NotAPrefab)
                 continue;
 
             GameObject contentsRoot = null;
@@ -201,13 +224,20 @@ public static class MissingReferenceCheckerTools
 
                 if (loaded)
                     ScanGameObject(contentsRoot, $"Prefab:{path}", ref missingScripts, ref missingReferences, reportLines);
+                else
+                {
+                    skipped++; // (2026-12-24 #TOOLS-FIX24)
+                    Debug.LogWarning($"[MissingReferenceChecker] Could not open prefab (not scanned): {path}");
+                }
             }
             catch (ArgumentException ex)
             {
+                skipped++; // (2026-12-24 #TOOLS-FIX24)
                 Debug.LogWarning($"[MissingReferenceChecker] Skipping prefab (not valid prefab contents): {path}\n{ex.Message}");
             }
             catch (Exception ex)
             {
+                skipped++; // (2026-12-24 #TOOLS-FIX24)
                 Debug.LogWarning($"[MissingReferenceChecker] Skipping prefab: {path}\n{ex.Message}");
             }
             finally

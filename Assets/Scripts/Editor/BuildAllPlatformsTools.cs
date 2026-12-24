@@ -35,7 +35,7 @@ using UnityEngine;
 /// <para>Scenes = SharedToolsProject.BuildScenes() (null = the enabled scenes of Build Settings, as File ▸ Build does).
 /// Windows, Mac and Linux are built with LZ4HC compression; Web uses the project's WebGL settings and template. What was
 /// there with the same name is replaced. A platform whose module is not installed in this Unity version cannot be ticked.
-/// Unity starts with the platform it is on, switches for the others and goes back to it at the end.</para>
+/// Unity starts with the platform it is on, switches for the others and goes back to Windows at the end (#BUILD-ALL12).</para>
 /// <para>(#BUILD-ALL5) Before each platform Unity is switched to it and its scripts are reloaded (a class with fields only
 /// for one platform, #if UNITY_WEBGL, made the Web build fail); the run goes on by itself after each reload (a job in
 /// SessionState).</para>
@@ -305,12 +305,17 @@ public static class BuildAllPlatformsTools
         // the editor, still compiled for Windows, and the WebGL player disagree on that class). Unity has to be switched to
         // the platform, and its scripts recompiled and reloaded, BEFORE that platform is built. A reload stops this code, so
         // the run is a job kept in SessionState (it survives the reload, not a restart of Unity): switch, reload, go on.
-        // Start with the platform Unity is on now, then the others in the usual order, then back to the first.
+        // Start with the platform Unity is on now, then the others in the usual order, then to Windows.
         BuildTarget startTarget = EditorUserBuildSettings.activeBuildTarget;
+        // (2026-12-24 #BUILD-ALL12) The end is always Windows, the platform the project is worked on, wherever the run started: a
+        // project that was once left on Mac came back to Mac after every build. Not with -quit (Unity closes, it cannot switch).
+        BuildTarget homeTarget = startTarget;
+        if (!HasArgument("-quit") && BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Standalone, BuildTarget.StandaloneWindows64))
+            homeTarget = BuildTarget.StandaloneWindows64;
         Job job = new Job
         {
             name = r.Name, version = r.Version, zip = r.Zip, output = r.Output, ask = ask, quitFlag = HasArgument("-quit"), profile = r.Profile ?? "",
-            scenes = scenes, startTarget = (int)startTarget, startGroup = (int)BuildPipeline.GetBuildTargetGroup(startTarget)
+            scenes = scenes, homeTarget = (int)homeTarget, homeGroup = (int)BuildPipeline.GetBuildTargetGroup(homeTarget)
         };
         foreach (Platform p in r.Platforms) if (p.Target == startTarget) job.todo.Add(p.Label);
         foreach (Platform p in r.Platforms) if (p.Target != startTarget) job.todo.Add(p.Label);
@@ -319,7 +324,17 @@ public static class BuildAllPlatformsTools
             Fail(job, "On the command line, building for another platform than the one Unity opened with needs Unity to reload its scripts: leave -quit out (the tool closes Unity at the end), or give -buildTarget <platform> with one platform.");
             return;
         }
-        if (set.Before != null && !set.Before()) { Fail(job, "The project's preparation step failed (see the Console above)."); return; }
+        // (2026-12-24 #TOOLS-FIX24) A preparation step that throws half way also gets the project put back; it used to stay half prepared.
+        bool ready;
+        try { ready = set.Before == null || set.Before(); }
+        catch (Exception e)
+        {
+            Debug.LogError("[Build] The project's preparation step threw: " + e);
+            try { if (set.After != null) set.After(); }
+            catch (Exception e2) { Debug.LogError("[Build] Putting the project back failed: " + e2); }
+            ready = false;
+        }
+        if (!ready) { Fail(job, "The project's preparation step failed (see the Console above)."); return; }
         job.prepared = true;
         Save(job);
         Step();
@@ -332,7 +347,8 @@ public static class BuildAllPlatformsTools
         public string name, version, output, waitingFor = "", lastOutput, profile = "";
         public bool zip, ask, quitFlag, prepared;
         public string[] scenes;
-        public int startTarget, startGroup;
+        public int homeTarget, homeGroup;
+        public bool cancelled;   // (2026-12-24 #TOOLS-FIX24) Cancel in Unity's build bar: the platforms left are not built
         public List<string> todo = new List<string>(), done = new List<string>(), failed = new List<string>();
     }
 
@@ -391,6 +407,9 @@ public static class BuildAllPlatformsTools
     private static readonly string FontNote = "\nUnity " + Application.unityVersion + " may now list yellow \"scheduled for reimport during the Refresh loop\" warnings for fonts: a Unity 2020 bug when a font family has several files, harmless (Unity 2022 and 6 do not do it).";
 #endif
 
+    /// <summary>(2026-12-24 #TOOLS-FIX24) The last BuildOne ended because Leo pressed Cancel. Read right after it, in the same call.</summary>
+    private static bool lastBuildCancelled;
+
     private static void Step()
     {
         Job job = Load();
@@ -417,11 +436,18 @@ public static class BuildAllPlatformsTools
             }
             job.waitingFor = "";
             string output = null, line;
+            lastBuildCancelled = false;
             try { line = BuildOne(p, job.scenes, r, out output); }
             catch (Exception e) { Debug.LogError("[Build] " + p.Label + ": " + e); line = BaseName(job.name, job.version) + " (" + p.Label + "): " + e.GetType().Name; output = null; }
             if (output != null) { job.done.Add(line); job.lastOutput = output; }
             else job.failed.Add(line);
             job.todo.RemoveAt(0);
+            if (lastBuildCancelled)   // (2026-12-24 #TOOLS-FIX24) it used to start the next platform, which takes many minutes
+            {
+                job.cancelled = true;
+                foreach (string left in job.todo) job.failed.Add(BaseName(job.name, job.version) + " (" + left + "): not built (cancelled)");
+                job.todo.Clear();
+            }
             Save(job);
         }
         EditorUtility.ClearProgressBar();
@@ -431,12 +457,12 @@ public static class BuildAllPlatformsTools
             try { Profile set = GetProfile(job.profile); if (set != null && set.After != null) set.After(); }
             catch (Exception e) { Debug.LogError("[Build] Putting the project back failed: " + e); }
         }
-        BuildTarget home = (BuildTarget)job.startTarget;
+        BuildTarget home = (BuildTarget)job.homeTarget;
         if (EditorUserBuildSettings.activeBuildTarget != home && job.waitingFor != "home")
         {
             job.waitingFor = "home"; Save(job);
-            Debug.Log("[Build] Switching the project back to " + home + "." + FontNote);
-            EditorUserBuildSettings.SwitchActiveBuildTarget((BuildTargetGroup)job.startGroup, home);
+            Debug.Log("[Build] Switching the project to " + home + "." + FontNote);
+            EditorUserBuildSettings.SwitchActiveBuildTarget((BuildTargetGroup)job.homeGroup, home);
             WaitThenStep(15);
             return;
         }
@@ -451,6 +477,7 @@ public static class BuildAllPlatformsTools
         foreach (string s in job.failed) summary.Append("FAILED  ").Append(s).Append('\n');
         string text = summary.ToString().TrimEnd();
         if (job.failed.Count == 0) Debug.Log("[Build] Done, in " + job.output + ":\n" + text);
+        else if (job.cancelled) Debug.LogWarning("[Build] Cancelled, in " + job.output + ":\n" + text);
         else Debug.LogError("[Build] Finished with errors (see the Console above), in " + job.output + ":\n" + text);
         if (!job.ask)
         {
@@ -458,7 +485,7 @@ public static class BuildAllPlatformsTools
             else if (job.failed.Count > 0) throw new InvalidOperationException("[Build] " + job.failed.Count + " platform(s) failed"); // exit code 1
             return;
         }
-        EditorUtility.DisplayDialog(job.failed.Count == 0 ? "Build: done" : "Build: finished with errors", text + "\n\nIn: " + job.output, "OK");
+        EditorUtility.DisplayDialog(job.failed.Count == 0 ? "Build: done" : job.cancelled ? "Build: cancelled" : "Build: finished with errors", text + "\n\nIn: " + job.output, "OK");
         if (job.lastOutput != null) EditorUtility.RevealInFinder(job.lastOutput);
     }
 
@@ -515,6 +542,12 @@ public static class BuildAllPlatformsTools
             return name + ": the build threw (" + e.GetType().Name + ")";
         }
         BuildSummary summary = report.summary;
+        if (summary.result == BuildResult.Cancelled)
+        {
+            lastBuildCancelled = true;
+            Debug.LogWarning("[Build] " + name + ": cancelled. The platforms left are not built.");
+            return name + ": cancelled";
+        }
         if (summary.result != BuildResult.Succeeded)
         {
             Debug.LogError("[Build] " + name + ": " + summary.result + " (" + summary.totalErrors + " errors). See the Console above.");
@@ -530,7 +563,14 @@ public static class BuildAllPlatformsTools
                 output = folder;
                 return name + " (folder, " + (summary.totalSize / (1024 * 1024)) + " MB)";
             }
-            ZipFolder(folder, zipPath, name);
+            try { ZipFolder(folder, zipPath, name); }
+            catch
+            {
+                // (2026-12-24 #TOOLS-FIX24) A half-written zip with the final name looks like a good one, ready to upload.
+                try { if (File.Exists(zipPath)) File.Delete(zipPath); }
+                catch (Exception e2) { Debug.LogError("[Build] " + name + ": the unfinished zip could not be deleted, do NOT use it: " + zipPath + " (" + e2.Message + ")"); }
+                throw;
+            }
         }
         catch (Exception e)
         {

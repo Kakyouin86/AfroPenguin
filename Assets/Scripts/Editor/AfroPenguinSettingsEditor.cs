@@ -4,8 +4,8 @@ using UnityEngine;
 
 /// <summary>
 /// (2026-12-17 #AFRO-SETTINGS1) Inspector of AfroPenguinSettings (Assets/Resources/AfroPenguinSettings.asset),
-/// opened by Tools ▸ AfroPenguin Settings. Same as the other games' settings: every field as before (DrawDefaultInspector:
-/// headers and tooltips; "Restore Defaults" on top, drawn in the header by SettingsResetDefaultsHeader), then
+/// opened by Tools ▸ AfroPenguin Settings. Same as the other games' settings: every field with its header and tooltip
+/// (DrawFields; "Restore Defaults" on top, drawn in the header by SettingsResetDefaultsHeader), then
 /// "QA cheats (Play only)": every button of the cheat panel except Go to scene, same sections, order and labels, as
 /// coloured rows. Each row calls AfroPenguinCheatPanel.Do / PickSpeed, the same code the panel's buttons call, so the
 /// two can never drift. Repaints at ~10 Hz in Play only.
@@ -27,11 +27,33 @@ public class AfroPenguinSettingsEditor : Editor
         // Live ON switches and "Last:" line in Play at ~10 Hz; nothing in Edit mode.
         InspectorLiveRepaint.Keep(this);
 
-        DrawDefaultInspector();
+        DrawFields();
 
         EditorGUILayout.Space(10);
         EditorGUILayout.LabelField("QA cheats (Play only)", EditorStyles.boldLabel);
         DrawCheats();
+    }
+
+    /// <summary>(2026-12-24 #SETTINGS-HIDE1) The default Inspector without the fields that do nothing right now: the key while
+    /// the cheat panel is off, the depth while a fall does nothing, the row of icons while the icons are hidden. Hidden only:
+    /// their values stay.</summary>
+    void DrawFields()
+    {
+        var settings = (AfroPenguinSettings)target;
+        serializedObject.UpdateIfRequiredOrScript();
+        SerializedProperty field = serializedObject.GetIterator();
+        for (bool enter = true; field.NextVisible(enter); enter = false)
+        {
+            if (field.name == nameof(AfroPenguinSettings.cheatPanelKey) && settings.cheatPanel == AfroPenguinSettings.OnOff.Off)
+                continue;
+            if (field.name == nameof(AfroPenguinSettings.fallDepth) && settings.fallOutOfLevel == AfroPenguinSettings.FallRule.Nothing)
+                continue;
+            if (field.name == nameof(AfroPenguinSettings.socialIconRow) && settings.socialIcons == AfroPenguinSettings.SocialIconsMode.Hidden)
+                continue;
+            using (new EditorGUI.DisabledScope(field.name == "m_Script"))
+                EditorGUILayout.PropertyField(field, true);
+        }
+        serializedObject.ApplyModifiedProperties();
     }
 
     /// <summary>The cheat panel's sections in its order: Level, Penguin, Score, Speed, Screen (Go to scene stays in the panel).</summary>

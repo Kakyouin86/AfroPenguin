@@ -17,7 +17,7 @@ public class Golpe : MonoBehaviour
 
     void Update()
     {
-        if (!GameManager.Playing || AfroPenguinCheatPanel.IsOpen)
+        if (!GameManager.Playing || AfroPenguinCheatPanel.BlocksGameInput)
             return;
         if (Input.GetButton("Fire1") && Time.time > nextTiro)
             Disparo();

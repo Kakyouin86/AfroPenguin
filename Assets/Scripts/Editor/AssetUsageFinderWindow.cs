@@ -9,6 +9,7 @@ public class AssetUsageFinderWindow : EditorWindow
     private readonly List<string> results = new List<string>();
     private Vector2 scrollPos;
     private bool hasSearched;
+    private bool wasCancelled; // (2026-12-24 #TOOLS-FIX24) a cancelled search used to say "No assets reference it"
 
     [MenuItem("Tools/Find Asset References", false, 129)] // (Rev-2026-11-20 #TOOLS-ALPHA1) alphabetical block, same number in all three games
     static void Open()
@@ -56,10 +57,14 @@ public class AssetUsageFinderWindow : EditorWindow
 
         if (hasSearched)
         {
+            if (wasCancelled)
+                EditorGUILayout.HelpBox("Search CANCELLED: only part of the project was looked at. Search again before deleting anything.", MessageType.Warning);
             string assetName = lastSearchedAsset != null ? lastSearchedAsset.name : "?";
             if (results.Count == 0)
             {
-                EditorGUILayout.HelpBox($"No assets in the project reference \"{assetName}\".", MessageType.Info);
+                if (!wasCancelled)
+                    EditorGUILayout.HelpBox($"No asset and no Project Settings file references \"{assetName}\".\n" +
+                        "Code that loads it by its name or path (Resources.Load, AssetDatabase) is not seen here.", MessageType.Info);
             }
             else
             {
@@ -118,6 +123,26 @@ public class AssetUsageFinderWindow : EditorWindow
         }
     }
 
+    /// <summary>(2026-12-24 #TOOLS-FIX24) Project Settings too (icon, splash, render pipeline, scenes in the build...): an asset used only
+    /// there used to come out as not referenced. They are text files, so the asset's GUID is looked for in them.</summary>
+    private void AddProjectSettingsUsers(string targetPath)
+    {
+        string guid = AssetDatabase.AssetPathToGUID(targetPath);
+        if (string.IsNullOrEmpty(guid) || !System.IO.Directory.Exists("ProjectSettings")) return;
+        foreach (string file in System.IO.Directory.GetFiles("ProjectSettings", "*.asset"))
+        {
+            try
+            {
+                if (System.IO.File.ReadAllText(file).Contains(guid))
+                    results.Add(file.Replace('\\', '/'));
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogWarning("[Find Asset References] Could not read " + file + ": " + e.Message);
+            }
+        }
+    }
+
     private void DoSearch()
     {
         if (targetAsset == null) return;
@@ -127,6 +152,7 @@ public class AssetUsageFinderWindow : EditorWindow
 
         results.Clear();
         hasSearched = false;
+        wasCancelled = false;
         lastSearchedAsset = targetAsset;
 
         string[] allPaths = AssetDatabase.GetAllAssetPaths();
@@ -144,7 +170,10 @@ public class AssetUsageFinderWindow : EditorWindow
                     "Searching references...",
                     System.IO.Path.GetFileName(path),
                     (float)i / total))
+                {
+                    wasCancelled = true;
                     break;
+                }
 
                 string[] deps = AssetDatabase.GetDependencies(path, false);
                 foreach (string dep in deps)
@@ -162,6 +191,7 @@ public class AssetUsageFinderWindow : EditorWindow
             EditorUtility.ClearProgressBar();
         }
 
+        AddProjectSettingsUsers(targetPath);
         hasSearched = true;
         Repaint();
     }
