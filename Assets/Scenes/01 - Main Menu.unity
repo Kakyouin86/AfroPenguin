@@ -278,7 +278,7 @@ MonoBehaviour:
     m_NormalColor: {r: 0.25298887, g: 0.2208971, b: 0.6415094, a: 1}
     m_HighlightedColor: {r: 0.3949359, g: 0.6698113, b: 0.44642264, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_SelectedColor: {r: 0.3949359, g: 0.6698113, b: 0.44642264, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -537,6 +537,7 @@ GameObject:
   - component: {fileID: 319845855}
   - component: {fileID: 319845859}
   - component: {fileID: 319845860}
+  - component: {fileID: 1224000101}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -544,6 +545,22 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &1224000101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 319845854}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d351568afbb14d448695cd366b3efc66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  firstButton: {fileID: 55880566}
+  keysWait: 0
+  hoverSound: {fileID: 8300000, guid: a6fc079986da0a84fa66ed15595af6d6, type: 3}
+  clickSound: {fileID: 8300000, guid: 9dc4152648d58064499b10a9ee32f9db, type: 3}
 --- !u!114 &319845855
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1502,7 +1519,7 @@ MonoBehaviour:
     m_NormalColor: {r: 0.25298887, g: 0.2208971, b: 0.6415094, a: 1}
     m_HighlightedColor: {r: 0.39607844, g: 0.67058825, b: 0.44705883, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_SelectedColor: {r: 0.39607844, g: 0.67058825, b: 0.44705883, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1

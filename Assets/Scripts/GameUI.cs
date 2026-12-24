@@ -49,6 +49,9 @@ public class GameUI : MonoBehaviour
     {
         if (scoreText != null && GameManager.instance != null)
             scoreText.text = "Score: " + GameManager.instance.score;
+        // (2026-12-24 #AFRO-SCORE1) A score changed from the cheat panel on the end screen showed the old number there.
+        if (endScreen != null && endScreen.activeSelf)
+            UpdateEndScore();
     }
 
     /// <summary>Shows the end screen for a win or a game over.</summary>
@@ -58,8 +61,7 @@ public class GameUI : MonoBehaviour
             pauseScreen.SetActive(false);
         if (endScreen != null)
             endScreen.SetActive(true);
-        if (endScreenScoreText != null && GameManager.instance != null)
-            endScreenScoreText.text = "<b>Score</b>\n" + GameManager.instance.score;
+        UpdateEndScore();
         if (endScreenHeader == null)
             return;
         if (hasWon)
@@ -72,6 +74,12 @@ public class GameUI : MonoBehaviour
             endScreenHeader.text = "Game Over";
             endScreenHeader.color = Color.red;
         }
+    }
+
+    void UpdateEndScore()
+    {
+        if (endScreenScoreText != null && GameManager.instance != null)
+            endScreenScoreText.text = "<b>Score</b>\n" + GameManager.instance.score;
     }
 
     /// <summary>The "Restart" button: the level again, from the screen before it, with 0 points.</summary>

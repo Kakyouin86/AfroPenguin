@@ -49,7 +49,7 @@ public static class GameTrailerTools
     public enum HudMode { Shown = 0, HiddenScreenUI = 1, HiddenAllUI = 2 }
     public enum CameraMode { Game = 0, Frozen = 1, Drift = 2 }
     public enum DriftDirection { Right = 0, Left = 1, Up = 2, Down = 3, Forward = 4, Backward = 5 }
-    // (Rev-2026-11-22 #TRAILER-SPEED1) The F10 panel's speeds (x0.25 ... x4) plus x0.1 for trailer slow motion, in that
+    // (Rev-2026-11-22 #TRAILER-SPEED1) The cheat panel's speeds (x0.25 ... x4) plus x0.1 for trailer slow motion, in that
     // order in the Inspector. The numbers behind the names stay as they were, so an asset saved before keeps its choice.
     public enum TimeMode
     {

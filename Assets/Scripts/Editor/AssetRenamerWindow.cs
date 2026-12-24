@@ -163,7 +163,7 @@ public class AssetRenamerWindow : EditorWindow
                 }
 
                 // ── Clips section ────────────────────────────────────────────
-                if (e.Clips.Count > 0)
+                if (e.Clips.Count > 0 && e.Kind != AssetKind.AnimClip) // (2026-12-24 #TOOLS-FIX24) a clip dropped alone has one name, the one above
                 {
                     EditorGUILayout.Space(2);
 
@@ -341,6 +341,12 @@ public class AssetRenamerWindow : EditorWindow
 
     private bool EntryHasChanges(AssetEntry e)
     {
+        // (2026-12-24 #TOOLS-FIX24) A clip dropped alone uses the name of its own row and the two "Rename clip ..." ticks: it used
+        // to say "OK - rename completed" with nothing renamed.
+        if (e.Kind == AssetKind.AnimClip)
+            return !string.IsNullOrWhiteSpace(e.NewName) && e.Clips.Any(c =>
+                (_renameInternalNames && e.NewName != c.CurrentClipName) ||
+                (_renameFiles && c.HasOwnFile && e.NewName != c.CurrentFileName));
         if (!string.IsNullOrWhiteSpace(e.NewName) && e.NewName != e.CurrentName) return true;
         return e.Clips.Any(c => c.NewName != c.CurrentClipName ||
                                 (c.HasOwnFile && c.NewName != c.CurrentFileName));
@@ -584,6 +590,7 @@ public class AssetRenamerWindow : EditorWindow
 
     private void DoRenameAll()
     {
+        if (SharedToolsProject.RefuseInPlayMode("[Asset Renamer]")) return; // (2026-12-24 #TOOLS-FIX24)
         var errors = new List<string>();
         // (Rev-2026-11-05 #FULL-FIX-R5-7 / A5-4) The objects this rename dirtied, saved one by one at the end
         // (was AssetDatabase.SaveAssets(): every dirty asset in the project).
@@ -697,7 +704,15 @@ public class AssetRenamerWindow : EditorWindow
             foreach (var clip in entry.Clips)
             {
                 clip.CurrentClipName = clip.Clip != null ? clip.Clip.name : clip.NewName;
-                clip.CurrentFileName = clip.NewName;
+                // (2026-12-24 #TOOLS-FIX24) The real file: after an error it kept the new name here, and a second rename in the same
+                // list looked for the file at its old path.
+                string path = clip.Clip != null ? AssetDatabase.GetAssetPath(clip.Clip) : "";
+                if (!string.IsNullOrEmpty(path))
+                {
+                    clip.AssetPath = path;
+                    clip.CurrentFileName = Path.GetFileNameWithoutExtension(path);
+                }
+                if (entry.Kind == AssetKind.AnimClip) clip.NewName = entry.NewName;
             }
         }
 

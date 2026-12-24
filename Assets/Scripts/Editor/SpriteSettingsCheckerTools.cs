@@ -21,8 +21,10 @@ public static class SpriteSettingsCheckerTools
 {
     private const string Tag = "<b>[SpriteSettingsChecker]</b>";
 
-    /// <summary>(#SPRITE-CHECK1) The project's skip list (third-party folders), as every shared checker uses.</summary>
-    private static bool Skip(string path) => SharedToolsProject.ShouldSkip(path);
+    /// <summary>(#SPRITE-CHECK1) The project's skip list (third-party folders), as every shared checker uses.
+    /// (2026-12-24 #TOOLS-FIX24) Without its "Not Used" entries: a project that has them never saw those pictures here.</summary>
+    private static bool Skip(string path) =>
+        SharedToolsProject.ShouldSkip(path.Replace("/Not Used/", "/").Replace(" (Not Used)", ""));
 
     // (#SPRITE-CHECK1) The platforms checked for SHRUNK and COMPRESSED (an override there wins over Default).
     private static readonly string[] s_shrinkPlatforms = { "Standalone", "WebGL" };

@@ -309,7 +309,9 @@ public static class HierarchyColorDrawer
         if (SharedToolsProject.RefuseInPlayMode("[HierarchyColor]")) return 0;
         if (Data == null || Data.entries == null) return 0;
 
-        string[] sceneGuids = AssetDatabase.FindAssets("t:Scene", new[] { "Assets/Scenes" });
+        // (2026-12-24 #TOOLS-FIX24) A project without Assets/Scenes keeps its scenes elsewhere: look in all of Assets there.
+        string sceneFolder = AssetDatabase.IsValidFolder("Assets/Scenes") ? "Assets/Scenes" : "Assets";
+        string[] sceneGuids = AssetDatabase.FindAssets("t:Scene", new[] { sceneFolder });
         string activePath = SceneManager.GetActiveScene().path;
         int synced = 0;
         bool dataChanged = false;
@@ -319,6 +321,7 @@ public static class HierarchyColorDrawer
         {
             string path = AssetDatabase.GUIDToAssetPath(guid);
             if (string.IsNullOrEmpty(path)) continue;
+            if (sceneFolder == "Assets" && SharedToolsProject.ShouldSkip(path)) continue;   // third-party demo scenes
 
             bool wasOpen = IsSceneOpen(path);
             Scene scene = wasOpen

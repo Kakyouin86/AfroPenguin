@@ -17,7 +17,7 @@ public class GolpeBlazer : MonoBehaviour
 
     void Update()
     {
-        if (!GameManager.Playing || AfroPenguinCheatPanel.IsOpen)
+        if (!GameManager.Playing || AfroPenguinCheatPanel.BlocksGameInput)
             return;
         if (Input.GetButton("Fire2") && Time.time > nextTiro)
             Disparo();

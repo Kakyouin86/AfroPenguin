@@ -25,7 +25,7 @@ public class ChangebtwScenes : MonoBehaviour
 
     void ChangeScene()
     {
-        if (loading || AfroPenguinCheatPanel.IsOpen)
+        if (loading || AfroPenguinCheatPanel.BlocksGameInput)
             return;
         loading = true;
         GameDiagnostics.Event("Menu", AfroPenguinScenes.Current + " > " + sceneName, this);
@@ -34,7 +34,7 @@ public class ChangebtwScenes : MonoBehaviour
 
     void Update()
     {
-        if (Input.anyKeyDown && !AfroPenguinCheatPanel.CheatKeyDownThisFrame && !AfroPenguinCheatPanel.IsOpen)
+        if (Input.anyKeyDown && !AfroPenguinCheatPanel.CheatKeyDownThisFrame && !AfroPenguinCheatPanel.BlocksGameInput)
             ChangeScene();
     }
 }

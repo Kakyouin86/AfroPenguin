@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -17,6 +18,10 @@ using ToolsConfig = SharedToolsProject; // (Rev-2026-11-06 #TOOLS-IDENT) per-pro
 ///                              + every asset referenced from ProjectSettings (URP assets, Always
 ///                              Included shaders, icons, preloaded assets...) + Editor-only folders.
 ///                              (Rev-2026-10-03 #AED-4)
+///                              + assets whose full path is written in a script ("Assets/...").
+///                              (2026-12-24 #TOOLS-FIX24) The skip-list only hides candidates. A skipped Resources/ folder is still a
+///                              root (a plugin's settings there can point at the game's own assets), and a
+///                              skipped asset still counts as a referrer.
 ///   • Roots (Scene scope)    = the active scene only.
 ///   • An asset is USED when it lives inside the recursive dependency closure of the roots.
 ///   • An asset is UNUSED when it does not.
@@ -27,7 +32,7 @@ using ToolsConfig = SharedToolsProject; // (Rev-2026-11-06 #TOOLS-IDENT) per-pro
 ///   is not in the closure, neither are its exclusive dependencies.
 ///
 /// Results are split into Prefabs vs Other assets, and unused "others" are further classified:
-///   • Isolated      — nothing references them at all (safest to delete).
+///   • Isolated      — no asset references them (code may still load one by name: check before deleting).
 ///   • Dead chain    — referenced only by other unused assets (e.g. an orphan prefab).
 ///                     The referrers are listed so you can decide.
 ///
@@ -91,7 +96,7 @@ public class UnusedAssetAnalyzerWindow : EditorWindow
         EditorGUILayout.Space(2);
         EditorGUILayout.HelpBox(
             "Finds assets NOT reachable from any root, so they are effectively unused.\n" +
-            "• Project: roots = all scenes + everything under Resources/ + ProjectSettings references + Editor folders.\n" +
+            "• Project: roots = all scenes + everything under Resources/ + ProjectSettings references + Editor folders + paths written in scripts.\n" +
             "• Scene: roots = the active scene only (informational — \"not in this scene\" is NOT \"deletable\").\n" +
             "Excludes scripts (.cs) and the TextMesh Pro folder. Respects the Tools / Settings skip-list.\n" +
             "Never deletes — lists candidates only.",
@@ -228,7 +233,7 @@ public class UnusedAssetAnalyzerWindow : EditorWindow
                     if (e.referrers.Count == 0)
                     {
                         GUI.color = new Color(0.55f, 0.85f, 0.55f);
-                        EditorGUILayout.LabelField("• Isolated — nothing references it (safe to delete)",
+                        EditorGUILayout.LabelField("• Isolated — no asset references it (code may load it by name: check before deleting)",
                             EditorStyles.miniLabel);
                         GUI.color = Color.white;
                     }
@@ -239,7 +244,7 @@ public class UnusedAssetAnalyzerWindow : EditorWindow
                         {
                             GUI.color = new Color(1f, 0.8f, 0.4f);
                             EditorGUILayout.LabelField(
-                                $"• Dead chain — referenced only by {e.referrers.Count} other unused asset(s)",
+                                $"• Dead chain — referenced only by {e.referrers.Count} asset(s) no root reaches",
                                 EditorStyles.miniLabel);
                             GUI.color = Color.white;
                             if (GUILayout.Button(expanded ? "Hide refs" : "Show refs",
@@ -347,8 +352,7 @@ public class UnusedAssetAnalyzerWindow : EditorWindow
             for (int i = 0; i < all.Length; i++)
             {
                 string p = all[i];
-                if (!p.StartsWith("Assets/")) continue;
-                if (ToolsConfig.ShouldSkip(p)) continue;
+                if (!p.StartsWith("Assets/")) continue;   // (2026-12-24 #TOOLS-FIX24) skipped assets are referrers too
                 if (AssetDatabase.IsValidFolder(p)) continue;
 
                 if (i % 25 == 0 &&
@@ -357,7 +361,7 @@ public class UnusedAssetAnalyzerWindow : EditorWindow
                         0.3f + 0.65f * i / all.Length))
                 {
                     // (Rev-2026-11-06 #NC-FIX-NC8-1) Cancel aborts the whole run: a half-built referrer map
-                    // would label dead-chain assets "Isolated (safe to delete)". The previous report stays.
+                    // would label dead-chain assets "Isolated". The previous report stays.
                     Debug.LogWarning("[Unused Asset Analyzer] Cancelled while mapping references — no report built "
                         + "(a partial map would mark referenced assets as safe to delete). Run it again to finish.");
                     return;
@@ -412,11 +416,13 @@ public class UnusedAssetAnalyzerWindow : EditorWindow
         foreach (string path in AssetDatabase.GetAllAssetPaths())
         {
             if (!path.StartsWith("Assets/")) continue;
-            if (ToolsConfig.ShouldSkip(path)) continue;
             if (AssetDatabase.IsValidFolder(path)) continue;
 
             bool isScene = path.EndsWith(".unity");
             bool inResources = path.Contains("/Resources/");
+            // (2026-12-24 #TOOLS-FIX24) A skipped path is a root only for its Resources/ (they go in the build and can point at the
+            // game's assets), never when it is set aside as Not Used / Old.
+            if (ToolsConfig.ShouldSkip(path) && (!inResources || IsSetAside(path))) continue;
             // (Rev-2026-10-03 #AED-4) Editor-only content is used by the Editor itself.
             if (isScene || inResources || IsEditorOnlyPath(path))
                 roots.Add(path);
@@ -430,12 +436,42 @@ public class UnusedAssetAnalyzerWindow : EditorWindow
         {
             foreach (string assetPath in AssetsReferencedBySettingsFile(settingsPath))
             {
-                if (ToolsConfig.ShouldSkip(assetPath)) continue;
-                if (seen.Add(assetPath))
+                if (seen.Add(assetPath))   // (2026-12-24 #TOOLS-FIX24) whatever its name: the settings do use it
                     roots.Add(assetPath);
             }
         }
+        foreach (string assetPath in AssetsNamedInScripts())   // (2026-12-24 #TOOLS-FIX24)
+            if (seen.Add(assetPath))
+                roots.Add(assetPath);
         return roots.ToArray();
+    }
+
+    /// <summary>(2026-12-24 #TOOLS-FIX24) Files kept but set aside by their name or folder.</summary>
+    private static bool IsSetAside(string path)
+        => path.Contains("Not Used") || path.Contains(" (Old") || path.Contains("/Useless/");
+
+    private static readonly Regex s_pathInScript = new Regex("\"(Assets/[^\"\\r\\n]+\\.[A-Za-z0-9]+)\"");
+
+    /// <summary>(2026-12-24 #TOOLS-FIX24) Assets a script of the project names by its whole path (AssetDatabase.LoadAssetAtPath in an
+    /// Editor tool): no asset points at them, so they used to be listed as safe to delete. A path put together from
+    /// pieces is not seen.</summary>
+    private static List<string> AssetsNamedInScripts()
+    {
+        var found = new List<string>();
+        foreach (string script in AssetDatabase.GetAllAssetPaths())
+        {
+            if (!script.StartsWith("Assets/") || !script.EndsWith(".cs") || ToolsConfig.ShouldSkip(script)) continue;
+            string text;
+            try { text = File.ReadAllText(script); }
+            catch (IOException) { continue; }
+            foreach (Match m in s_pathInScript.Matches(text))
+            {
+                string assetPath = m.Groups[1].Value;
+                if (!AssetDatabase.IsValidFolder(assetPath) && !string.IsNullOrEmpty(AssetDatabase.AssetPathToGUID(assetPath)))
+                    found.Add(assetPath);
+            }
+        }
+        return found;
     }
 
     /// <summary>(Rev-2026-10-03 #AED-4) Every ProjectSettings/*.asset file.</summary>
@@ -500,6 +536,17 @@ public class UnusedAssetAnalyzerWindow : EditorWindow
         // Project plumbing, not deletable content:
         if (path.EndsWith(".asmdef") || path.EndsWith(".asmref")) return false;
         if (path.EndsWith(".dll")) return false;
+        // (2026-12-24 #TOOLS-FIX24) Used by Unity or shipped as they are, without any asset pointing at them.
+        if (path.StartsWith("Assets/WebGLTemplates/") || path.StartsWith("Assets/StreamingAssets/")) return false;
+        if (path.EndsWith(".jslib") || path.EndsWith(".jspre") || path.EndsWith(".rsp") || path.EndsWith("/link.xml")) return false;
+        string ext = Path.GetExtension(path).ToLowerInvariant();
+        if (ext == ".txt" || ext == ".md" || ext == ".pdf" || ext == ".rtf" || ext == ".html")
+        {
+            // Font and art licences, readme files: they stay beside what they are about.
+            string file = Path.GetFileName(path).ToLowerInvariant();
+            if (file.Contains("license") || file.Contains("licence") || file.Contains("ofl") || file.Contains("readme") || file.Contains("credits"))
+                return false;
+        }
 
         return true;
     }

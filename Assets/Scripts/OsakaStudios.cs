@@ -74,13 +74,13 @@ public class OsakaStudios : MonoBehaviour
     }
 
     /// <summary>A press that skips the logo now, as the settings say. Never the Cheat Panel Key, never a press made
-    /// while the cheat panel is open (its own clicks).</summary>
+    /// while the cheat panel is open (its own clicks) nor the one that closes it (#CHEAT-CLOSE2).</summary>
     private static bool SkipPressed()
     {
         SkipMode mode = AfroPenguinSettings.OsakaStudiosSkip;
         if (mode == SkipMode.NoSkip || !Input.anyKeyDown)
             return false;
-        if (AfroPenguinCheatPanel.IsOpen || AfroPenguinCheatPanel.CheatKeyDownThisFrame)
+        if (AfroPenguinCheatPanel.BlocksGameInput || AfroPenguinCheatPanel.CheatKeyDownThisFrame)
             return false;
         if (mode == SkipMode.KeyOrButtonOnly && (Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1) || Input.GetMouseButtonDown(2)))
             return false;

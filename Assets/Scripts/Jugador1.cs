@@ -109,7 +109,7 @@ public class Jugador1 : MonoBehaviour
         if (!dead && AfroPenguinSettings.FallIsGameOver && transform.position.y < fallLimit)
             Die("fell out of the level");
 
-        if (!GameManager.Playing || AfroPenguinCheatPanel.IsOpen || controlador == null)
+        if (!GameManager.Playing || AfroPenguinCheatPanel.BlocksGameInput || controlador == null)
             return;
 
         float girar = Input.GetAxis("Horizontal");
@@ -126,7 +126,7 @@ public class Jugador1 : MonoBehaviour
                 moverDireccion = Vector3.zero;
             }
 
-            if (Input.GetButton("Jump"))
+            if (Input.GetButton("Jump") && !MenuButtons.PressStillHeld)   // (#AFRO-MENUKEYS1) Resume with Space does not jump
             {
                 SetAnim(2);
                 moverDireccion.y = fuerzaSalto;
@@ -143,7 +143,7 @@ public class Jugador1 : MonoBehaviour
         controlador.Move(moverDireccion * Time.deltaTime);
         moverDireccion.y -= gravedad * Time.deltaTime;
 
-        if (Input.GetButton("Fire1"))
+        if (Input.GetButton("Fire1") && !MenuButtons.PressStillHeld)
             SetAnim(3);
         else if (Input.GetButton("Fire2"))
             SetAnim(5);
