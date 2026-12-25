@@ -9,6 +9,8 @@ using UnityEngine.UI;
 /// It plays the hover and click sounds. The buttons are found by themselves; their colours are on each Button.
 /// (2026-12-24 #SFX-RELEASE1) The click is heard when the mouse button comes up, together with the action. With the keys or a
 /// gamepad both come with the press.
+/// (2026-12-24 #MENU-KEYHELD1) The key that pressed a button was only forgotten if somebody asked while it was up, and nobody
+/// did: after Play or Resume with Enter or Space, Space did not make the penguin jump any more. It is now watched every frame.
 /// </summary>
 public class MenuButtons : MonoBehaviour
 {
@@ -112,6 +114,7 @@ public class MenuButtons : MonoBehaviour
     private void Pressed()
     {
         pressHeld = Input.GetButton("Submit");
+        Speaker();   // its KeyWatch forgets the key when it comes up
         Play(clickSound);
     }
 
@@ -120,16 +123,31 @@ public class MenuButtons : MonoBehaviour
     {
         if (clip == null)
             return;
-        if (speaker == null)
-        {
-            GameObject go = new GameObject("Menu Sounds");
-            DontDestroyOnLoad(go);
-            speaker = go.AddComponent<AudioSource>();
-            speaker.playOnAwake = false;
-            speaker.spatialBlend = 0f;
-        }
+        Speaker();
         speaker.clip = clip;   // only so that Unity does not unload it, half heard, when the scene changes
         speaker.PlayOneShot(clip, AfroPenguinSettings.MenuVolume);
+    }
+
+    private static void Speaker()
+    {
+        if (speaker != null)
+            return;
+        GameObject go = new GameObject("Menu Sounds");
+        DontDestroyOnLoad(go);
+        speaker = go.AddComponent<AudioSource>();
+        speaker.playOnAwake = false;
+        speaker.spatialBlend = 0f;
+        go.AddComponent<KeyWatch>();
+    }
+
+    /// <summary>(#MENU-KEYHELD1) Sees the key come up, in every scene, whether or not somebody asks PressStillHeld.</summary>
+    private class KeyWatch : MonoBehaviour
+    {
+        void Update()
+        {
+            if (pressHeld && !Input.GetButton("Submit"))
+                pressHeld = false;
+        }
     }
 
     /// <summary>Tells the screen when the mouse enters one of its buttons and when one is lit.</summary>

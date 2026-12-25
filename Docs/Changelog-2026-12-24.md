@@ -27,6 +27,7 @@ Everything done in this game in 2026, checked again, and what applies or not: [C
 - Pause and end screen: the lit button is blue, as the main menu's buttons. Before, nothing changed under the mouse. In the main menu it is the same green as before.
 - End screen: the keys work after 0.6 seconds. Space also jumps, and a jump at the last moment would press a button by mistake.
 - Resume with Space does not make the penguin jump.
+- **Fixed after the first commit (#MENU-KEYHELD1):** after Play or Resume with Enter or Space, Space no longer made the penguin jump, and the gamepad's first button did not punch. The key that pressed the button was never forgotten. Now it is watched every frame. The builds on itch.io never had it. (`MenuButtons.cs`)
 - To change it: the `Menu Buttons` component of each screen (`Canvas` in `01 - Main Menu`; `PauseScreen` and `EndScreen` in `06 - Level 01`) has the first button, the wait and the two sounds. The colours are on each Button. The volume is in Settings > Menus > Menu Volume (0.7; 0 = silent).
 - Files: `MenuButtons.cs` (new), `MenuUI.cs`, `Jugador1.cs`, `AfroPenguinSettings.cs` and the two scenes.
 
@@ -67,6 +68,7 @@ In a separate copy, Unity 2020.3.49f1. The project was then compared with it: th
 - It compiles with no errors and no warnings, as for a Windows and a Web build.
 - **Play, 0 errors:** F2 blocks the menu while it is open and in the frame it closes, then the input comes back. The music streams, stops in the pause and goes on after it. A speed picked with F2 in the pause does not start the game. Win, fall out of the level, the Good and Super Bad endings by score, PreLoad to the level.
 - **Menus, with simulated keys and mouse, 0 errors:** what is lit, up and down, the sounds, the click on release and across the scene change, Resume, the wait of the end screen, F2 over the menu.
+- **The keys after a menu (#MENU-KEYHELD1), simulated:** Enter on Play and on Resume, then Space jumps and the gamepad punches; Space held from Resume does not jump until it is let go. Without the fix the same test fails.
 - **Pause and end screen:** every text fits its button, seen at 16:9 and 4:3.
 - **Story texts:** no letter missing and none over "click para cont.", at 16:9, 16:10 and 4:3.
 - **Logo scene:** the black picture is not drawn while editing, Shown draws it again, and the scene stays unchanged.
