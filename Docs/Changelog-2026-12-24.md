@@ -81,3 +81,19 @@ In a separate copy, Unity 2020.3.49f1. The project was then compared with it: th
 - Music that cuts or starts late: the song's Load Type back to Decompress On Load.
 - Pointer: Settings > Mouse Pointer = Always Visible.
 - Anything else: `git checkout HEAD -- <file>` before the commit.
+
+### Last review, the same night (#LAST-REVIEW1)
+
+The whole change and all the game's scripts read again. No bug found in the level, the menus or the F2 panel. Only texts were wrong:
+
+- **Pause Screen**, infotip of the `Game UI` component: it said Resume and Menu; the pause also has Restart. (`GameUI.cs`)
+- Two code comments of the F2 panel: a level opened from Go to scene starts again with 0 points, and what the camera draws is the main menu, not the HUD. (`AfroPenguinCheatPanel.cs`)
+
+**Checked** in a copy, Unity 2020.3.49f1: 0 errors on compiling; Play from the logo through the menu, the three intros and PreLoad to the level with simulated keys, 0 errors. Space jumps after Play, after Resume and after Restart.
+
+**Not proven, needs a real keyboard:** see 1.
+
+**To test (Leo)**
+
+1. In the level hold D, press Esc, let go of D, click Resume. The penguin should not turn by itself. If it turns a little, tell Claude: Unity does not refresh that key's value while the game is stopped.
+2. Esc: Resume, Restart and Menu, each one does what it says.

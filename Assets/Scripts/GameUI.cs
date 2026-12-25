@@ -13,7 +13,7 @@ using TMPro;
 /// </summary>
 public class GameUI : MonoBehaviour
 {
-    [Tooltip("The pause screen (Esc): Resume and Menu.")]
+    [Tooltip("The pause screen (Esc): Resume, Restart and Menu.")]
     public GameObject pauseScreen;
     [Tooltip("The end screen: You Win or Game Over, the score, and its buttons.")]
     public GameObject endScreen;

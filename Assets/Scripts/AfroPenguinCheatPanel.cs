@@ -940,7 +940,7 @@ public class AfroPenguinCheatPanel : MonoBehaviour
                 continue;
             if (c.renderMode == RenderMode.ScreenSpaceCamera)
             {
-                // The HUD (Canvas.prefab) is drawn by the camera: a display change does not hide it, so it is switched off.
+                // The main menu is drawn by the camera: a display change does not hide it, so it is switched off.
                 if (c.enabled && !disabledCanvases.Contains(c))
                 {
                     c.enabled = false;
@@ -984,7 +984,7 @@ public class AfroPenguinCheatPanel : MonoBehaviour
         return sceneNames;
     }
 
-    /// <summary>Loads the scene and closes the panel, so it can be played at once. The run goes on (times and deaths).</summary>
+    /// <summary>Loads the scene and closes the panel, so it can be played at once. A level starts again, with 0 points.</summary>
     private void GoToScene(int buildIndex, string sceneName)
     {
         // (2026-12-18 #AFRO-CHEATS2) From the pause or the end screen time stayed at 0: the Osaka Studios logo stayed
