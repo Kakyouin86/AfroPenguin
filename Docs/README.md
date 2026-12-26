@@ -33,6 +33,7 @@ Unity 2020.3.49f1. The project is at the root of the repo.
 | [Changelog-2026-12-26.md](Changelog-2026-12-26.md) | Last full pass: the penguin walks with the gamepad stick; the web page with the game's icon, the sound in Safari and a notice on phones; sharper pictures in the menu and the endings; no turning by itself after a pause; barrels and boxes at 2048, a smaller web download; a square icon for the program; the pause by itself when the web page is hidden; a click anywhere outside closes the F2 panel; a stick or key held since before does not choose or jump (#AFRO-STICK1, #WEB-ICON1, #WEB-SOUND1, #WEB-PHONE1, #AFRO-PICTURES1, #AFRO-DEADCALL1, #AFRO-TURN1, #AFRO-BARRELS1, #AFRO-ICON1, #AUTO-PAUSE1, #CHEAT-CLOSE3, #MENU-STICKHELD1, #AFRO-HELD1); silence while the web page is hidden (#WEB-SOUND3) |
 | [Curation-2026-12-24.md](Curation-2026-12-24.md) | Everything done in 2026, checked one by one; what was added, what was left as it is, what Leo decided |
 | [Revision-Screen-Shape-2026-12-18.md](Revision-Screen-Shape-2026-12-18.md) | The screen shape in detail, with before/after screenshots (`Screenshots/Screen-Shape-2026-12-18`) |
+| [Rescaled-Assets-2026-12-26.md](Rescaled-Assets-2026-12-26.md) | Every picture drawn re-scaled (a scale that is not 1), one by one: its scale, its final PPU and where it is |
 | [Transform-Scale-Audit-2026-12-18.md](Transform-Scale-Audit-2026-12-18.md) | Which objects have a scale that is not 1, and how to fix them |
 
 ## Scenes
