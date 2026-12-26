@@ -48,6 +48,8 @@ public class AfroPenguinSettingsEditor : Editor
                 continue;
             if (field.name == nameof(AfroPenguinSettings.fallDepth) && settings.fallOutOfLevel == AfroPenguinSettings.FallRule.Nothing)
                 continue;
+            if (field.name == nameof(AfroPenguinSettings.vibrationStrength) && settings.vibration == AfroPenguinSettings.VibrationMode.Off)
+                continue;
             if (field.name == nameof(AfroPenguinSettings.socialIconRow) && settings.socialIcons == AfroPenguinSettings.SocialIconsMode.Hidden)
                 continue;
             using (new EditorGUI.DisabledScope(field.name == "m_Script"))

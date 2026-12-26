@@ -8983,7 +8983,7 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 1792570283}
+  m_Father: {fileID: 1792570291}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -34250,8 +34250,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Score: 0'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 5cccd96d48e077f40b38c87070435f6a, type: 2}
-  m_sharedMaterial: {fileID: 3727185881803684291, guid: 5cccd96d48e077f40b38c87070435f6a,
+  m_fontAsset: {fileID: 11400000, guid: ea2b6800a3723044e8543d1c2f8ba22e, type: 2}
+  m_sharedMaterial: {fileID: -2301621572208023755, guid: ea2b6800a3723044e8543d1c2f8ba22e,
     type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -36940,7 +36940,7 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.25, y: 1, z: 1}
   m_Children:
-  - {fileID: 481829768}
+  - {fileID: 1792570291}
   - {fileID: 527790756}
   - {fileID: 1973983455}
   m_Father: {fileID: 872300329}
@@ -36950,6 +36950,42 @@ RectTransform:
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 211, y: -39.83}
   m_SizeDelta: {x: 277.16907, y: 66.28894}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1792570290
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1792570291}
+  m_Layer: 5
+  m_Name: Fill Area
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1792570291
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1792570290}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 481829768}
+  m_Father: {fileID: 1792570283}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 4.9, y: -3.5}
+  m_SizeDelta: {x: -7.8, y: -9}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1792570284
 MonoBehaviour:
