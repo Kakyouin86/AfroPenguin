@@ -111,6 +111,8 @@ The version stays 3.01.
 
 - Checked: In Chrome, with another tab really in front, in Level 01: the song stopped at 10.5 s, and after Resume it went on from there. After four quick changes of tab it still sounds. Not tested: Safari.
 
+**15. No name twice (#NAMES-ORDER1).** Leo: a file must not exist twice, once marked (Not Used) and once not. One stored copy had the name of the file in use: it is now `FireSphere1 - 01 (Not Used).mat` (Hovl Studio, Procedural fire). Same file, same id; the game does not use it.
+
 ### Looked at and left
 
 - **Memory of Level 01.** On a computer its pictures took about 259 MB before point 8. The 1210 MB measured on a pretend phone are the same pictures: a phone cannot use the computer's compression, so they are unpacked (1194 MB by the numbers).
