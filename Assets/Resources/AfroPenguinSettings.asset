@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45fb4764f558f464f9c523b1894c0cb5, type: 3}
   m_Name: AfroPenguinSettings
   m_EditorClassIdentifier: 
+  pauseWhenHidden: 1
   socialIcons: 1
   socialIconRow:
     icons:

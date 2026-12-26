@@ -11,6 +11,7 @@ using UnityEngine.UI;
 /// gamepad both come with the press.
 /// (2026-12-24 #MENU-KEYHELD1) The key that pressed a button was only forgotten if somebody asked while it was up, and nobody
 /// did: after Play or Resume with Enter or Space, Space did not make the penguin jump any more. It is now watched every frame.
+/// (2026-12-26 #MENU-STICKHELD1) A stick or key already pushed when the screen opens (walking, then Esc) does not choose.
 /// </summary>
 public class MenuButtons : MonoBehaviour
 {
@@ -33,6 +34,7 @@ public class MenuButtons : MonoBehaviour
     private float shownAt;
     private bool ready;
     private bool quiet;
+    private bool moveWaits;        // (#MENU-STICKHELD1) a stick or key pushed since before: not a choice until it is let go
     private GameObject selected;   // to light it again after a click on nothing
     private GameObject underMouse;
 
@@ -68,7 +70,10 @@ public class MenuButtons : MonoBehaviour
     void OnDisable()
     {
         EventSystem events = EventSystem.current;
-        if (events != null && !events.alreadySelecting && selected != null && events.currentSelectedGameObject == selected)
+        if (events == null)
+            return;
+        events.sendNavigationEvents = true;
+        if (!events.alreadySelecting && selected != null && events.currentSelectedGameObject == selected)
             events.SetSelectedGameObject(null);
     }
 
@@ -77,6 +82,13 @@ public class MenuButtons : MonoBehaviour
         EventSystem events = EventSystem.current;
         if (events == null)
             return;
+        // (2026-12-26 #MENU-STICKHELD1) The Event System moves with a stick or key that is only held: walking back and pressing
+        // Esc lit Menu instead of Resume, and Enter left the level. The same when the cheat panel closes.
+        if (!ready || AfroPenguinCheatPanel.BlocksGameInput)
+            moveWaits = true;
+        if (moveWaits && Mathf.Abs(Input.GetAxisRaw("Vertical")) < 0.5f && Mathf.Abs(Input.GetAxisRaw("Horizontal")) < 0.5f)
+            moveWaits = false;
+        events.sendNavigationEvents = !moveWaits;
         if (!ready)
         {
             if (Time.unscaledTime - shownAt < keysWait)

@@ -66,6 +66,9 @@ public class Jugador1 : MonoBehaviour
 
     private Vector3 moverDireccion;
     private bool dead;
+    private bool turnLeftover;   // (#AFRO-TURN1) the game was stopped: what is left of an old turn does not count
+    private bool pressLeftover;  // (#AFRO-HELD1) the same for a jump or a punch held since then
+    private bool walkWaits, turnWaits;   // (#AUTO-PAUSE1) held when the page was hidden: nothing until it is let go
     private float fallLimit = float.NegativeInfinity;   // (#AFRO-FALL1) under this height = out of the level
 
     /// <summary>The penguin of the level (null outside it).</summary>
@@ -112,13 +115,33 @@ public class Jugador1 : MonoBehaviour
         if (!dead && AfroPenguinSettings.FallIsGameOver && transform.position.y < fallLimit)
             Die("fell out of the level");
 
-        if (!GameManager.Playing || AfroPenguinCheatPanel.BlocksGameInput || controlador == null)
-            return;
+        walkWaits &= Mathf.Abs(Input.GetAxisRaw("Vertical")) > 0.01f;
+        turnWaits &= Mathf.Abs(Input.GetAxisRaw("Horizontal")) > 0.01f;
 
-        float girar = Input.GetAxis("Horizontal");
+        if (!GameManager.Playing || AfroPenguinCheatPanel.BlocksGameInput || controlador == null)
+        {
+            turnLeftover = true;
+            pressLeftover = true;
+            return;
+        }
+
+        float girar = turnWaits ? 0f : Input.GetAxis("Horizontal");
+        // (2026-12-26 #AFRO-TURN1) Unity's eased axis stands still while the time is stopped: a turn key let go in the pause
+        // went on turning the penguin after it. Until it is back at 0, only a key or a stick that is held turns.
+        if (turnLeftover && !turnWaits)
+        {
+            if (girar == 0f || Mathf.Abs(Input.GetAxisRaw("Horizontal")) > 0.01f)
+                turnLeftover = false;
+            else
+                girar = 0f;
+        }
+        // (2026-12-26 #AFRO-HELD1) Space held while the pause or the cheat panel closes is not a new press: the penguin jumped.
+        if (pressLeftover && !Input.GetButton("Jump") && !Input.GetButton("Fire1") && !Input.GetButton("Fire2"))
+            pressLeftover = false;
         if (controlador.isGrounded)
         {
-            if (Input.GetButton("Vertical"))
+            // (2026-12-26 #AFRO-STICK1) A gamepad stick is never a "button": with only GetButton it turned but did not walk.
+            if (!walkWaits && (Input.GetButton("Vertical") || Mathf.Abs(Input.GetAxisRaw("Vertical")) > 0.01f))
             {
                 moverDireccion = transform.forward * Input.GetAxis("Vertical") * Velocidad;
                 SetAnim(1);
@@ -129,7 +152,7 @@ public class Jugador1 : MonoBehaviour
                 moverDireccion = Vector3.zero;
             }
 
-            if (Input.GetButton("Jump") && !MenuButtons.PressStillHeld)   // (#AFRO-MENUKEYS1) Resume with Space does not jump
+            if (Input.GetButton("Jump") && !pressLeftover && !MenuButtons.PressStillHeld)   // (#AFRO-MENUKEYS1) Resume with Space does not jump
             {
                 SetAnim(2);
                 moverDireccion.y = fuerzaSalto;
@@ -146,10 +169,17 @@ public class Jugador1 : MonoBehaviour
         controlador.Move(moverDireccion * Time.deltaTime);
         moverDireccion.y -= gravedad * Time.deltaTime;
 
-        if (Input.GetButton("Fire1") && !MenuButtons.PressStillHeld)
+        if (Input.GetButton("Fire1") && !pressLeftover && !MenuButtons.PressStillHeld)
             SetAnim(3);
-        else if (Input.GetButton("Fire2"))
+        else if (Input.GetButton("Fire2") && !pressLeftover)
             SetAnim(5);
+    }
+
+    /// <summary>(2026-12-26 #AUTO-PAUSE1) The page was hidden and may never hear that a key was let go: the penguin walked on by itself
+    /// after Resume. What is held now does nothing until it is let go.</summary>
+    public void ForgetHeldKeys()
+    {
+        walkWaits = turnWaits = turnLeftover = pressLeftover = true;
     }
 
     void SetAnim(int value)

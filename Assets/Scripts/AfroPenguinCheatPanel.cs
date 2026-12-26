@@ -271,8 +271,9 @@ public class AfroPenguinCheatPanel : MonoBehaviour
         }
         if (e.type == EventType.MouseDown && _panelRects.Count > 0)
         {
+            Vector2 mouse = e.mousePosition - window.position;   // the boxes were measured inside the panel's area
             for (int i = 0; i < _panelRects.Count; i++)
-                if (_panelRects[i].Contains(e.mousePosition))
+                if (_panelRects[i].Contains(mouse))
                     return null;
             e.Use();
             return "a click outside the panel";
@@ -318,8 +319,10 @@ public class AfroPenguinCheatPanel : MonoBehaviour
             DrawPanelBox("GO TO SCENE", DrawScenesWindow);
         }
         GUILayout.EndHorizontal();
-        string closeBy = CloseRequest(); // after the boxes: their buttons take their own clicks first
         GUILayout.EndArea();
+        // After the boxes: their buttons take their own clicks first. (2026-12-26 #CHEAT-CLOSE3) And after the area: inside it Unity
+        // hides the clicks that fall beyond its edge, so on the right part of the screen a click did not close the panel.
+        string closeBy = CloseRequest();
         DrawHintBox(scale); // the hovered button's explanation, by the mouse
         GUI.matrix = prev;
         GUI.color = prevColor;

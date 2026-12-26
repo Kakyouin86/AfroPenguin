@@ -86,6 +86,12 @@ public class AfroPenguinSettings : ScriptableObject
         + "the Menu Buttons component of each screen. Live in Play.")]
     [Range(0f, 1f)] public float menuVolume = 0.7f;
 
+    [Header("Pause")]
+    [Tooltip("(2026-12-26 #AUTO-PAUSE1) On (default) = on the web the game pauses by itself when its page is hidden: a call, another "
+        + "app or tab, a locked screen. The pause is open when the player comes back. A click outside the game does not pause it. "
+        + "Off = the game goes on as soon as the page is seen again. The Windows, Mac and Linux builds do not use it. Live in Play.")]
+    public OnOff pauseWhenHidden = OnOff.On;
+
     [Header("Screen")]
     [Tooltip("(2026-12-18 #SCREEN-SHAPE1) How the picture fits a screen that is not 16:9 (a 16:10 laptop, 4:3, the 960x600 "
         + "web frame, 21:9). Keep 16x9 Picture = a narrower screen shows the same 16:9 picture with black bars "
@@ -196,6 +202,9 @@ public class AfroPenguinSettings : ScriptableObject
 
     /// <summary>The volume of the menu sounds (no asset: 0.7).</summary>
     public static float MenuVolume { get { return Current.menuVolume; } }
+
+    /// <summary>On the web, a hidden page pauses the level (no asset: on).</summary>
+    public static bool PauseWhenHiddenOn { get { return Current.pauseWhenHidden == OnOff.On; } }
 
     /// <summary>The cheat panel is allowed (no asset: on).</summary>
     public static bool CheatPanelOn { get { return Current.cheatPanel == OnOff.On; } }

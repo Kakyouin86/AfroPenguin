@@ -30,6 +30,7 @@ Unity 2020.3.49f1. The project is at the root of the repo.
 | [Changelog-2026-12-19-Itch.md](Changelog-2026-12-19-Itch.md) | itch.io: tonight's builds uploaded in place, no devlog (#ITCH-UP9) |
 | [Changelog-2026-12-24.md](Changelog-2026-12-24.md) | Shared tools up to date, four new fonts, the F2 panel keeps its clicks and keys, the level music streams, Quit on the web goes back to the logo, the mouse pointer hides in builds, no black screen while editing, menus with keys, gamepad and sounds, bigger pause and end screen (#TOOLS-FIX24, #BUILD-ALL12, #FONTS-EVEN1, #CHEAT-CLICK1, #CHEAT-INPUT1, #CHEAT-CLOSE2, #AUDIO-LOAD1, #WEB-EXIT1, #CURSOR-HIDE1, #EDIT-BLACK1, #SETTINGS-HIDE1, #AFRO-SCORE1, #EDITOR-PACKAGES1, #FONT-WARN1, #GIT-EOL1, #AFRO-MENUKEYS1, #SFX-RELEASE1, #AFRO-MENUSIZE1) |
 | [Changelog-2026-12-25.md](Changelog-2026-12-25.md) | The gamepad and the phone vibrate; the glow of the campfires fades on the ground; the health bar inside its frame and the score with a black outline; nine pictures for the page; version 3.01 (#VIBRATE1, #AFRO-FIRE-SOFT1, #AFRO-HUD1, #SHOTS-NEW1, #VERSION-01) |
+| [Changelog-2026-12-26.md](Changelog-2026-12-26.md) | Last full pass: the penguin walks with the gamepad stick; the web page with the game's icon, the sound in Safari and a notice on phones; sharper pictures in the menu and the endings; no turning by itself after a pause; barrels and boxes at 2048, a smaller web download; a square icon for the program; the pause by itself when the web page is hidden; a click anywhere outside closes the F2 panel; a stick or key held since before does not choose or jump (#AFRO-STICK1, #WEB-ICON1, #WEB-SOUND1, #WEB-PHONE1, #AFRO-PICTURES1, #AFRO-DEADCALL1, #AFRO-TURN1, #AFRO-BARRELS1, #AFRO-ICON1, #AUTO-PAUSE1, #CHEAT-CLOSE3, #MENU-STICKHELD1, #AFRO-HELD1); silence while the web page is hidden (#WEB-SOUND3) |
 | [Curation-2026-12-24.md](Curation-2026-12-24.md) | Everything done in 2026, checked one by one; what was added, what was left as it is, what Leo decided |
 | [Revision-Screen-Shape-2026-12-18.md](Revision-Screen-Shape-2026-12-18.md) | The screen shape in detail, with before/after screenshots (`Screenshots/Screen-Shape-2026-12-18`) |
 | [Transform-Scale-Audit-2026-12-18.md](Transform-Scale-Audit-2026-12-18.md) | Which objects have a scale that is not 1, and how to fix them |
@@ -48,6 +49,7 @@ Numbered in play order, as in the other games: `00 - Osaka Studios`, `01 - Main 
 - **Level > Shots Destroy:** what a punch destroys once the punches are on (off in the level since v1.0): Enemies Only (default), Enemies And Pickups, or Everything As V2 (the scenery and the goal too, as the v2.0 code asked; in v2.0 the punches never hit anything, #AFRO-SHOTS2).
 - **Level > Fall Out Of Level / Fall Depth:** falling under the level is a game over (default) or nothing (as v2.0); how far under the terrain it counts (20) (#AFRO-FALL1).
 - **Menus > Menu Volume:** the hover and click sounds of the main menu, the pause and the end screen (0.7; 0 = silent). The sounds and the first lit button are on the `Menu Buttons` component of each screen.
+- **Pause > Pause When Hidden:** On (default) = in a browser the level pauses by itself when its page is hidden (another tab or app, a call, a locked screen); a click outside the game does not pause it. Off = it goes on as soon as the page is seen again.
 - **Mouse > Mouse Pointer:** Hidden In Builds Only (default: it hides when a key is used, comes back with the mouse), Hidden With Keys (in the editor too), Always Visible. The pause, the end screen and F2 always show it.
 - **Social icons:** Shown or Hidden; which ones, their order and links.
 - **Editor > Edit Mode Black Screens:** Hidden (default) = the black fade picture of the logo scene is not drawn while you edit. Play and builds do not change.
@@ -82,14 +84,23 @@ The shared tools, the same files as in the other games (the pillar games are the
 - The Mac build carries "Mac Users - How To Solve Unity Export Errors (Grant Permissions).txt" next to the .app and in the zip. Nothing to copy by hand.
 - `Assets/Scripts/Editor/BuildAllPlatformsTools.cs` is the same file in every project. A change to it goes to all of them. What belongs to this game (default name, output folder, scenes) is in `SharedToolsProject.cs`, next to it.
 
+## The web page
+
+`Assets/WebGLTemplates/Itch Embed` is the page around the web build (`index.html`, and the icons in `TemplateData`).
+
+- **On a computer** the game loads by itself and fills the frame.
+- **On a phone or a tablet** the page says that the game is for a computer and downloads nothing. "Cargarlo igual / Load it anyway" loads it. The game has no buttons for fingers.
+- **Icons:** `favicon.ico` (the browser's tab) and `apple-touch-icon.png` (the home screen of an iPhone or iPad).
+
 ## Marketing
 
 The itch.io page: https://osakastudios.itch.io/afropenguin. `Marketing/` holds this game's material and is the source of truth (a backup of every page lives in the studio's marketing backup):
 
 - `Itch.io Covers`: the 630 x 500 cover itch.io shows, its 1260 x 1000 master and the original art
-- `Itch.io Page`: the page texts (`Description (itch).html` = what is live, `Description.html` = the older text), header, background, theme and section headers
-- `Itch.io Screenshots`: the page screenshots, 16:9 (the old ones were deleted, 2026-12-18 #ITCH-UP6)
-- `Logos`: the game's logos
+- `Itch.io Page`: the page texts (`Description (itch).html` = what is live, `Description (next build).html` = the text for the next upload, `Description.html` = the older text), header, background, theme and section headers
+- `Itch.io Screenshots`: the page screenshots, 16:9, 01 to 09 (the ones they replaced are in `Not Used`)
+- `Itch.io Devlogs`: the devlogs, posted or not (each one says it at the top)
+- `Logos`: the game's logos; Logo 03 is the icon of the program
 - `Mac Fix (Unsigned Apps).txt`: what to answer a player whose Mac says the app is damaged
 
 When the page changes on itch.io, change it here too (and the backup).

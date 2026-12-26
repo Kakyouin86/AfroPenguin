@@ -3,10 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{{ PRODUCT_NAME }}}</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
+    <link rel="apple-touch-icon" href="TemplateData/apple-touch-icon.png">
     <link rel="stylesheet" href="TemplateData/style.css">
-    <style>/* itch embed: the game fills the frame, no Unity footer */html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}#unity-container.unity-desktop{position:absolute;left:0;top:0;width:100%;height:100%;transform:none}#unity-canvas{display:block;width:100%;height:100%;background:#000}#unity-footer{display:none}</style>
+    <style>/* itch embed: the game fills the frame, no Unity footer */html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}#unity-container.unity-desktop{position:absolute;left:0;top:0;width:100%;height:100%;transform:none}#unity-canvas{display:block;width:100%;height:100%;background:#000}#unity-footer{display:none}#computer-only{display:none;position:absolute;left:0;top:0;width:100%;height:100%;box-sizing:border-box;padding:12px 24px;z-index:2;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:#000;color:#ffffff;font:16px/1.4 Arial,sans-serif}#computer-only b{font-size:20px}#computer-only p{margin:0 0 14px;max-width:560px}#computer-only button{padding:12px 18px;border:1px solid #888888;border-radius:6px;background:#222222;color:#ffffff;font:14px Arial,sans-serif}</style>
   </head>
   <body>
     <div id="unity-container" class="unity-desktop">
@@ -18,6 +20,11 @@
         </div>
       </div>
       <div id="unity-warning"> </div>
+      <div id="computer-only">
+        <p lang="es"><b>Este juego es para computadora</b><br>Se juega con teclado o joystick, y es muy pesado para un celular. Abrí esta página en una computadora.</p>
+        <p lang="en"><b>This game is for a computer</b><br>It is played with a keyboard or a gamepad, and it is too heavy for a phone. Open this page on a computer.</p>
+        <button type="button">Cargarlo igual / Load it anyway</button>
+      </div>
       <div id="unity-footer">
         <div id="unity-webgl-logo"></div>
         <div id="unity-fullscreen-button"></div>
@@ -82,12 +89,14 @@
       // the canvas DOM size and WebGL render target sizes yourself.
       // config.matchWebGLToCanvasSize = false;
 
-      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+      // An iPad says it is a Mac; a Mac has no touch screen.
+      var phone = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
+          || (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+      if (phone) {
         container.className = "unity-mobile";
         // Avoid draining fillrate performance on mobile devices,
         // and default/override low DPI mode on mobile browsers.
         config.devicePixelRatio = 1;
-        unityShowBanner('WebGL builds are not supported on mobile devices.');
       } else {
         canvas.style.width = "100%";
         canvas.style.height = "100%";
@@ -95,23 +104,64 @@
 #if BACKGROUND_FILENAME
       canvas.style.background = "url('" + buildUrl + "/{{{ BACKGROUND_FILENAME.replace(/'/g, '%27') }}}') center / cover";
 #endif
-      loadingBar.style.display = "block";
 
-      var script = document.createElement("script");
-      script.src = loaderUrl;
-      script.onload = () => {
-        createUnityInstance(canvas, config, (progress) => {
-          progressBarFull.style.width = 100 * progress + "%";
-        }).then((unityInstance) => {
-          loadingBar.style.display = "none";
-          fullscreenButton.onclick = () => {
-            unityInstance.SetFullscreen(1);
-          };
-        }).catch((message) => {
-          alert(message);
+      // (2026-12-26 #WEB-SOUND1) Safari lets a page sound only from inside a click or a key, and Unity asks from a timer. So the
+      // game always uses this one sound output, which is woken up inside every tap, click or key.
+      var SoundOutput = window.AudioContext || window.webkitAudioContext;
+      var sound = null;
+      function wakeSound() {
+        if (sound && sound.state !== "running" && sound.state !== "closed") {
+          var waking = sound.resume();
+          if (waking && waking.catch) waking.catch(function () {});
+        }
+      }
+      if (SoundOutput) {
+        window.AudioContext = window.webkitAudioContext = function () {
+          if (!sound) sound = new SoundOutput();
+          return sound;
+        };
+        ["touchend", "click", "keydown"].forEach(function (name) { window.addEventListener(name, wakeSound, true); });
+        // (2026-12-26 #WEB-SOUND3) With the page hidden (another tab or app, a locked screen) the song went on sounding. Now the
+        // sound waits for the player. Always asked, whatever its state: a quick return comes before the sound is really stopped.
+        document.addEventListener("visibilitychange", function () {
+          if (!sound || sound.state === "closed") return;
+          var change = document.hidden ? sound.suspend() : sound.resume();
+          if (change && change.catch) change.catch(function () {});
         });
-      };
-      document.body.appendChild(script);
+      }
+
+      function loadGame() {
+        loadingBar.style.display = "block";
+
+        var script = document.createElement("script");
+        script.src = loaderUrl;
+        script.onload = () => {
+          createUnityInstance(canvas, config, (progress) => {
+            progressBarFull.style.width = 100 * progress + "%";
+          }).then((unityInstance) => {
+            loadingBar.style.display = "none";
+            fullscreenButton.onclick = () => {
+              unityInstance.SetFullscreen(1);
+            };
+          }).catch((message) => {
+            alert(message);
+          });
+        };
+        document.body.appendChild(script);
+      }
+
+      // (2026-12-26 #WEB-PHONE1) The game has no buttons for fingers and is too heavy for a phone: there the page says so and
+      // downloads nothing unless asked.
+      if (phone) {
+        var notice = document.querySelector("#computer-only");
+        notice.style.display = "flex";
+        notice.querySelector("button").addEventListener("click", function () {
+          notice.style.display = "none";
+          loadGame();
+        }, { once: true });
+      } else {
+        loadGame();
+      }
     </script>
   </body>
 </html>
