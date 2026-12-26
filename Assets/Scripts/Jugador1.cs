@@ -87,6 +87,9 @@ public class Jugador1 : MonoBehaviour
     void Start()
     {
         controlador = GetComponent<CharacterController>();
+        // (2026-12-25 #AFRO-FIRE-SOFT1) The glow of the campfires (FireSphere1) fades where it meets the ground, and needs this picture.
+        if (Camera.main != null)
+            Camera.main.depthTextureMode |= DepthTextureMode.Depth;
         // (#AFRO-FALL1) The ground can never be lower than the terrain's own position (its heights only go up from there).
         Terrain ground = Terrain.activeTerrain;
         float lowest = ground != null ? ground.transform.position.y : transform.position.y - 100f;
@@ -170,6 +173,8 @@ public class Jugador1 : MonoBehaviour
         GameDiagnostics.Event("Player", "Hit by '" + from + "': -" + amount + ", health " + currentHealth);
         if (currentHealth <= 0)
             Die("hit by '" + from + "'");
+        else
+            AfroPenguinVibration.Hurt();   // (2026-12-25 #VIBRATE1)
     }
 
     /// <summary>(#AFRO-HEALTH1) Gives health back, never above Max Health.</summary>
@@ -199,6 +204,7 @@ public class Jugador1 : MonoBehaviour
     void Die(string why)
     {
         dead = true;
+        AfroPenguinVibration.Death();   // (#VIBRATE1)
         SetAnim(4);
         GameDiagnostics.Event("Player", "Died (" + why + ")");
         if (GameManager.instance != null)
@@ -223,6 +229,7 @@ public class Jugador1 : MonoBehaviour
         if (other.CompareTag("Goal"))
         {
             GameDiagnostics.Event("Level", "Goal reached");
+            AfroPenguinVibration.Goal();   // (#VIBRATE1)
             if (GameManager.instance != null)
                 GameManager.instance.LevelEnd();
             return;

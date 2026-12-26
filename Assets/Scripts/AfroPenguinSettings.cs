@@ -94,6 +94,27 @@ public class AfroPenguinSettings : ScriptableObject
         + "screen loses the sides. Live in Play. The menus and the score always fit (canvases on Expand, #UI-EXPAND1).")]
     public GameScreenShape.Mode screenShape = GameScreenShape.Mode.Exact16x9;   // the menus and backgrounds are 16:9 pictures: a wider screen showed their edges
 
+    /// <summary>What may vibrate. (2026-12-25 #VIBRATE1)</summary>
+    public enum VibrationMode
+    {
+        [Tooltip("Nothing vibrates.")]
+        Off = 0,
+        [Tooltip("The gamepad only.")]
+        GamepadOnly = 1,
+        [Tooltip("The phone only.")]
+        PhoneOnly = 2,
+        [Tooltip("Default. The gamepad or the phone, whichever is being played with.")]
+        GamepadAndPhone = 3,
+    }
+
+    // (2026-12-25 #VIBRATE1)
+    [Header("Vibration")]
+    [Tooltip("What vibrates when the penguin is hurt, dies or reaches the goal: the gamepad, the phone, or both (default). Only what is being played with; with the "
+        + "keyboard nothing. An iPhone does not let a web page vibrate it. Live in Play.")]
+    public VibrationMode vibration = VibrationMode.GamepadAndPhone;
+    [Tooltip("How strong all the vibrations are: 1 = as made, 0 = nothing. Live in Play.")]
+    [Range(0f, 1f)] public float vibrationStrength = 1f;
+
     // (2026-12-17 #OSAKA-SKIP3) The logo's skip, in the settings as in the other games.
     [Header("Osaka Studios logo")]
     [Tooltip("How the Osaka Studios logo can be skipped. Key Button Or Click (default) = any key, joystick button or mouse "
@@ -181,6 +202,11 @@ public class AfroPenguinSettings : ScriptableObject
 
     /// <summary>The key that opens / closes the cheat panel (no asset: F2).</summary>
     public static KeyCode CheatPanelKey { get { return Current.cheatPanelKey; } }
+
+    /// <summary>(#VIBRATE1) The gamepad / the phone vibrates (no asset: yes), and how strong, 0 to 1.</summary>
+    public static bool GamepadVibrationOn { get { return (Current.vibration & VibrationMode.GamepadOnly) != 0; } }
+    public static bool PhoneVibrationOn { get { return (Current.vibration & VibrationMode.PhoneOnly) != 0; } }
+    public static float VibrationStrength { get { return Mathf.Clamp01(Current.vibrationStrength); } }
 
     /// <summary>(#SCREEN-SHAPE1) How the picture fits a screen that is not 16:9 (GameScreenShape reads it).</summary>
     public static GameScreenShape.Mode ScreenShape { get { return Current.screenShape; } }

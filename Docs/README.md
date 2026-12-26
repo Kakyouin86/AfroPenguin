@@ -1,5 +1,7 @@
 # AfroPenguin: documentation
 
+**Spanish of this game: Argentine (voseo)**, the Mac readme of the build too. Confirmed by Leo, 2026-12-25 (#ES-REGISTER1): do not make it neutral.
+
 Unity 2020.3.49f1. The project is at the root of the repo.
 
 | Document | What it is |
@@ -27,6 +29,7 @@ Unity 2020.3.49f1. The project is at the root of the repo.
 | [Changelog-2026-12-18-Arcade-Tall-Font.md](Changelog-2026-12-18-Arcade-Tall-Font.md) | Arcade Tall 6x11: an original tall, outlined arcade bitmap font (TextMeshPro) in the Fonts folder, plus its generator `Tools/arcade_tall_font.py`; nothing uses it yet; the Bitmap Colored shader it needs added (#ARCADE-TALL-FONT1) |
 | [Changelog-2026-12-19-Itch.md](Changelog-2026-12-19-Itch.md) | itch.io: tonight's builds uploaded in place, no devlog (#ITCH-UP9) |
 | [Changelog-2026-12-24.md](Changelog-2026-12-24.md) | Shared tools up to date, four new fonts, the F2 panel keeps its clicks and keys, the level music streams, Quit on the web goes back to the logo, the mouse pointer hides in builds, no black screen while editing, menus with keys, gamepad and sounds, bigger pause and end screen (#TOOLS-FIX24, #BUILD-ALL12, #FONTS-EVEN1, #CHEAT-CLICK1, #CHEAT-INPUT1, #CHEAT-CLOSE2, #AUDIO-LOAD1, #WEB-EXIT1, #CURSOR-HIDE1, #EDIT-BLACK1, #SETTINGS-HIDE1, #AFRO-SCORE1, #EDITOR-PACKAGES1, #FONT-WARN1, #GIT-EOL1, #AFRO-MENUKEYS1, #SFX-RELEASE1, #AFRO-MENUSIZE1) |
+| [Changelog-2026-12-25.md](Changelog-2026-12-25.md) | The gamepad and the phone vibrate; the glow of the campfires fades on the ground; the health bar inside its frame and the score with a black outline; nine pictures for the page; version 3.01 (#VIBRATE1, #AFRO-FIRE-SOFT1, #AFRO-HUD1, #SHOTS-NEW1, #VERSION-01) |
 | [Curation-2026-12-24.md](Curation-2026-12-24.md) | Everything done in 2026, checked one by one; what was added, what was left as it is, what Leo decided |
 | [Revision-Screen-Shape-2026-12-18.md](Revision-Screen-Shape-2026-12-18.md) | The screen shape in detail, with before/after screenshots (`Screenshots/Screen-Shape-2026-12-18`) |
 | [Transform-Scale-Audit-2026-12-18.md](Transform-Scale-Audit-2026-12-18.md) | Which objects have a scale that is not 1, and how to fix them |
