@@ -48,6 +48,9 @@ public class GameDiagnosticsSettings : ScriptableObject
     {
         get
         {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            if (Application.isMobilePlatform) return OffOnPhones();
+#endif
             if (!triedLoad || (loaded == null && Application.isEditor))
             {
                 loaded = Resources.Load<GameDiagnosticsSettings>(ResourcesName);
@@ -63,10 +66,35 @@ public class GameDiagnosticsSettings : ScriptableObject
         }
     }
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+    // (2026-12-27 #DIAG-PHONE1) In a phone's browser nobody can read the Console, and every line costs time there (the text
+    // plus a stack trace asked to the browser): no [Diag] lines on phones. The Editor, the PC, the Mac and the web page
+    // opened on a computer keep them all. Errors are still written everywhere.
+    private static GameDiagnosticsSettings off;
+
+    private static GameDiagnosticsSettings OffOnPhones()
+    {
+        if (off == null)
+        {
+            off = CreateInstance<GameDiagnosticsSettings>();
+            off.hideFlags = HideFlags.HideAndDontSave;
+            off.diagnosticsEnabled = false;
+        }
+        return off;
+    }
+#endif
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics()
     {
         triedLoad = false;
         loaded = null;
+#if UNITY_WEBGL && !UNITY_EDITOR
+        if (Application.isMobilePlatform)
+        {
+            Application.SetStackTraceLogType(LogType.Log, StackTraceLogType.None);
+            Application.SetStackTraceLogType(LogType.Warning, StackTraceLogType.None);
+        }
+#endif
     }
 }
