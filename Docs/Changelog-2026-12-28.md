@@ -12,7 +12,7 @@ The version is the same. Nothing was published.
 - **Settings:** AfroPenguin Settings > Touch > Touch Controls, On or Off.
 - **Where:** `AfroPenguinTouchControls.cs` (new), `GameTouchStick.cs`, `GameTouchFit.cs`, `GameFingers.cs` and `GameFingers.jslib` (new here, the same files in every game that has them), the pictures of `Resources/Touch Controls`; `Jugador1.cs`, `Golpe.cs`, `GameManager.cs`, `GameUI.cs`, `AfroPenguinVibration.cs`, `AfroPenguinSettings.cs`; the web page.
 - **The story and the endings:** on a phone the button says "tocá para cont." and not "click para cont." (`ChangebtwScenes.cs`).
-- **Checked:** the web build at phone size, lying down, with simulated fingers: from the menu to the level with taps; the stick walks and turns, the arrows too, the jump jumps, the pause opens, and Move changes one for the other. **To be seen:** the phone held upright, the "tocá" text (written after that build) and a real phone, with its speed.
+- **Checked:** the web build at phone size, lying down, with simulated fingers: from the menu to the level with taps; the stick walks and turns, the arrows too, the jump jumps, the pause opens, and Move changes one for the other. In a later build: the "tocá" text shows, and with the phone upright the menu, the first page of the story and the level read well, with the stick and the jump under the picture. **To be seen:** a real phone, with its speed.
 
 ## The loading bar only goes forward (#WEB-BAR1)
 
