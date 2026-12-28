@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pauseWhenHidden: 1
   touchControls: 1
+  lighterOnPhones: 1
+  glowDistanceOnPhones: 60
   socialIcons: 1
   socialIconRow:
     icons:

@@ -2,6 +2,15 @@
 
 The version is the same. Nothing was published.
 
+## The level is lighter on a phone (#PHONE-SPEED1)
+
+- **Seen by Leo:** on his iPhone the level jerked: 34 to 49 frames a second, 58 in the menu.
+- **Why:** three suns, and the second and third drew the level again each; and nine magic glows of 17 particle systems each, all working all the time, near or far.
+- **Now, on a phone or a tablet only:** the main sun keeps its light and shadows, the other two only light; the glows and fires more than 60 units from the camera stop, and start again when it comes near. On a computer nothing changes.
+- **Settings:** AfroPenguin Settings > Touch > Lighter On Phones (On or Off) and Glow Distance On Phones.
+- **Where:** `AfroPenguinPhoneSpeed.cs` (new), `AfroPenguinSettings.cs`.
+- **Checked:** the web build at phone size in a browser on the PC: about 73 frames a second before, 93 to 124 now, at the start of the level and walking. **Not yet measured:** on the iPhone.
+
 ## The game on a phone (#TOUCH1, #TOUCH-SWAP1)
 
 - **Before:** no buttons for fingers. The web page told a phone that the game was for a computer.

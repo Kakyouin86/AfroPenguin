@@ -97,6 +97,13 @@ public class AfroPenguinSettings : ScriptableObject
         + "or four arrows (the pause has a button that changes one for the other), jump and pause. Off = no buttons. Live in Play.")]
     public OnOff touchControls = OnOff.On;
 
+    [Tooltip("(2026-12-28 #PHONE-SPEED1) On (default) = on a phone or a tablet the level is drawn lighter: one sun with shadows, and the glows "
+        + "and fires that are far away stop. On a computer nothing changes. Read when a scene starts.")]
+    public OnOff lighterOnPhones = OnOff.On;
+
+    [Tooltip("Lighter On Phones: how far from the camera (units) the glows and fires still show. Live in Play.")]
+    [Range(10f, 300f)] public float glowDistanceOnPhones = 60f;
+
     [Header("Screen")]
     [Tooltip("(2026-12-18 #SCREEN-SHAPE1) How the picture fits a screen that is not 16:9 (a 16:10 laptop, 4:3, the 960x600 "
         + "web frame, 21:9). Keep 16x9 Picture = a narrower screen shows the same 16:9 picture with black bars "
@@ -213,6 +220,10 @@ public class AfroPenguinSettings : ScriptableObject
 
     /// <summary>(#TOUCH1) The level with fingers (no asset: on).</summary>
     public static bool TouchControlsOn { get { return Current.touchControls == OnOff.On; } }
+
+    /// <summary>On a phone or a tablet the level is drawn lighter. The default (On) without the asset.</summary>
+    public static bool LighterOnPhones { get { return Current.lighterOnPhones == OnOff.On; } }
+    public static float GlowDistanceOnPhones { get { return Current.glowDistanceOnPhones; } }
 
     /// <summary>The cheat panel is allowed (no asset: on).</summary>
     public static bool CheatPanelOn { get { return Current.cheatPanel == OnOff.On; } }
