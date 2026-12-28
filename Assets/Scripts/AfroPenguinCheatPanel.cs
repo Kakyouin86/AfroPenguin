@@ -538,7 +538,7 @@ public class AfroPenguinCheatPanel : MonoBehaviour
             case Cheat.WinLevel: return "Win";
             case Cheat.GameOver: return "Game over";
             case Cheat.RestartLevel: return "Restart";
-            case Cheat.GodMode: return IsOn(cheat) ? "God Mode: On" : "God mode: off";
+            case Cheat.GodMode: return IsOn(cheat) ? "God Mode: On" : "God Mode: Off";
             case Cheat.FullHealth: return "Full health";
             case Cheat.ScorePlus100: return "+100";
             case Cheat.ScoreMinus100: return "-100";
