@@ -119,7 +119,7 @@ public class MenuButtons : MonoBehaviour
     private void Selected(GameObject button)
     {
         selected = button;
-        if (ready && !quiet && Time.unscaledTime - shownAt > keysWait + QuietTime)
+        if (ready && !quiet && Time.unscaledTime - shownAt > keysWait + QuietTime && !GameFingerHover.Quiet)   // (2026-12-28 #FINGER-HOVER1) a finger does not hover
             Play(hoverSound);
     }
 

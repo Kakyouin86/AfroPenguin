@@ -43,7 +43,7 @@ public class MenuSocialLink : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     public void OnPointerEnter(PointerEventData eventData)
     {
         SetHover(true);
-        if (hoverSound != null) hoverSound.Play();
+        if (hoverSound != null && !GameFingerHover.Quiet) hoverSound.Play();   // (2026-12-28 #FINGER-HOVER1) a finger does not hover
     }
 
     public void OnPointerExit(PointerEventData eventData) => SetHover(false);

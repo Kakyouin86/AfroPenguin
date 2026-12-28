@@ -15,3 +15,10 @@ The version is the same. Nothing was published.
 - **Before:** the titles were turned into capitals by the code, and some switches were typed in capitals to stand out.
 - **Now:** titles and switches are written like the rest of the game: "No damage: On".
 - **Checked:** only the texts changed in the code. The names of the keys stay as they are.
+
+## No hover sound with a finger (#FINGER-HOVER1)
+
+- **Before:** to a menu a finger is a mouse, so one tap was heard as going over the button and then as the press.
+- **Now:** with a finger only the press sounds. With a mouse, keys or a gamepad nothing changed.
+- **Where:** `GameFingerHover.cs` (new, the same file in every game that has it), used by `MenuButtons.cs` and `MenuSocialLink.cs`.
+- **Checked:** by a script in a copy, the main menu with a mouse and with a finger. Not on a real phone.
