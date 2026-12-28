@@ -130,15 +130,59 @@
         });
       }
 
+      // (2026-12-28 #WEB-BAR1) The loading bar only goes forward, at the pace of the download. Unity's own number counted files, not
+      // their size: it jumped, waited a long time at 60 %, and could go back when another file started.
+      var loading = { files: {}, unity: 0, shown: 0, done: 0, ready: false, last: 0 };
+      (function () {
+        var open = window.XMLHttpRequest && XMLHttpRequest.prototype.open;
+        if (!open) return;
+        XMLHttpRequest.prototype.open = function (method, url) {
+          var file = String(url);
+          if (file.indexOf(buildUrl + "/") >= 0) {
+            var note = function (e) {
+              var total = e.lengthComputable ? e.total : 0;
+              if (!total) try { total = +this.getResponseHeader("Content-Length") || 0; } catch (none) {}
+              loading.files[file] = e.type === "load" ? [1, 1, Math.max(total, e.loaded)] : [e.loaded, total, total];
+            };
+            this.addEventListener("progress", note);
+            this.addEventListener("load", note);
+          }
+          return open.apply(this, arguments);
+        };
+      })();
+      function downloaded() {   // 0 to 1
+        var names = Object.keys(loading.files), got = 0, all = 0;
+        if (names.length < 3) return names.length ? 0 : Math.min(1, loading.unity / 0.9);   // the newer versions of Unity count well by themselves
+        for (var i = 0; i < names.length; i++) {
+          var f = loading.files[names[i]];
+          if (!f[1]) return Math.min(1, loading.unity / 0.9);   // a server that does not say the sizes
+          got += Math.min(1, f[0] / f[1]) * f[2];
+          all += f[2];
+        }
+        return all ? got / all : 0;
+      }
+      function drawLoading(now) {
+        var step = Math.min(0.1, (now - (loading.last || now)) / 1000), part = downloaded();
+        loading.last = now;
+        if (part >= 0.999) loading.done += step;
+        // The download is 85 % of the bar; the start of the game, which nobody can measure, the rest: slower and slower, never full.
+        var aim = loading.ready ? 1 : 0.85 * part + 0.14 * (1 - Math.exp(-loading.done / 5));
+        loading.shown = Math.max(loading.shown, loading.shown + (aim - loading.shown) * Math.min(1, step * 6));
+        document.querySelector("#unity-progress-bar-full").style.width = 100 * loading.shown + "%";
+        if (!loading.ready) requestAnimationFrame(drawLoading);
+      }
+
       function loadGame() {
         loadingBar.style.display = "block";
+        requestAnimationFrame(drawLoading);
 
         var script = document.createElement("script");
         script.src = loaderUrl;
         script.onload = () => {
           createUnityInstance(canvas, config, (progress) => {
-            progressBarFull.style.width = 100 * progress + "%";
+            loading.unity = Math.max(loading.unity, progress);
           }).then((unityInstance) => {
+            loading.ready = true;
             loadingBar.style.display = "none";
             fullscreenButton.onclick = () => {
               unityInstance.SetFullscreen(1);

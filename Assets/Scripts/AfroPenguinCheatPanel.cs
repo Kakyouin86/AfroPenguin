@@ -312,11 +312,11 @@ public class AfroPenguinCheatPanel : MonoBehaviour
 
         GUILayout.BeginArea(new Rect(window.x, window.y, WindowWidth * 2f + 8f, VirtualHeight - window.y));
         GUILayout.BeginHorizontal();
-        DrawPanelBox(string.Format("CHEATS  ({0} / Esc / click outside)", CheatKeyName), DrawWindow);
+        DrawPanelBox(string.Format("Cheats  ({0} / Esc / click outside)", CheatKeyName), DrawWindow);
         if (showScenes)
         {
             GUILayout.Space(8f);
-            DrawPanelBox("GO TO SCENE", DrawScenesWindow);
+            DrawPanelBox("Go to scene", DrawScenesWindow);
         }
         GUILayout.EndHorizontal();
         GUILayout.EndArea();
@@ -538,12 +538,12 @@ public class AfroPenguinCheatPanel : MonoBehaviour
             case Cheat.WinLevel: return "Win";
             case Cheat.GameOver: return "Game over";
             case Cheat.RestartLevel: return "Restart";
-            case Cheat.GodMode: return IsOn(cheat) ? "God mode: ON" : "God mode: off";
+            case Cheat.GodMode: return IsOn(cheat) ? "God Mode: On" : "God mode: off";
             case Cheat.FullHealth: return "Full health";
             case Cheat.ScorePlus100: return "+100";
             case Cheat.ScoreMinus100: return "-100";
             case Cheat.ScoreZero: return "Score 0";
-            case Cheat.HideUi: return IsOn(cheat) ? "UI: HIDDEN" : "UI: shown";
+            case Cheat.HideUi: return IsOn(cheat) ? "UI: hidden" : "UI: shown";
             default: return cheat.ToString();
         }
     }
@@ -594,7 +594,7 @@ public class AfroPenguinCheatPanel : MonoBehaviour
                 break;
             case Cheat.GodMode:
                 godMode = !godMode;
-                p.Say(godMode ? "God mode ON: enemies, fires and the AFIP inspector take no health. This Play only."
+                p.Say(godMode ? "God Mode On: enemies, fires and the AFIP inspector take no health. This Play only."
                               : "God mode off: they hurt again.");
                 break;
             case Cheat.FullHealth:
@@ -716,7 +716,7 @@ public class AfroPenguinCheatPanel : MonoBehaviour
             case Cheat.WinLevel: return "Wins the level as if the penguin reached the goal: the win music and the end screen (View Ending, Restart, Menu). Level 01 only.";
             case Cheat.GameOver: return "Ends the level as if the health reached 0: the game over music and the end screen. Level 01 only.";
             case Cheat.RestartLevel: return "Loads PreLoad, then the level from the start with 0 points (as the end screen's Restart).";
-            case Cheat.GodMode: return "ON: enemies, fires and the AFIP inspector take no health. This Play only.";
+            case Cheat.GodMode: return "On: enemies, fires and the AFIP inspector take no health. This Play only.";
             case Cheat.FullHealth: return "Health back to the top now.";
             case Cheat.ScorePlus100: return "Adds 100 points. The ending: more than 100 = Good, below 0 = Super Bad, else Bad.";
             case Cheat.ScoreMinus100: return "Takes 100 points away. The ending: more than 100 = Good, below 0 = Super Bad, else Bad.";
@@ -882,7 +882,7 @@ public class AfroPenguinCheatPanel : MonoBehaviour
         }
         if (!firstHeader) GUILayout.Space(8);
         firstHeader = false;
-        GUILayout.Label(label.ToUpperInvariant(), headerStyle);
+        GUILayout.Label(label, headerStyle);
     }
 
     /// <summary>The status line, also written to the log.</summary>
