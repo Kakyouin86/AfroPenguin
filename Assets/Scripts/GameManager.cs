@@ -66,6 +66,7 @@ public class GameManager : MonoBehaviour
             return;
         if (Jugador1.instance != null)
             Jugador1.instance.ForgetHeldKeys();
+        AfroPenguinTouchControls.ForgetFingers();
         // The cheat panel does not stop it: the pause waits behind.
         if (instance == null || instance.paused || instance.ended || !AfroPenguinSettings.PauseWhenHiddenOn)
             return;
@@ -87,7 +88,7 @@ public class GameManager : MonoBehaviour
     {
         if (ended || AfroPenguinCheatPanel.BlocksGameInput)
             return;
-        if (Input.GetButtonDown("Cancel"))
+        if (Input.GetButtonDown("Cancel") || AfroPenguinTouchControls.PauseDown)   // (#TOUCH1)
             TogglePauseGame();
     }
 

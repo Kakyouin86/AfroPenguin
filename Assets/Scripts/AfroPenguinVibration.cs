@@ -16,6 +16,9 @@ public class AfroPenguinVibration : MonoBehaviour
 
     private const float StickUsed = 0.3f;
 
+    /// <summary>(2026-12-28 #TOUCH1) The gamepad was used last: the finger buttons are not drawn.</summary>
+    public static bool PlayedWithGamepad { get { return device == Device.Gamepad; } }
+
     private static AfroPenguinVibration instance;
     private static Device device;
     private float busyUntil;   // a weaker one never cuts a stronger one

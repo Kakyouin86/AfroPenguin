@@ -1,6 +1,18 @@
-# Changelog 2026-12-28: the loading bar; the F2 panel without capitals
+# Changelog 2026-12-28: the game on a phone; the loading bar; the F2 panel without capitals
 
 The version is the same. Nothing was published.
+
+## The game on a phone (#TOUCH1, #TOUCH-SWAP1)
+
+- **Before:** no buttons for fingers. The web page told a phone that the game was for a computer.
+- **Now, in the level:** a stick at the left (up and down walk, the sides turn), the jump at the right, the pause at the top right. A thumb can land anywhere on its half of the screen. They sit on the black bars beside the picture, and go below it with the phone upright.
+- **In the pause:** on a phone or a tablet, one more button over Menu, "Move: Stick" or "Move: D-Pad", changes the stick for four arrows at once. The game remembers it.
+- **No punch button:** the punches are off in the level (#AFRO-PUNCH-OFF1). The browser also reports a finger as the left mouse button, which is the punch key: with fingers it no longer plays that animation.
+- **The page (#WEB-PHONE1, #WEB-FULL1, #WEB-LANG1):** it loads on a phone, asks for a tap first (for the sound), in the language of the phone, draws sharp, and has a full screen button where the phone allows it. The notice "for a computer" is gone.
+- **Settings:** AfroPenguin Settings > Touch > Touch Controls, On or Off.
+- **Where:** `AfroPenguinTouchControls.cs` (new), `GameTouchStick.cs`, `GameTouchFit.cs`, `GameFingers.cs` and `GameFingers.jslib` (new here, the same files in every game that has them), the pictures of `Resources/Touch Controls`; `Jugador1.cs`, `Golpe.cs`, `GameManager.cs`, `GameUI.cs`, `AfroPenguinVibration.cs`, `AfroPenguinSettings.cs`; the web page.
+- **The story and the endings:** on a phone the button says "tocá para cont." and not "click para cont." (`ChangebtwScenes.cs`).
+- **Checked:** the web build at phone size, lying down, with simulated fingers: from the menu to the level with taps; the stick walks and turns, the arrows too, the jump jumps, the pause opens, and Move changes one for the other. **To be seen:** the phone held upright, the "tocá" text (written after that build) and a real phone, with its speed.
 
 ## The loading bar only goes forward (#WEB-BAR1)
 

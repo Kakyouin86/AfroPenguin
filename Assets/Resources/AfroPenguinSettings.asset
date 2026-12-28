@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: AfroPenguinSettings
   m_EditorClassIdentifier: 
   pauseWhenHidden: 1
+  touchControls: 1
   socialIcons: 1
   socialIconRow:
     icons:

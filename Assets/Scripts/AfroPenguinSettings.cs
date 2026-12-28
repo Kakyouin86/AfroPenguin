@@ -92,6 +92,11 @@ public class AfroPenguinSettings : ScriptableObject
         + "Off = the game goes on as soon as the page is seen again. The Windows, Mac and Linux builds do not use it. Live in Play.")]
     public OnOff pauseWhenHidden = OnOff.On;
 
+    [Header("Touch")]
+    [Tooltip("(2026-12-28 #TOUCH1) On (default) = on a phone or a tablet, or when a finger touches the screen, the level has buttons for fingers: a stick "
+        + "or four arrows (the pause has a button that changes one for the other), jump and pause. Off = no buttons. Live in Play.")]
+    public OnOff touchControls = OnOff.On;
+
     [Header("Screen")]
     [Tooltip("(2026-12-18 #SCREEN-SHAPE1) How the picture fits a screen that is not 16:9 (a 16:10 laptop, 4:3, the 960x600 "
         + "web frame, 21:9). Keep 16x9 Picture = a narrower screen shows the same 16:9 picture with black bars "
@@ -205,6 +210,9 @@ public class AfroPenguinSettings : ScriptableObject
 
     /// <summary>On the web, a hidden page pauses the level (no asset: on).</summary>
     public static bool PauseWhenHiddenOn { get { return Current.pauseWhenHidden == OnOff.On; } }
+
+    /// <summary>(#TOUCH1) The level with fingers (no asset: on).</summary>
+    public static bool TouchControlsOn { get { return Current.touchControls == OnOff.On; } }
 
     /// <summary>The cheat panel is allowed (no asset: on).</summary>
     public static bool CheatPanelOn { get { return Current.cheatPanel == OnOff.On; } }

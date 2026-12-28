@@ -31,6 +31,41 @@ public class GameUI : MonoBehaviour
     void Awake()
     {
         instance = this;
+        if (pauseScreen != null && AfroPenguinTouchControls.OnPhoneOrTablet && AfroPenguinSettings.TouchControlsOn)
+            AddMoveButton();
+    }
+
+    // (2026-12-28 #TOUCH-SWAP1) On a phone or a tablet the pause has one more button, over Menu, a copy of it: it changes the stick for
+    // the arrows and says which one is on. The four are closer together than the three.
+    private const float FirstRow = 150f, RowSpacing = 108f;
+    private TextMeshProUGUI moveText;
+
+    private void AddMoveButton()
+    {
+        var rows = new System.Collections.Generic.List<RectTransform>();
+        foreach (Transform piece in pauseScreen.transform)
+            if (piece.GetComponent<UnityEngine.UI.Button>() != null)
+                rows.Add((RectTransform)piece);
+        if (rows.Count == 0)
+            return;
+        RectTransform last = rows[rows.Count - 1];
+        RectTransform move = Instantiate(last, last.parent);
+        move.name = "MoveButton";
+        move.SetSiblingIndex(last.GetSiblingIndex());
+        moveText = move.GetComponentInChildren<TextMeshProUGUI>(true);
+        UnityEngine.UI.Button button = move.GetComponent<UnityEngine.UI.Button>();
+        button.onClick = new UnityEngine.UI.Button.ButtonClickedEvent();   // not Menu's
+        button.onClick.AddListener(() => { GameTouchStick.Swap(); ShowMove(); });
+        rows.Insert(rows.Count - 1, move);
+        for (int i = 0; i < rows.Count; i++)
+            rows[i].anchoredPosition = new Vector2(rows[i].anchoredPosition.x, FirstRow - i * RowSpacing);
+        ShowMove();
+    }
+
+    private void ShowMove()
+    {
+        if (moveText != null)
+            moveText.text = GameTouchStick.Chosen ? "Move: Stick" : "Move: D-Pad";
     }
 
     void OnDestroy()

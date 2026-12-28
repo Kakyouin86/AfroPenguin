@@ -12,6 +12,7 @@
 /// (2026-12-17 #AFRO-PAUSE1) No input while paused, after the end, or while the cheat panel is open (a jump pressed during
 /// the pause went off when the game resumed; a click on the panel punched).
 /// Pickups, hits and death go to the diagnostics log.
+/// (2026-12-28 #TOUCH1) On a phone the fingers walk, turn and jump too (AfroPenguinTouchControls).
 /// </summary>
 public class Jugador1 : MonoBehaviour
 {
@@ -135,15 +136,20 @@ public class Jugador1 : MonoBehaviour
             else
                 girar = 0f;
         }
+        girar = Mathf.Clamp(girar + AfroPenguinTouchControls.Turn, -1f, 1f);   // (#TOUCH1)
+        float fingerWalk = AfroPenguinTouchControls.Walk;
+        bool fingerJump = AfroPenguinTouchControls.Jump;
+        bool punch = Input.GetButton("Fire1") && !AfroPenguinTouchControls.MouseIsAFinger;
         // (2026-12-26 #AFRO-HELD1) Space held while the pause or the cheat panel closes is not a new press: the penguin jumped.
         if (pressLeftover && !Input.GetButton("Jump") && !Input.GetButton("Fire1") && !Input.GetButton("Fire2"))
             pressLeftover = false;
         if (controlador.isGrounded)
         {
             // (2026-12-26 #AFRO-STICK1) A gamepad stick is never a "button": with only GetButton it turned but did not walk.
-            if (!walkWaits && (Input.GetButton("Vertical") || Mathf.Abs(Input.GetAxisRaw("Vertical")) > 0.01f))
+            bool keysWalk = !walkWaits && (Input.GetButton("Vertical") || Mathf.Abs(Input.GetAxisRaw("Vertical")) > 0.01f);
+            if (keysWalk || fingerWalk != 0f)
             {
-                moverDireccion = transform.forward * Input.GetAxis("Vertical") * Velocidad;
+                moverDireccion = transform.forward * (keysWalk ? Input.GetAxis("Vertical") : fingerWalk) * Velocidad;
                 SetAnim(1);
             }
             else
@@ -152,7 +158,7 @@ public class Jugador1 : MonoBehaviour
                 moverDireccion = Vector3.zero;
             }
 
-            if (Input.GetButton("Jump") && !pressLeftover && !MenuButtons.PressStillHeld)   // (#AFRO-MENUKEYS1) Resume with Space does not jump
+            if (fingerJump || (Input.GetButton("Jump") && !pressLeftover && !MenuButtons.PressStillHeld))   // (#AFRO-MENUKEYS1) Resume with Space does not jump
             {
                 SetAnim(2);
                 moverDireccion.y = fuerzaSalto;
@@ -169,7 +175,7 @@ public class Jugador1 : MonoBehaviour
         controlador.Move(moverDireccion * Time.deltaTime);
         moverDireccion.y -= gravedad * Time.deltaTime;
 
-        if (Input.GetButton("Fire1") && !pressLeftover && !MenuButtons.PressStillHeld)
+        if (punch && !pressLeftover && !MenuButtons.PressStillHeld)
             SetAnim(3);
         else if (Input.GetButton("Fire2") && !pressLeftover)
             SetAnim(5);

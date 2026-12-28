@@ -19,7 +19,7 @@ public class Golpe : MonoBehaviour
     {
         if (!GameManager.Playing || AfroPenguinCheatPanel.BlocksGameInput)
             return;
-        if (Input.GetButton("Fire1") && Time.time > nextTiro)
+        if (Input.GetButton("Fire1") && !AfroPenguinTouchControls.MouseIsAFinger && Time.time > nextTiro)
             Disparo();
     }
 

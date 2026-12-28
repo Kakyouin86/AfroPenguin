@@ -3,12 +3,14 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
     <title>{{{ PRODUCT_NAME }}}</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="apple-touch-icon" href="TemplateData/apple-touch-icon.png">
     <link rel="stylesheet" href="TemplateData/style.css">
-    <style>/* itch embed: the game fills the frame, no Unity footer */html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}#unity-container.unity-desktop{position:absolute;left:0;top:0;width:100%;height:100%;transform:none}#unity-canvas{display:block;width:100%;height:100%;background:#000}#unity-footer{display:none}#computer-only{display:none;position:absolute;left:0;top:0;width:100%;height:100%;box-sizing:border-box;padding:12px 24px;z-index:2;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:#000;color:#ffffff;font:16px/1.4 Arial,sans-serif}#computer-only b{font-size:20px}#computer-only p{margin:0 0 14px;max-width:560px}#computer-only button{padding:12px 18px;border:1px solid #888888;border-radius:6px;background:#222222;color:#ffffff;font:14px Arial,sans-serif}</style>
+    <style>/* itch embed: the game fills the frame, no Unity footer */html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#unity-container{position:absolute;left:0;top:0;width:100%;height:100%;transform:none}#unity-canvas{display:block;width:100%;height:100%;background:#000}#unity-footer{display:none}#tap-to-play{display:none;position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;align-items:center;justify-content:center;flex-direction:column;background:#000;color:#ffffff;font:bold 26px Arial,sans-serif;letter-spacing:1px;cursor:pointer}#tap-to-play small{margin-top:18px;padding:0 16px;color:#bbb;font:15px Arial,sans-serif;letter-spacing:0;text-align:center}#tap-to-play:before{content:"";border-style:solid;border-width:34px 0 34px 58px;border-color:transparent transparent transparent #ffffff;margin:0 0 22px 14px}#full-screen{display:none;position:absolute;right:calc(4vh + 13vh + 8px);top:calc(9vh - 22px);z-index:3;width:44px;height:44px;opacity:.8;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23ffffff' stroke-width='4'%3E%3Cpath d='M10 18V10h8M26 10h8v8M34 26v8h-8M18 34h-8v-8'/%3E%3C/svg%3E") center/contain;cursor:pointer}</style>
   </head>
   <body>
     <div id="unity-container" class="unity-desktop">
@@ -20,11 +22,8 @@
         </div>
       </div>
       <div id="unity-warning"> </div>
-      <div id="computer-only">
-        <p lang="es"><b>Este juego es para computadora</b><br>Se juega con teclado o joystick, y es muy pesado para un celular. Abrí esta página en una computadora.</p>
-        <p lang="en"><b>This game is for a computer</b><br>It is played with a keyboard or a gamepad, and it is too heavy for a phone. Open this page on a computer.</p>
-        <button type="button">Cargarlo igual / Load it anyway</button>
-      </div>
+      <div id="tap-to-play"></div>
+      <div id="full-screen"></div>
       <div id="unity-footer">
         <div id="unity-webgl-logo"></div>
         <div id="unity-fullscreen-button"></div>
@@ -63,6 +62,22 @@
         updateBannerVisibility();
       }
 
+      // (2026-12-26 #TOUCH-LIFT1) Safari hands over the same finger object again, and this Unity leaves marks on it that it never
+      // clears: when one finger lifted, another that was still down counted as lifted too. Unity gets a clean copy every time.
+      ["touchstart", "touchmove", "touchend", "touchcancel"].forEach(function (name) {
+        window.addEventListener(name, function (e) {
+          ["touches", "changedTouches", "targetTouches"].forEach(function (list) {
+            var clean = [];
+            for (var i = 0; i < e[list].length; i++) {
+              var t = e[list][i];
+              clean.push({ identifier: t.identifier, target: t.target, screenX: t.screenX, screenY: t.screenY,
+                clientX: t.clientX, clientY: t.clientY, pageX: t.pageX, pageY: t.pageY });
+            }
+            Object.defineProperty(e, list, { value: clean });
+          });
+        }, { capture: true, passive: true });
+      });
+
       var buildUrl = "Build";
       var loaderUrl = buildUrl + "/{{{ LOADER_FILENAME }}}";
       var config = {
@@ -89,14 +104,11 @@
       // the canvas DOM size and WebGL render target sizes yourself.
       // config.matchWebGLToCanvasSize = false;
 
-      // An iPad says it is a Mac; a Mac has no touch screen.
-      var phone = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
-          || (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-      if (phone) {
+      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
         container.className = "unity-mobile";
-        // Avoid draining fillrate performance on mobile devices,
-        // and default/override low DPI mode on mobile browsers.
-        config.devicePixelRatio = 1;
+        // (2026-12-26 #WEB-PHONE1) A phone has 2 or 3 dots per point. At 1 (Unity's default) the picture was drawn small and
+        // stretched: blurry texts. 2 is sharp; more would only cost time. If a phone runs slow, put 1.5 here.
+        config.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 2);
       } else {
         canvas.style.width = "100%";
         canvas.style.height = "100%";
@@ -105,8 +117,9 @@
       canvas.style.background = "url('" + buildUrl + "/{{{ BACKGROUND_FILENAME.replace(/'/g, '%27') }}}') center / cover";
 #endif
 
-      // (2026-12-26 #WEB-SOUND1) Safari lets a page sound only from inside a click or a key, and Unity asks from a timer. So the
-      // game always uses this one sound output, which is woken up inside every tap, click or key.
+      // (2026-12-25 #WEB-SOUND1) A phone lets a page sound only after a whole tap on it: on an iPhone the game's first sound
+      // waited, silent, and came out late, at the first tap. So the game always uses this one sound output, which is woken up
+      // inside every tap, click or key; and a phone where it is asleep shows "tap to play" before the game loads.
       var SoundOutput = window.AudioContext || window.webkitAudioContext;
       var sound = null;
       function wakeSound() {
@@ -173,39 +186,89 @@
       }
 
       function loadGame() {
-        loadingBar.style.display = "block";
-        requestAnimationFrame(drawLoading);
+      loadingBar.style.display = "block";
+      requestAnimationFrame(drawLoading);
 
-        var script = document.createElement("script");
-        script.src = loaderUrl;
-        script.onload = () => {
-          createUnityInstance(canvas, config, (progress) => {
-            loading.unity = Math.max(loading.unity, progress);
-          }).then((unityInstance) => {
-            loading.ready = true;
-            loadingBar.style.display = "none";
-            fullscreenButton.onclick = () => {
-              unityInstance.SetFullscreen(1);
-            };
-          }).catch((message) => {
-            alert(message);
-          });
-        };
-        document.body.appendChild(script);
+      var script = document.createElement("script");
+      script.src = loaderUrl;
+      script.onload = () => {
+        createUnityInstance(canvas, config, (progress) => {
+          loading.unity = Math.max(loading.unity, progress);
+        }).then((unityInstance) => {
+          loading.ready = true;
+          loadingBar.style.display = "none";
+          fullscreenButton.onclick = () => {
+            unityInstance.SetFullscreen(1);
+          };
+        }).catch((message) => {
+          alert(message);
+        });
+      };
+      document.body.appendChild(script);
       }
 
-      // (2026-12-26 #WEB-PHONE1) The game has no buttons for fingers and is too heavy for a phone: there the page says so and
-      // downloads nothing unless asked.
-      if (phone) {
-        var notice = document.querySelector("#computer-only");
-        notice.style.display = "flex";
-        notice.querySelector("button").addEventListener("click", function () {
-          notice.style.display = "none";
-          loadGame();
-        }, { once: true });
+      var fingers = navigator.maxTouchPoints > 0 && window.matchMedia && matchMedia("(pointer: coarse)").matches;
+      if (fingers && SoundOutput) {
+        new AudioContext();
+        setTimeout(function () {   // a page that may sound already is awake by now
+          if (sound.state === "running") { loadGame(); return; }
+          var tap = document.querySelector("#tap-to-play");
+          // (2026-12-27 #WEB-LANG1) These texts follow the language of the phone; English for any other.
+          var words = {
+            es: ["TOCA PARA JUGAR", "Diseñado para computadora. Para la mejor experiencia, juégalo ahí.", "¿No suena? Quita el modo silencio."],
+            pt: ["TOQUE PARA JOGAR", "Criado para computador. Para a melhor experiência, jogue lá.", "Sem som? Desative o modo silencioso."],
+            fr: ["TOUCHEZ POUR JOUER", "Conçu pour ordinateur. Pour la meilleure expérience, jouez-y sur ordinateur.", "Pas de son ? Désactivez le mode silencieux."],
+            de: ["TIPPEN ZUM SPIELEN", "Für den Computer entwickelt. Dort spielt es sich am besten.", "Kein Ton? Stummmodus ausschalten."],
+            it: ["TOCCA PER GIOCARE", "Pensato per computer. Per la migliore esperienza, giocalo lì.", "Nessun suono? Disattiva la modalità silenziosa."],
+            ja: ["タップしてプレイ", "パソコン向けに作られたゲームです。パソコンでのプレイがおすすめです。", "音が出ないときは、消音モードを解除してください。"]
+          }[(navigator.language || "").slice(0, 2).toLowerCase()] || ["TAP TO PLAY", "Designed for desktop first. For the best experience, play it on a computer.", "No sound? Turn off silent mode."];
+          tap.textContent = words[0];
+          // (2026-12-26 #WEB-DESKTOP1) On a phone or tablet: the game was made for a computer first.
+          var desktop = document.createElement("small");
+          desktop.textContent = words[1];
+          tap.appendChild(desktop);
+          // (2026-12-26 #WEB-SILENT1) An iPhone or iPad in silent mode plays no sound of a web game, and says nothing: a line tells it.
+          if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) {
+            var note = document.createElement("small");
+            note.textContent = words[2];
+            tap.appendChild(note);
+          }
+          tap.style.display = "flex";
+          tap.addEventListener("click", function () {
+            wakeSound();
+            tap.style.display = "none";
+            loadGame();
+          }, { once: true });
+        }, 250);
       } else {
         loadGame();
       }
+
+      // (2026-12-25 #WEB-FULL1) Full screen with a finger: a button on phones and tablets that allow it (Android, iPad). It hides
+      // in full screen; the phone's own gesture leaves it. An iPhone allows it only for videos, so there the button does not
+      // show: the page added to its home screen opens without Safari's bars (the two "web-app-capable" lines above).
+      (function () {
+        var page = document.documentElement;
+        var button = document.querySelector("#full-screen");
+        var enter = page.requestFullscreen || page.webkitRequestFullscreen;
+        if (!fingers || !enter || !(document.fullscreenEnabled || document.webkitFullscreenEnabled)) return;
+        function fillsTheScreen() {   // also when itch.io already opened the game in full screen
+          return Math.min(innerWidth, innerHeight) >= Math.min(screen.width, screen.height) - 1
+              && Math.max(innerWidth, innerHeight) >= Math.max(screen.width, screen.height) - 1;
+        }
+        function show() {
+          button.style.display = document.fullscreenElement || document.webkitFullscreenElement || fillsTheScreen() ? "none" : "block";
+        }
+        window.addEventListener("resize", show);
+        ["fullscreenchange", "webkitfullscreenchange"].forEach(function (name) { document.addEventListener(name, show); });
+        button.addEventListener("click", function () {
+          var entering = enter.call(page);
+          if (entering && entering.then) entering.then(function () {
+            if (screen.orientation && screen.orientation.lock) return screen.orientation.lock("landscape");
+          }).catch(function () {});
+        });
+        show();
+      })();
     </script>
   </body>
 </html>
