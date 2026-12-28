@@ -85,6 +85,11 @@ public class AfroPenguinSettings : ScriptableObject
     [Tooltip("How loud the hover and click sounds of the main menu, the pause and the end screen are. 0 = silent. Which sounds: "
         + "the Menu Buttons component of each screen. Live in Play.")]
     [Range(0f, 1f)] public float menuVolume = 0.7f;
+    // (2026-12-28 #PAUSE-SOUND1)
+    [Tooltip("Played when the pause opens, at the volume of the other menu sounds. Empty = silent. Live in Play.")]
+    public AudioClip pauseOpenSound;
+    [Tooltip("Played when the pause closes with its key (the button Resume has its own sound). Empty = silent. Live in Play.")]
+    public AudioClip pauseCloseSound;
 
     [Header("Pause")]
     [Tooltip("(2026-12-26 #AUTO-PAUSE1) On (default) = on the web the game pauses by itself when its page is hidden: a call, another "

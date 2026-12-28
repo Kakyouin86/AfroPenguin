@@ -89,7 +89,10 @@ public class GameManager : MonoBehaviour
         if (ended || AfroPenguinCheatPanel.BlocksGameInput)
             return;
         if (Input.GetButtonDown("Cancel") || AfroPenguinTouchControls.PauseDown)   // (#TOUCH1)
+        {
             TogglePauseGame();
+            MenuButtons.PauseSound(paused);
+        }
     }
 
     /// <summary>Pauses or resumes (Esc, the pause screen's Resume).</summary>

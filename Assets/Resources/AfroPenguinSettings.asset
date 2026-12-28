@@ -40,3 +40,5 @@ MonoBehaviour:
     position: {x: 0, y: 0}
     spacing: 31.7
     size: 1
+  pauseOpenSound: {fileID: 8300000, guid: feac56e96da09b195af1c4683a156ec6, type: 3}
+  pauseCloseSound: {fileID: 8300000, guid: bc9369144e8a909e2f2bd99dabef1055, type: 3}
