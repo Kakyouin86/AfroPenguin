@@ -114,3 +114,12 @@ The version is the same. Nothing was published.
 - **Now:** on an iPhone or iPad the page measures the cut with a test click, opens every sound of up to 20 seconds with some silence before it, and takes that silence off. Songs are left alone. If nothing is cut, nothing is done. A computer and the other phones do not enter here.
 - **Where:** `Assets/WebGLTemplates/Itch Embed/index.html`.
 - **Checked:** in a Chrome made to cut the sounds in the same way: the confirm sound inside this game sounds from 11 to 72 thousandths, as in the file; without the change, only the last 24 thousandths of it. **To be heard:** a real iPhone.
+
+## An iPhone in silent mode muted the game (#WEB-RINGER1, 2026-12-29)
+
+- **Reported by Leo, on his iPhone:** some games had no sound at all, or none until the first song.
+- **Why:** Safari mutes the sound of a page while the phone is in silent mode, unless the page says that it plays, as a video does. A long song said it by itself when it started; short sounds never do.
+- **Now:** the page says it from the start, so the game sounds in silent mode too. The line "No sound? Turn off silent mode" shows only on an iPhone too old to be told (before iOS 17). Music of another app may stop while the game is open.
+- **Only on an iPhone or iPad:** nothing changes on a computer, nor on Android.
+- **Where:** `Assets/WebGLTemplates/Itch Embed/index.html`. Nothing inside the game changed. The test build got the same page.
+- **Checked:** in a computer's browser that says it is an iPhone, the page asks for it and the line is gone; as a computer, it asks for nothing. Not heard on a real iPhone yet.

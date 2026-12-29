@@ -254,6 +254,15 @@
       // inside every tap, click or key; and a phone where it is asleep shows "tap to play" before the game loads.
       var SoundOutput = window.AudioContext || window.webkitAudioContext;
       var sound = null;
+      // (2026-12-29 #WEB-RINGER1) An iPhone in silent mode muted the game, all of it or until its first long song started. Here the page
+      // says that it plays, as a video does, and then it sounds always. Only on an iPhone or iPad, and only where Safari can be told (iOS 17).
+      var soundsInSilence = false;
+      try {
+        if (navigator.audioSession && (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1))) {
+          navigator.audioSession.type = "playback";
+          soundsInSilence = navigator.audioSession.type === "playback";
+        }
+      } catch (none) {}
       function wakeSound() {
         if (sound && sound.state !== "running" && sound.state !== "closed") {
           var waking = sound.resume();
@@ -372,7 +381,7 @@
           }[(navigator.language || "").slice(0, 2).toLowerCase()] || "Heavy game: it downloads about # MB. Connect to Wi-Fi.").replace("#", megabytes);
           tap.appendChild(heavy);
           // (2026-12-26 #WEB-SILENT1) An iPhone or iPad in silent mode plays no sound of a web game, and says nothing: a line tells it.
-          if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) {
+          if (!soundsInSilence && (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1))) {
             var note = document.createElement("small");
             note.textContent = words[2];
             tap.appendChild(note);
