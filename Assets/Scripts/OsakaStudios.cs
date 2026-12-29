@@ -45,11 +45,13 @@ public class OsakaStudios : MonoBehaviour
 
     [Tooltip("Phones and tablets only: seconds the logo is on screen before a tap can skip it. The taps made while the game was still loading arrive "
         + "all together when it starts, and they skipped the logo. 0 = at once.")]
-    [Min(0f)] public float skipReadySeconds = 1.5f;   // (2026-12-28 #OSAKA-EARLYTAP1)
-    private float secondsSeen;
+    [Min(0f)] public float skipReadySeconds = 0.2f;   // (2026-12-28 #OSAKA-EARLYTAP1, #OSAKA-ONETAP1: one tap on the logo is enough)
+    private float firstSeen = -1f;   // real time
+    private int framesSeen;
+    private const int FramesOfTheLoad = 5;   // the taps of the load arrive in the first ones
 
     // An iPad says it is a Mac; a Mac has no touch screen. On a computer a press skips at once, as always.
-    private bool TooEarly => secondsSeen < skipReadySeconds
+    private bool TooEarly => (framesSeen < FramesOfTheLoad || Time.realtimeSinceStartup - firstSeen < skipReadySeconds)
         && (Application.isMobilePlatform || (Input.touchSupported && SystemInfo.operatingSystem.Contains("Mac")));
 
     private bool loading;      // the next scene was asked for: nothing loads it a second time
@@ -65,7 +67,7 @@ public class OsakaStudios : MonoBehaviour
 
     void Update()
     {
-        secondsSeen += Mathf.Min(Time.unscaledDeltaTime, 0.1f);   // (#OSAKA-EARLYTAP1) a slow first frame is not worth more
+        if (framesSeen++ == 0) firstSeen = Time.realtimeSinceStartup;
         // Handle input for scene transition
         HandleInput();
     }

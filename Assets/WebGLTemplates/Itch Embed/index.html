@@ -31,6 +31,138 @@
       </div>
     </div>
     <script>
+      // (2026-12-28 #WEB-SHORTSFX1) Safari cuts the first 0.05 seconds of every sound of the game. Unity's files do not say how much
+      // silence the encoder put before the sound, and Safari takes Apple's usual number: a short click lost almost everything. On an
+      // iPhone or iPad a test click tells how much is lost (nothing = nothing is done); every short sound gets some silence before it, and
+      // that is taken off after it is open. Other browsers and the computer do not come here.
+      (function () {
+        var Context = window.BaseAudioContext || window.webkitAudioContext || window.AudioContext, own = Context && Context.prototype;
+        var apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+        if (!apple || !own || !own.decodeAudioData) return;
+        var FRAME = 1024, BEFORE = 4, AFTER = 2, LONG = 20;
+        var open = own.decodeAudioData, lost = null;
+        var click = "3ABMYXZjNjMuMS4xMDEAAjBADgEYIAcBGCAHARhABwEYmZg9v2/Q9Ae2i/0A+4AnAgE4EEnDiE4cYnLnE5tQniM2TyKSGE0hDN3iEmIQiOIIMQMQgEGPAffPyBBSSCTkClIFGQUogpBA5iBikCDIDEQCEgEH/5/4fxP1n5z8h9Q9c7U7o+ofUO1O1OyOyNibEIwIBKFBAAAjDgEpEYAACMuMSsVAAAI4jFEuB9+AAAl1iMR114AACUkJGe6skEYBAAAAACVg49RvqxRgAAAAFDxiN2FQbyNVoAAAABU6iM9FjnIyi3eQjGEAAAAAAABd4SMMH/ngMH/PdrwAAAAAAAP79it/h1Kv9XWKgAAAAAAAPy9Ep+70CitwUCeowTKYAAAAAAAAAAOAARjgBwEYIAcBGCAHARggBwEYIAcBGCAH";
+        var clickSizes = [19, 4, 4, 4, 266, 4, 4, 4, 4, 4, 4], CLICK_AT = 5122, CLICK_RATE = 44100;
+        var clickKind = "AAAAanN0c2QAAAAAAAAAAQAAAFptcDRhAAAAAAAAAAEAAAAAAAAAAAABABAAAAAArEQAAAAAADZlc2RzAAAAAAOAgIAlAAEABICAgBdAFQAAAAAA+gAAACsDBYCAgAUSCFblAAaAgIABAg==";
+        // One frame of silence, for one channel and for two.
+        var silence = { 1: [0x00, 0xc8, 0x00, 0x80, 0x23, 0x80], 2: [0x21, 0x00, 0x49, 0x90, 0x02, 0x19, 0x00, 0x23, 0x80] };
+
+        function bytes(text) { return Uint8Array.from(atob(text), function (c) { return c.charCodeAt(0); }); }
+        function box(name) {   // name, then numbers (4 bytes each) or lists of bytes
+          var parts = [], size = 8;
+          for (var i = 1; i < arguments.length; i++) {
+            var part = arguments[i];
+            if (typeof part === "number") part = [part >>> 24, part >>> 16 & 255, part >>> 8 & 255, part & 255];
+            parts.push(part);
+            size += part.length;
+          }
+          var out = new Uint8Array(size), at = 8;
+          new DataView(out.buffer).setUint32(0, size);
+          for (i = 0; i < 4; i++) out[4 + i] = name.charCodeAt(i);
+          parts.forEach(function (part) { out.set(part, at); at += part.length; });
+          return out;
+        }
+        // Reads a sound of Unity: its frames, one after the other, and what kind they are. null = not one of those.
+        function read(file) {
+          var view = new DataView(file.buffer, file.byteOffset, file.byteLength), found = {}, frames = [];
+          (function walk(at, end) {
+            while (at + 8 <= end) {
+              var size = view.getUint32(at), name = String.fromCharCode(file[at + 4], file[at + 5], file[at + 6], file[at + 7]);
+              if (size < 8 || at + size > end) return;
+              if (/^(moov|trak|mdia|minf|stbl)$/.test(name)) walk(at + 8, at + size);
+              else if (!found[name]) found[name] = at;
+              else if (name === "stsd") found.two = true;
+              at += size;
+            }
+          })(0, file.length);
+          if (!found.stsd || !found.stsz || !found.stco || !found.stsc || !found.mdhd || found.edts || found.two) return null;
+          var kind = file.slice(found.stsd, found.stsd + view.getUint32(found.stsd));
+          if (String.fromCharCode(kind[20], kind[21], kind[22], kind[23]) !== "mp4a") return null;
+          var count = view.getUint32(found.stsz + 16), same = view.getUint32(found.stsz + 12);
+          var chunks = view.getUint32(found.stco + 12), runs = view.getUint32(found.stsc + 12), run = 0, frame = 0;
+          for (var c = 0; c < chunks && frame < count; c++) {
+            while (run + 1 < runs && view.getUint32(found.stsc + 16 + 12 * (run + 1)) <= c + 1) run++;
+            var place = view.getUint32(found.stco + 16 + 4 * c);
+            for (var n = view.getUint32(found.stsc + 16 + 12 * run + 4); n > 0 && frame < count; n--, frame++) {
+              var length = same || view.getUint32(found.stsz + 20 + 4 * frame);
+              if (place + length > file.length) return null;
+              frames.push(file.subarray(place, place + length));
+              place += length;
+            }
+          }
+          var rate = view.getUint32(found.mdhd + (file[found.mdhd + 8] === 1 ? 28 : 20));
+          return frames.length === count && rate ? { kind: kind, frames: frames, rate: rate, channels: kind[41] } : null;
+        }
+        function write(sound, before, after) {
+          var quiet = Uint8Array.from(silence[sound.channels]), all = [];
+          for (var i = 0; i < before; i++) all.push(quiet);
+          all = all.concat(sound.frames);
+          for (i = 0; i < after; i++) all.push(quiet);
+          var total = all.length * FRAME, sizes = new Uint8Array(all.length * 4), length = 0, view = new DataView(sizes.buffer);
+          all.forEach(function (frame, n) { view.setUint32(n * 4, frame.length); length += frame.length; });
+          var data = new Uint8Array(length), at = 0;
+          all.forEach(function (frame) { data.set(frame, at); at += frame.length; });
+          var turn = [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x40, 0, 0, 0];
+          var name = box("ftyp", [0x6d, 0x70, 0x34, 0x32], 0, [0x6d, 0x70, 0x34, 0x31], [0x69, 0x73, 0x6f, 0x6d]);
+          var table = box("stbl", sound.kind, box("stts", 0, 1, all.length, FRAME), box("stsc", 0, 1, 1, all.length, 1),
+            box("stsz", 0, 0, all.length, sizes), box("stco", 0, 1, name.length + 8));
+          var info = box("minf", box("smhd", 0, 0), box("dinf", box("dref", 0, 1, box("url ", 1))), table);
+          var media = box("mdia", box("mdhd", 0, 0, 0, sound.rate, total, [0x55, 0xc4, 0, 0]),
+            box("hdlr", 0, 0, [0x73, 0x6f, 0x75, 0x6e], 0, 0, 0, [0]), info);
+          var track = box("trak", box("tkhd", 7, 0, 0, 1, 0, total, 0, 0, 0, [1, 0, 0, 0], turn, 0, 0), media);
+          var movie = box("moov", box("mvhd", 0, 0, 0, sound.rate, total, [0, 1, 0, 0], [1, 0, 0, 0], 0, 0, turn, 0, 0, 0, 0, 0, 0, 2), track);
+          var body = box("mdat", data), out = new Uint8Array(name.length + body.length + movie.length);
+          out.set(name);
+          out.set(body, name.length);
+          out.set(movie, name.length + body.length);
+          return out.buffer;
+        }
+        function opened(context, file) {
+          return new Promise(function (good, bad) {
+            var asked = open.call(context, file, good, bad);
+            if (asked && asked.catch) asked.catch(bad);
+          });
+        }
+        // How many samples does this browser lose? The place of the click tells it.
+        function measure(context) {
+          if (!lost) {
+            var data = bytes(click), at = 0;
+            var frames = clickSizes.map(function (size) { return data.subarray(at, at += size); });
+            var sound = { kind: bytes(clickKind), frames: frames, rate: CLICK_RATE, channels: 1 };
+            lost = opened(context, write(sound, 0, 0)).then(function (buffer) {
+              var wave = buffer.getChannelData(0), peak = 0, first = 0;
+              for (var i = 0; i < wave.length; i++) peak = Math.max(peak, Math.abs(wave[i]));
+              while (first < wave.length && Math.abs(wave[first]) < peak / 2) first++;
+              var gone = Math.round(CLICK_AT - first / buffer.sampleRate * CLICK_RATE);
+              window.gameSoundLost = gone;
+              return peak > 0.1 && gone > 64 && gone < BEFORE * FRAME ? gone : 0;
+            }).catch(function () { return 0; });
+          }
+          return lost;
+        }
+        function whole(context, file) {
+          return measure(context).then(function (gone) {
+            var sound = null;
+            try { sound = gone ? read(new Uint8Array(file)) : null; } catch (strange) {}
+            var seconds = sound ? sound.frames.length * FRAME / sound.rate : 0;
+            if (!sound || !silence[sound.channels] || seconds > LONG) return opened(context, file);   // a song: nobody misses that moment, and it is too big
+            var more = write(sound, BEFORE, AFTER);
+            return opened(context, more).then(function (buffer) {
+              var skip = Math.round((BEFORE * FRAME - gone) / sound.rate * buffer.sampleRate);
+              var length = Math.round(seconds * buffer.sampleRate), channels = buffer.numberOfChannels;
+              var right = context.createBuffer(channels, length, buffer.sampleRate);
+              for (var c = 0; c < channels; c++) right.getChannelData(c).set(buffer.getChannelData(c).subarray(skip, skip + length));
+              return right;
+            }, function () { return opened(context, file); });
+          });
+        }
+        own.decodeAudioData = function (file, good, bad) {
+          var asked = whole(this, file);
+          if (good || bad) asked.then(good, bad);
+          return asked;
+        };
+      })();
+
       var container = document.querySelector("#unity-container");
       var canvas = document.querySelector("#unity-canvas");
       var loadingBar = document.querySelector("#unity-loading-bar");

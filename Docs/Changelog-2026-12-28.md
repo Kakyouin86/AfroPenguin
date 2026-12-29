@@ -92,7 +92,8 @@ The version is the same. Nothing was published.
 
 - **Reported by Leo,** in every game: touching the screen while the game loads skips "Osaka Studios".
 - **Why:** the taps made during the load wait, and arrive all together when the game starts. The logo took them as a press.
-- **Now:** on a phone or tablet the logo is seen for 1.5 seconds before a tap can skip it. On a computer nothing changes.
+- **Now:** on a phone or tablet the taps that arrive in the first 5 frames of the logo, or in its first 0.2 seconds, do nothing. On a computer nothing changes.
+- **Later the same day** (#OSAKA-ONETAP1): at first the wait was 1.5 seconds, and Leo had to tap two or three times. Now one tap on the logo is enough.
 - **To change it:** the logo's scene, the object with OsakaStudios: Skip Ready Seconds. 0 = as before.
 - **Where:** `OsakaStudios.cs`.
 - **Checked:** the same change, in web builds of three other games of the studio. The web build of this game is not looked at yet.
@@ -104,3 +105,11 @@ The version is the same. Nothing was published.
 - **Now:** Safari leaves them alone, and all of them are a little bigger (17, they were 15). Only on phones: a computer has no such screen.
 - **Where:** `Assets/WebGLTemplates/Itch Embed/index.html`.
 - **Checked** in a computer's browser with the size of a phone. Not on a real phone.
+
+## The short sounds, whole on an iPhone (#WEB-SHORTSFX1)
+
+- **Reported by Leo** on his iPhone: the confirm sound of the menus is hardly heard, as if a second of it came out in a tenth; the effects in general are weak.
+- **Why:** Unity's sound files do not say how much silence was put before each sound. Safari takes the usual number of Apple and cuts the first 0.05 seconds. A short sound has almost everything there. Chrome cuts nothing, so it was never heard on a computer.
+- **Now:** on an iPhone or iPad the page measures the cut with a test click, opens every sound of up to 20 seconds with some silence before it, and takes that silence off. Songs are left alone. If nothing is cut, nothing is done. A computer and the other phones do not enter here.
+- **Where:** `Assets/WebGLTemplates/Itch Embed/index.html`.
+- **Checked:** in a Chrome made to cut the sounds in the same way: the confirm sound inside this game sounds from 11 to 72 thousandths, as in the file; without the change, only the last 24 thousandths of it. **To be heard:** a real iPhone.
