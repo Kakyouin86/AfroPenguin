@@ -14,7 +14,7 @@ using UnityEngine.UI;
 /// </summary>
 public sealed class GameTouchStick
 {
-    private const string ChosenKey = "TouchStick";
+    public const string ChosenKey = "TouchStick";
     private const float KnobSize = 0.46f;      // of the ring
     private const float DeadZone = 0.22f;      // of the way to the ring: a thumb this near the centre moves nothing
     private const float Near = 1.4f;           // of the ring's radius: a thumb that lands inside this does not bring the ring

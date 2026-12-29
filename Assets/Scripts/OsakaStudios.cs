@@ -44,16 +44,18 @@ public class OsakaStudios : MonoBehaviour
     public AfroPenguinSettings.OnOff fadeSoundWithScreen = AfroPenguinSettings.OnOff.On;
 
     [Tooltip("Phones and tablets only: seconds the logo is on screen before a tap can skip it. The taps made while the game was still loading arrive "
-        + "all together when it starts, and they skipped the logo. 0 = at once.")]
+        + "all together when it starts, and they skipped the logo. 0 = as soon as those taps are over.")]
     [Min(0f)] public float tapReadySeconds = 0.2f;   // (2026-12-28 #OSAKA-EARLYTAP1, #OSAKA-ONETAP1: one tap on the logo is enough)
     private float firstSeen = -1f;   // real time
     private int framesSeen;
     private const int FramesOfTheLoad = 5;   // the taps of the load arrive in the first ones
 
-    // An iPad says it is a Mac; a Mac has no touch screen. On a computer a press skips at once, as always.
+    // An iPad says it is a Mac: its first finger tells them apart. On a computer a press skips at once, as always.
     private bool TooEarly => (framesSeen < FramesOfTheLoad || Time.realtimeSinceStartup - firstSeen < tapReadySeconds)
         && OnPhone;
-    private static bool OnPhone => Application.isMobilePlatform || (Input.touchSupported && SystemInfo.operatingSystem.Contains("Mac"));
+    private static bool OnPhone => Application.isMobilePlatform || (FingerSeen && SystemInfo.operatingSystem.Contains("Mac"));
+    private static bool fingerSeen;
+    private static bool FingerSeen => fingerSeen || (fingerSeen = Input.touchCount > 0);
 
     // (2026-12-29 #OSAKA-FINGER1) Phones and tablets only: the next scene waits for the finger that skipped the logo to go up, or the
     // same tap also pressed the button of the menu that was under it. One second at most.

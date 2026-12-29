@@ -405,6 +405,7 @@
         var button = document.querySelector("#full-screen");
         var enter = page.requestFullscreen || page.webkitRequestFullscreen;
         if (!fingers || !enter || !(document.fullscreenEnabled || document.webkitFullscreenEnabled)) return;
+        if (/iPhone|iPod/i.test(navigator.userAgent)) return;   // and never on an iPhone, whatever its browser says
         function fillsTheScreen() {   // also when itch.io already opened the game in full screen
           return Math.min(innerWidth, innerHeight) >= Math.min(screen.width, screen.height) - 1
               && Math.max(innerWidth, innerHeight) >= Math.max(screen.width, screen.height) - 1;

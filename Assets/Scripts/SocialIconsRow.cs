@@ -25,8 +25,11 @@ public enum SocialIconState { Hidden, Shown }
 [Serializable]
 public class SocialIconEntry
 {
+    [Tooltip("The network.")]
     public SocialIcon network = SocialIcon.Itch;
+    [Tooltip("Shown or hidden.")]
     public SocialIconState state = SocialIconState.Shown;
+    [Tooltip("The page it opens. Empty = the icon is not shown.")]
     public string link = "";
 
     public SocialIconEntry() { }
@@ -55,6 +58,7 @@ public class SocialIconEntry
 [Serializable]
 public class SocialIconsSettings
 {
+    [Tooltip("The icons, from left to right.")]
     public SocialIconEntry[] icons = new SocialIconEntry[0];
 
     [Tooltip("Moves the row of icons from its place in the scene: X to the right, Y up (0, 0 = the place it has in the scene). "

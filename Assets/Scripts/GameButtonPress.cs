@@ -146,7 +146,11 @@ public class GameButtonPress : MonoBehaviour
     private void Show()
     {
         if (action != null && EventSystem.current != null)
+        {
+            if (EventSystem.current.sendNavigationEvents)   // the menu gave the keys back during the blink: they come back with its end
+                keysWere = true;
             EventSystem.current.sendNavigationEvents = false;
+        }
         float light = (int)((Time.unscaledTime - startedAt) / BlinkHalf) % 2 == 1 ? BlinkOff : 1f;
         if (onlyTick != null)
         {

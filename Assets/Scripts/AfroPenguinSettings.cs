@@ -82,7 +82,7 @@ public class AfroPenguinSettings : ScriptableObject
 
     // (2026-12-24 #AFRO-MENUKEYS1)
     [Header("Menus")]
-    [Tooltip("How loud the hover and click sounds of the main menu, the pause and the end screen are. 0 = silent. Which sounds: "
+    [Tooltip("How loud the hover and click sounds of the main menu, the pause and the end screen are, and the two of the pause. 0 = silent. Which sounds: "
         + "the Menu Buttons component of each screen. Live in Play.")]
     [Range(0f, 1f)] public float menuVolume = 0.7f;
     // (2026-12-28 #PAUSE-SOUND1)
@@ -141,7 +141,7 @@ public class AfroPenguinSettings : ScriptableObject
     // (2026-12-17 #OSAKA-SKIP3) The logo's skip, in the settings as in the other games.
     [Header("Osaka Studios logo")]
     [Tooltip("How the Osaka Studios logo can be skipped. Key Button Or Click (default) = any key, joystick button or mouse "
-        + "click. Key Or Button Only = clicks do not skip. No Skip = it always plays to the end. The Cheat Panel Key and "
+        + "click, and one tap on a phone. Key Or Button Only = clicks do not skip. No Skip = it always plays to the end. The Cheat Panel Key and "
         + "clicks on the cheat panel never skip it. Live in Play.")]
     public OsakaStudios.SkipMode osakaStudiosSkip = OsakaStudios.SkipMode.KeyButtonOrClick;
 

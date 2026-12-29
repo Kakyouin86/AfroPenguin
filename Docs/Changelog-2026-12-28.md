@@ -47,7 +47,7 @@ The version is the same. Nothing was published.
 ## A pressed button is seen, and a button that changes the scene waits for its sound (#MENU-PRESS1, #MENU-BLINK1, #PAUSE-SOUND1)
 
 - **Before:** the action came in the same frame as the press. The menu went away before the press was seen, and the sound was lost under the change of scene.
-- **A press:** the button looks pressed for 0.12 seconds and then does its action. The sound is heard at once.
+- **A press:** the button looks pressed for 0.12 seconds and then does its action (since #MENU-BLINK2, below, it blinks for 0.35). The sound is heard at once.
 - **A button that goes to another scene, or closes the game** (Play, Quit, Restart, Menu, View Ending): it blinks while its sound is heard, between 0.35 and 0.66 seconds, and then it goes. Closing the menu in that moment stops it.
 - **Meanwhile** the other buttons take no press.
 - **The pause:** it opened and closed in silence. It has a sound for each now. Settings > Menus: Pause Open Sound and Pause Close Sound. Empty = silent. The button Resume keeps its own sound.
@@ -67,7 +67,7 @@ The version is the same. Nothing was published.
 ## Every button of the menus blinks, always (#MENU-BLINK2)
 
 - **Asked by Leo:** some buttons blinked and others only looked pressed. If it blinks, it always blinks.
-- **Now:** every button of the main menu and the pause. The ones that stay in the menu blink for 0.35 seconds and then act. The ones that leave go on while their sound lasts, as before.
+- **Now:** every button of the main menu and the pause. The ones that stay in the menu blink for 0.35 seconds and then act. The ones that leave go on while their sound lasts, as before. Not the Move switch, which is only on phones.
 - **To change it:** the times are at the top of `GameButtonPress.cs`.
 - **Where:** `GameButtonPress.cs`.
 - **Checked:** by a script in a copy, with the keys and with a click held for 1 second: every button of the main menu and the pause. Not on a real phone.
@@ -95,7 +95,7 @@ The version is the same. Nothing was published.
 - **Now:** on a phone or tablet the taps that arrive in the first 5 frames of the logo, or in its first 0.2 seconds, do nothing. On a computer nothing changes.
 - **Later the same day** (#OSAKA-ONETAP1): at first the wait was 1.5 seconds, and Leo had to tap two or three times. Now one tap on the logo is enough.
 - **One day later** (2026-12-29, #OSAKA-FINGER1), two more things. A web build could still use the 1.5 seconds kept with the scene by an older build, so the field has a new name, Tap Ready Seconds. And a quick tap could also press the button of the menu under the finger: on a phone or tablet the next scene now waits for the finger to go up, one second at most.
-- **To change it:** the logo's scene, the object with OsakaStudios: Tap Ready Seconds. 0 = as before.
+- **To change it:** the logo's scene, the object with OsakaStudios: Tap Ready Seconds. 0 = as soon as the taps made while the game loaded are over.
 - **Where:** `OsakaStudios.cs`.
 - **Checked:** in the web build, in a computer's browser with the size of a phone: the taps of the load do not skip it, one tap as soon as it is seen does, and nothing behind it is pressed. Not on a real phone.
 
@@ -123,3 +123,21 @@ The version is the same. Nothing was published.
 - **Only on an iPhone or iPad:** nothing changes on a computer, nor on Android.
 - **Where:** `Assets/WebGLTemplates/Itch Embed/index.html`. Nothing inside the game changed. The test build got the same page.
 - **Checked:** in a computer's browser that says it is an iPhone, the page asks for it and the line is gone; as a computer, it asks for nothing. Not heard on a real iPhone yet.
+
+## The infotips, up to date (#INFOTIPS2, 2026-12-29)
+
+- **Asked by Leo:** every field of the Inspector with its infotip, in every game.
+- **Now:** `SocialIconsRow.cs` (the network, shown or hidden, its page, the row); the Settings say that one tap skips the logo on a phone.
+- **Only texts:** the game plays the same.
+- **Checked:** every field that the Inspector shows, in the scripts of the game (not in the packages it uses).
+
+## Everything looked at once more (#REVIEW-ALL1, 2026-12-29)
+
+- **Asked by Leo:** look again at everything done in these days, and nothing for phones may touch the game on a computer.
+- **After a stutter (#STUTTER-CAP2):** on a phone the game catches up 0.1 s at most: one long frame no longer brings a second one behind it. New: `GamePhonePace.cs`. On a computer nothing changes.
+- **The tap that skips the logo:** an iPad that says it is a Mac is known by its first finger. A Mac never gets the times of a phone.
+- **The full screen button of the web page** never shows on an iPhone, where it cannot work.
+- **The keys after a press:** if the menu gave the keys back while a button blinked, they stayed off. They come back with the end of the blink (`GameButtonPress.cs`).
+- **The F2 panel (#GUI-OPEN1):** closed, it costs nothing: it is drawn by `GameOpenPanel.cs`, which is on only while the panel is open.
+- **Infotips and notes** that no longer said the truth: corrected.
+- **Checked:** in the final web build, at the size of a phone and of a computer: the logo, the menu, the story, the level (stick and keys), the pause and the F2 panel: no errors. Not on a real phone.
