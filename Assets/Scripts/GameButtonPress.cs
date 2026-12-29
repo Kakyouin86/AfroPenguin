@@ -8,13 +8,13 @@ using UnityEngine.UI;
 /// press and took the menu away, so nobody saw it.
 /// <para>(#MENU-BLINK1) A button that goes to another scene, or closes the game, blinks while its sound is heard, and then it goes. The sound
 /// was cut, or lost under the change.</para>
+/// <para>(#MENU-BLINK2) The other buttons blink too, for less time: one look for every press.</para>
 /// <para>Meanwhile the rest of the menu does not answer. If the menu is closed in the middle (Esc), the action is not done.</para>
 /// </summary>
 [AddComponentMenu("")]
 [DefaultExecutionOrder(10000)]   // after the menus, which also switch the keys of the menu on and off
 public class GameButtonPress : MonoBehaviour
 {
-    private const float PressedSeconds = 0.12f;
     private const float ShortestBlink = 0.35f, LongestBlink = 0.66f;   // the end of the confirm sounds, after 0.66, is not really heard
     private const float BlinkHalf = 0.06f, BlinkOff = 0.12f;
     private const int FewestFrames = 2;
@@ -25,8 +25,9 @@ public class GameButtonPress : MonoBehaviour
     private Action action;
     private float startedAt, seconds;
     private int startedFrame;
-    private bool blinks, keysWere;
+    private bool showing, keysWere;
     private Graphic[] drawn;
+    private Toggle onlyTick;   // a switch that is just its tick: nothing else to blink
     private float[] drawnAlpha;
     private GameObject cover;
 
@@ -39,13 +40,34 @@ public class GameButtonPress : MonoBehaviour
     /// <summary>A pressed button has not done its action yet.</summary>
     public static bool Busy { get { return runner != null && runner.action != null; } }
 
+    /// <summary>For a switch (On, Off) that changes at once and stays there: it blinks, and it can be pressed again meanwhile.</summary>
+    public static void Blink(Selectable button)
+    {
+        if (!Busy && button.isActiveAndEnabled)
+            Runner.Begin(button, false, 0f, null, button.transform);
+    }
+
+    private static GameButtonPress Runner
+    {
+        get
+        {
+            if (runner == null)
+            {
+                GameObject go = new GameObject("Game Button Press") { hideFlags = HideFlags.HideInHierarchy };
+                DontDestroyOnLoad(go);
+                runner = go.AddComponent<GameButtonPress>();
+            }
+            return runner;
+        }
+    }
+
     /// <summary>The action of the pressed button is being done now: a click made by it is not a new press.</summary>
     public static bool Acting { get; private set; }
 
     /// <summary>The actions of this button (the ones in its On Click) wait until the press has been seen. Call it before adding the
     /// listener of the sound, which has to be heard at once.</summary>
     /// <param name="soundSeconds">How long the sound of the press lasts.</param>
-    /// <param name="leaving">The methods that go to another scene or close the game: with one of them, the button blinks.</param>
+    /// <param name="leaving">The methods that go to another scene or close the game: with one of them, the blink lasts as long as the sound.</param>
     public static void Hold(Button button, float soundSeconds, params string[] leaving)
     {
         Button.ButtonClickedEvent actions = button.onClick;
@@ -58,7 +80,7 @@ public class GameButtonPress : MonoBehaviour
         button.onClick.AddListener(() => Press(button, leaves, soundSeconds, actions.Invoke));
     }
 
-    /// <summary>Shows the button pressed (leaves = blinking while the sound lasts), and then does the action.</summary>
+    /// <summary>The button blinks (leaves = while the sound lasts), and then it does the action.</summary>
     /// <param name="drawnFrom">The parent of what the button draws, when its text is not inside it. Empty = the button.</param>
     public static void Press(Selectable button, bool leaves, float soundSeconds, Action action, Transform drawnFrom = null)
     {
@@ -70,35 +92,36 @@ public class GameButtonPress : MonoBehaviour
             action();
             return;
         }
-        if (runner == null)
-        {
-            GameObject go = new GameObject("Game Button Press") { hideFlags = HideFlags.HideInHierarchy };
-            DontDestroyOnLoad(go);
-            runner = go.AddComponent<GameButtonPress>();
-        }
-        runner.Begin(button, leaves, soundSeconds, action, drawnFrom != null ? drawnFrom : button.transform);
+        Runner.Begin(button, leaves, soundSeconds, action, drawnFrom != null ? drawnFrom : button.transform);
     }
 
     private void Begin(Selectable pressed, bool leaves, float soundSeconds, Action what, Transform drawnFrom)
     {
+        if (showing)
+            End();
+        showing = true;
         button = pressed;
         action = what;
-        blinks = leaves;
-        seconds = leaves ? Mathf.Clamp(soundSeconds, ShortestBlink, LongestBlink) : PressedSeconds;
+        seconds = leaves ? Mathf.Clamp(soundSeconds, ShortestBlink, LongestBlink) : ShortestBlink;
         startedAt = Time.unscaledTime;
         startedFrame = Time.frameCount;
         drawn = drawnFrom.GetComponentsInChildren<Graphic>();
+        Toggle tick = pressed as Toggle;
+        if (tick != null)   // Unity shows and hides the tick by itself
+            drawn = Array.FindAll(drawn, part => part != tick.graphic);
+        onlyTick = tick != null && tick.graphic != null && drawn.Length == 0 ? tick : null;
         drawnAlpha = new float[drawn.Length];
         for (int i = 0; i < drawn.Length; i++)
             drawnAlpha[i] = drawn[i].canvasRenderer.GetAlpha();
         keysWere = EventSystem.current == null || EventSystem.current.sendNavigationEvents;
-        CoverTheMenu(true);
+        if (action != null)
+            CoverTheMenu(true);
         Show();
     }
 
     private void LateUpdate()
     {
-        if (action == null)
+        if (!showing)
             return;
         if (button == null || !button.isActiveAndEnabled || !button.IsInteractable())   // the menu was closed
         {
@@ -113,6 +136,8 @@ public class GameButtonPress : MonoBehaviour
         Action what = action;
         LastSeconds = Time.unscaledTime - startedAt;
         End();
+        if (what == null)
+            return;
         Acting = true;
         try { what(); }
         finally { Acting = false; }
@@ -120,9 +145,14 @@ public class GameButtonPress : MonoBehaviour
 
     private void Show()
     {
-        if (EventSystem.current != null)
+        if (action != null && EventSystem.current != null)
             EventSystem.current.sendNavigationEvents = false;
-        float light = blinks && (int)((Time.unscaledTime - startedAt) / BlinkHalf) % 2 == 1 ? BlinkOff : 1f;
+        float light = (int)((Time.unscaledTime - startedAt) / BlinkHalf) % 2 == 1 ? BlinkOff : 1f;
+        if (onlyTick != null)
+        {
+            onlyTick.graphic.canvasRenderer.SetAlpha(light);
+            return;
+        }
         for (int i = 0; i < drawn.Length; i++)
             if (drawn[i] != null && drawn[i] != button.targetGraphic)
                 drawn[i].canvasRenderer.SetAlpha(drawnAlpha[i] * light);
@@ -157,12 +187,21 @@ public class GameButtonPress : MonoBehaviour
 
     private void End()
     {
+        showing = false;
+        if (action != null)
+        {
+            CoverTheMenu(false);
+            if (EventSystem.current != null)
+                EventSystem.current.sendNavigationEvents = keysWere;
+        }
         action = null;
-        CoverTheMenu(false);
-        if (EventSystem.current != null)
-            EventSystem.current.sendNavigationEvents = keysWere;
         if (button == null)
             return;
+        if (onlyTick != null)
+        {
+            onlyTick.graphic.canvasRenderer.SetAlpha(onlyTick.isOn ? 1f : 0f);
+            return;
+        }
         for (int i = 0; i < drawn.Length; i++)
             if (drawn[i] != null && drawn[i] != button.targetGraphic)
                 drawn[i].canvasRenderer.SetAlpha(drawnAlpha[i]);
