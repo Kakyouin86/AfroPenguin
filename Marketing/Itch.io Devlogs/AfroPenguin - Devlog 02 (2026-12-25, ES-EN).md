@@ -2,7 +2,7 @@
 
 **NOT POSTED.** It goes up with the 3.01 builds. Leo: "anda actualizando los devlogs. A TODOS los juegos les ponemos xx.01 en su version".
 
-**Before posting:** Leo's try on a real phone (only then tick "Mobile friendly" on the itch.io page, with these builds and not before); the vibration felt on a real gamepad; the Space key after a menu button (Changelog-2026-12-24).
+**Before posting:** the changes of 2026-12-28 played by hand and heard; Leo's try on a real phone (only then tick "Mobile friendly" on the itch.io page, with these builds and not before); the vibration felt on a real gamepad; the Space key after a menu button (Changelog-2026-12-24).
 
 **The page, the same day:** the text of `Marketing/Itch.io Page/Description (next build).html` with its "Last update" date in both languages, and the nine screenshots of `Marketing/Itch.io Screenshots`, 01 to 09.
 
@@ -22,6 +22,8 @@ Ahora se juega en el celular, y el joystick vibra.
 - El joystick vibra cuando te lastiman, al morir y al llegar a la meta.
 - El pingüino ya camina con el stick del joystick: antes solo giraba.
 - Los menús andan con teclas y joystick, y tienen sonidos: el principal, la pausa y la pantalla final.
+- Los botones de los menús titilan al apretarlos, y su sonido se llega a escuchar antes de cambiar de pantalla.
+- La pausa suena al abrirla y al cerrarla.
 - La pausa y la pantalla final son más del doble de grandes.
 - El brillo de las fogatas se funde con el piso.
 - La barra de vida entra en su marco, y el puntaje se lee sobre la nieve.
@@ -42,6 +44,8 @@ Play it on your phone now, and feel it on a gamepad.
 - The gamepad vibrates when you get hurt, when you die and when you reach the goal.
 - The penguin now walks with the gamepad stick: before, it could only turn.
 - Menus work with keys and gamepad, and have sounds: main menu, pause and end screen.
+- Menu buttons blink when you press them, and you get to hear their sound before the screen changes.
+- The pause has a sound when it opens and when it closes.
 - The pause and the end screen are more than twice as big.
 - The glow of the campfires blends into the ground.
 - The health bar fits its frame, and the score can be read over the snow.
