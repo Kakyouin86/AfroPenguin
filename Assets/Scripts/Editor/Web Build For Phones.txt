@@ -1,0 +1,3 @@
+# What goes lighter into the Web build, for the memory of a phone (WebBuildForPhones.cs, 2026-12-29 #WEB-FOR-PHONES1).
+# One line = what to do | the file. A file that is moved or renamed has to be changed here too.
+# This game needs nothing: it fits as it is.
