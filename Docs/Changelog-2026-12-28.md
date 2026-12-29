@@ -31,6 +31,14 @@ The version is the same. Nothing was published.
 - **Where:** `Assets/WebGLTemplates/Itch Embed/index.html`. Nothing inside the game changed.
 - **Checked:** the bar recorded frame by frame in one game of each kind of page: never one step back.
 
+## The loading bar gets to the end (#WEB-BAR2, 2026-12-29)
+
+- **Seen by Leo:** on the phone the bar went away before the end, and the loading looked cut. The game started well.
+- **Why:** the last part of the bar is the start of the game, which nobody can measure. When the game was ready the bar went away at once, wherever it was.
+- **Now:** when the game is ready the bar is seen full for a quarter of a second, and then it goes. Only on phones and tablets: on a computer it goes at once, as before.
+- **Where:** `Assets/WebGLTemplates/Itch Embed/index.html`.
+- **Checked:** in the web page, in a computer's browser with the size of a phone: the bar gets to 100 % and goes. Not on a real phone.
+
 ## The F2 panel without shouting (#F2-CAPS1)
 
 - **Before:** the titles were turned into capitals by the code, and some switches were typed in capitals to stand out.

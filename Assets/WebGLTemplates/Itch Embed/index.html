@@ -315,6 +315,15 @@
         }
         return all ? got / all : 0;
       }
+      // (2026-12-29 #WEB-BAR2) On a phone the bar is seen full for a moment before it goes: it went away when it was near the end, and it
+      // looked cut. On a computer it goes at once, as before.
+      function endLoading(bar) {
+        loading.ready = true;
+        if (!(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1))) { bar.style.display = "none"; return; }
+        loading.shown = 1;
+        document.querySelector("#unity-progress-bar-full").style.width = "100%";
+        setTimeout(function () { bar.style.display = "none"; }, 250);
+      }
       function drawLoading(now) {
         var step = Math.min(0.1, (now - (loading.last || now)) / 1000), part = downloaded();
         loading.last = now;
@@ -336,8 +345,7 @@
         createUnityInstance(canvas, config, (progress) => {
           loading.unity = Math.max(loading.unity, progress);
         }).then((unityInstance) => {
-          loading.ready = true;
-          loadingBar.style.display = "none";
+          endLoading(loadingBar);
           fullscreenButton.onclick = () => {
             unityInstance.SetFullscreen(1);
           };
