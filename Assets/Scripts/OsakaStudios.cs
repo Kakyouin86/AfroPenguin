@@ -43,6 +43,15 @@ public class OsakaStudios : MonoBehaviour
         + "games. Off = it plays on until the game scene loads and cuts it.")]
     public AfroPenguinSettings.OnOff fadeSoundWithScreen = AfroPenguinSettings.OnOff.On;
 
+    [Tooltip("Phones and tablets only: seconds the logo is on screen before a tap can skip it. The taps made while the game was still loading arrive "
+        + "all together when it starts, and they skipped the logo. 0 = at once.")]
+    [Min(0f)] public float skipReadySeconds = 1.5f;   // (2026-12-28 #OSAKA-EARLYTAP1)
+    private float secondsSeen;
+
+    // An iPad says it is a Mac; a Mac has no touch screen. On a computer a press skips at once, as always.
+    private bool TooEarly => secondsSeen < skipReadySeconds
+        && (Application.isMobilePlatform || (Input.touchSupported && SystemInfo.operatingSystem.Contains("Mac")));
+
     private bool loading;      // the next scene was asked for: nothing loads it a second time
     private bool fadingOut;    // the fade to black has begun (end of the wait or a skip): a skip does not restart it
     private Coroutine fadeIn;
@@ -56,13 +65,14 @@ public class OsakaStudios : MonoBehaviour
 
     void Update()
     {
+        secondsSeen += Mathf.Min(Time.unscaledDeltaTime, 0.1f);   // (#OSAKA-EARLYTAP1) a slow first frame is not worth more
         // Handle input for scene transition
         HandleInput();
     }
 
     private void HandleInput()
     {
-        if (loading || fadingOut || !SkipPressed())
+        if (loading || fadingOut || TooEarly || !SkipPressed())
             return;
         GameDiagnostics.Event("Logo", "Skipped", this);
         if (skipFadeDuration <= 0f)

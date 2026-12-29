@@ -78,3 +78,29 @@ The version is the same. Nothing was published.
 - **Now they tell:** the buttons that blink and the sound of the pause.
 - **Where:** `Marketing/`.
 - **Checked:** each line against the sections of this file. The texts wait for the next builds.
+
+## A big download is announced on phones (#WEB-HEAVY1)
+
+- **Asked by Leo:** the heavy games have to say so, and ask for Wi-Fi, on the same screen that says the game was made for a computer.
+- **Now:** under "Tap to play": "Heavy game: it downloads about 100 MB. Connect to Wi-Fi." In the language of the phone (Spanish, Portuguese, French, German, Italian, Japanese; English for any other). The whole screen is now in Argentine Spanish, as this game: it was in neutral Spanish.
+- **The number** is written in the page (`megabytes`), rounded, from the web build of today. If the game grows a lot, change it there.
+- **On a computer** nothing changes.
+- **Where:** `Assets/WebGLTemplates/Itch Embed/index.html`.
+- **Checked** in a computer's browser with the size of a phone. Not on a real phone.
+
+## A tap made while the game loads does not skip the studio's logo (#OSAKA-EARLYTAP1)
+
+- **Reported by Leo,** in every game: touching the screen while the game loads skips "Osaka Studios".
+- **Why:** the taps made during the load wait, and arrive all together when the game starts. The logo took them as a press.
+- **Now:** on a phone or tablet the logo is seen for 1.5 seconds before a tap can skip it. On a computer nothing changes.
+- **To change it:** the logo's scene, the object with OsakaStudios: Skip Ready Seconds. 0 = as before.
+- **Where:** `OsakaStudios.cs`.
+- **Checked:** the same change, in web builds of three other games of the studio. The web build of this game is not looked at yet.
+
+## The notes of the first screen, all of one size (#WEB-TEXTSIZE1)
+
+- **Reported by Leo:** on his iPhone "No sound? Turn off silent mode" was smaller than the other lines.
+- **Why:** Safari makes long lines of text bigger by itself, and leaves the short ones.
+- **Now:** Safari leaves them alone, and all of them are a little bigger (17, they were 15). Only on phones: a computer has no such screen.
+- **Where:** `Assets/WebGLTemplates/Itch Embed/index.html`.
+- **Checked** in a computer's browser with the size of a phone. Not on a real phone.
