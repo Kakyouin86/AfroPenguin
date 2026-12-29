@@ -97,7 +97,7 @@ The version is the same. Nothing was published.
 - **One day later** (2026-12-29, #OSAKA-FINGER1), two more things. A web build could still use the 1.5 seconds kept with the scene by an older build, so the field has a new name, Tap Ready Seconds. And a quick tap could also press the button of the menu under the finger: on a phone or tablet the next scene now waits for the finger to go up, one second at most.
 - **To change it:** the logo's scene, the object with OsakaStudios: Tap Ready Seconds. 0 = as before.
 - **Where:** `OsakaStudios.cs`.
-- **Checked:** the same change, in web builds of three other games of the studio. The web build of this game is not looked at yet.
+- **Checked:** in the web build, in a computer's browser with the size of a phone: the taps of the load do not skip it, one tap as soon as it is seen does, and nothing behind it is pressed. Not on a real phone.
 
 ## The notes of the first screen, all of one size (#WEB-TEXTSIZE1)
 
