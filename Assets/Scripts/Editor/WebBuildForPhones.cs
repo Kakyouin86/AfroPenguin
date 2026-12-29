@@ -159,17 +159,30 @@ public class WebBuildForPhones : IPreprocessBuildWithReport, IPostprocessBuildWi
 
     private static void Load(AudioImporter sound, AudioClipLoadType how)
     {
-        AudioImporterSampleSettings web = sound.ContainsSampleSettingsOverride(Web) ? sound.GetOverrideSampleSettings(Web) : sound.defaultSampleSettings;
+        AudioImporterSampleSettings web = Settings(sound);
         web.loadType = how;
-        sound.SetOverrideSampleSettings(Web, web);
+        Set(sound, web);
+    }
+
+    // Unity leaves out an override for Web of some sounds without a word (seen in 2020.3: two rains and a song), so a sound that has none is
+    // changed in its general settings. The .meta comes back whole when the build ends, as everything here.
+    private static AudioImporterSampleSettings Settings(AudioImporter sound)
+    {
+        return sound.ContainsSampleSettingsOverride(Web) ? sound.GetOverrideSampleSettings(Web) : sound.defaultSampleSettings;
+    }
+
+    private static void Set(AudioImporter sound, AudioImporterSampleSettings web)
+    {
+        if (sound.ContainsSampleSettingsOverride(Web)) sound.SetOverrideSampleSettings(Web, web);
+        else sound.defaultSampleSettings = web;
     }
 
     private static void NoPreload(AudioImporter sound)
     {
 #if UNITY_2022_2_OR_NEWER
-        AudioImporterSampleSettings web = sound.ContainsSampleSettingsOverride(Web) ? sound.GetOverrideSampleSettings(Web) : sound.defaultSampleSettings;
+        AudioImporterSampleSettings web = Settings(sound);
         web.preloadAudioData = false;
-        sound.SetOverrideSampleSettings(Web, web);
+        Set(sound, web);
 #else
         sound.preloadAudioData = false;
 #endif
