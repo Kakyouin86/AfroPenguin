@@ -560,7 +560,7 @@ MonoBehaviour:
   firstButton: {fileID: 55880566}
   keysWait: 0
   hoverSound: {fileID: 8300000, guid: a6fc079986da0a84fa66ed15595af6d6, type: 3}
-  clickSound: {fileID: 8300000, guid: 9dc4152648d58064499b10a9ee32f9db, type: 3}
+  clickSound: {fileID: 8300000, guid: 762e56dd58284b5499191482a6977098, type: 3}
 --- !u!114 &319845855
 MonoBehaviour:
   m_ObjectHideFlags: 0

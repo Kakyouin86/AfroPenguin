@@ -54,3 +54,12 @@ The version is the same. Nothing was published.
 - **To change it:** the times are at the top of `GameButtonPress.cs`.
 - **Where:** `GameButtonPress.cs` (new), `MenuButtons.cs`, `GameManager.cs`, `AfroPenguinSettings.cs`.
 - **Checked:** by a script in a copy, every button of the main menu and the pause: the sound at the press, the look, the time and the scene it goes to. Not on a real phone. The end screen uses the same code and was not run.
+
+## Another sound when a button is pressed (#MENU-CONFIRM1)
+
+- **Asked by Leo:** he likes this one more.
+- **Now:** `UI Confirm (Arcade Pulse) - 02.wav`, short (0.3 seconds), in the main menu, the pause and the end screen. It sounds twice at once, because it is short and the music covered it.
+- **Before:** `UI Confirm (Confirm 09) - 01.mp3`, kept in `Assets/Audio/Not Used`.
+- **The blink** of a button that changes the scene is 0.35 seconds now: it follows the length of the sound.
+- **Where:** Click Sound of the three Menu Buttons (scenes 01 and 06) and `MenuButtons.cs`.
+- **Checked:** the code and the files, by reading. **Not heard yet** in a build.

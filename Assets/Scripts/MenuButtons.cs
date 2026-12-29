@@ -131,6 +131,7 @@ public class MenuButtons : MonoBehaviour
         pressHeld = Input.GetButton("Submit");
         Speaker();   // its KeyWatch forgets the key when it comes up
         Play(clickSound);
+        Play(clickSound);   // (2026-12-28 #MENU-CONFIRM1) twice at once: this short one alone is lost under the music
     }
 
     /// <summary>(2026-12-28 #PAUSE-SOUND1) The pause opens, or closes with its key. The sounds are in the settings.</summary>

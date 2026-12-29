@@ -1845,7 +1845,7 @@ MonoBehaviour:
   firstButton: {fileID: 1982431343}
   keysWait: 0.6
   hoverSound: {fileID: 8300000, guid: a6fc079986da0a84fa66ed15595af6d6, type: 3}
-  clickSound: {fileID: 8300000, guid: 9dc4152648d58064499b10a9ee32f9db, type: 3}
+  clickSound: {fileID: 8300000, guid: 762e56dd58284b5499191482a6977098, type: 3}
 --- !u!224 &73609008
 RectTransform:
   m_ObjectHideFlags: 0
@@ -24396,7 +24396,7 @@ MonoBehaviour:
   firstButton: {fileID: 345083036}
   keysWait: 0
   hoverSound: {fileID: 8300000, guid: a6fc079986da0a84fa66ed15595af6d6, type: 3}
-  clickSound: {fileID: 8300000, guid: 9dc4152648d58064499b10a9ee32f9db, type: 3}
+  clickSound: {fileID: 8300000, guid: 762e56dd58284b5499191482a6977098, type: 3}
 --- !u!224 &1037634223
 RectTransform:
   m_ObjectHideFlags: 0
