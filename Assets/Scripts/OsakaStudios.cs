@@ -45,14 +45,25 @@ public class OsakaStudios : MonoBehaviour
 
     [Tooltip("Phones and tablets only: seconds the logo is on screen before a tap can skip it. The taps made while the game was still loading arrive "
         + "all together when it starts, and they skipped the logo. 0 = at once.")]
-    [Min(0f)] public float skipReadySeconds = 0.2f;   // (2026-12-28 #OSAKA-EARLYTAP1, #OSAKA-ONETAP1: one tap on the logo is enough)
+    [Min(0f)] public float tapReadySeconds = 0.2f;   // (2026-12-28 #OSAKA-EARLYTAP1, #OSAKA-ONETAP1: one tap on the logo is enough)
     private float firstSeen = -1f;   // real time
     private int framesSeen;
     private const int FramesOfTheLoad = 5;   // the taps of the load arrive in the first ones
 
     // An iPad says it is a Mac; a Mac has no touch screen. On a computer a press skips at once, as always.
-    private bool TooEarly => (framesSeen < FramesOfTheLoad || Time.realtimeSinceStartup - firstSeen < skipReadySeconds)
-        && (Application.isMobilePlatform || (Input.touchSupported && SystemInfo.operatingSystem.Contains("Mac")));
+    private bool TooEarly => (framesSeen < FramesOfTheLoad || Time.realtimeSinceStartup - firstSeen < tapReadySeconds)
+        && OnPhone;
+    private static bool OnPhone => Application.isMobilePlatform || (Input.touchSupported && SystemInfo.operatingSystem.Contains("Mac"));
+
+    // (2026-12-29 #OSAKA-FINGER1) Phones and tablets only: the next scene waits for the finger that skipped the logo to go up, or the
+    // same tap also pressed the button of the menu that was under it. One second at most.
+    private float fingerSince = -1f;
+    private bool FingerStillDown()
+    {
+        if (!OnPhone || (Input.touchCount == 0 && !Input.GetMouseButton(0))) return false;
+        if (fingerSince < 0f) fingerSince = Time.realtimeSinceStartup;
+        return Time.realtimeSinceStartup - fingerSince < 1f;
+    }
 
     private bool loading;      // the next scene was asked for: nothing loads it a second time
     private bool fadingOut;    // the fade to black has begun (end of the wait or a skip): a skip does not restart it
@@ -167,6 +178,7 @@ public class OsakaStudios : MonoBehaviour
 
         // Ensure the screen is fully black
         fadeScreen.color = new Color(fadeScreen.color.r, fadeScreen.color.g, fadeScreen.color.b, 1f);
+        while (FingerStillDown()) yield return null;
         GoToNextScreen(); // Load the next scene after fading to black
     }
 }
