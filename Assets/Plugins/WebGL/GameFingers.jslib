@@ -20,6 +20,9 @@ mergeInto(LibraryManager.library, {
           down[key] = true;
         }
         for (i = 0; i < all.length; i++) if (!down[all[i].key]) all[i].lifted = true;
+        // (2026-12-30 #REVIEW-PHONE1) Nobody asked for a while (a scene that reads no fingers, Touch Controls off): the taps
+        // already lifted are dropped, so the list does not grow and an old tap is not told later as a new one.
+        if (all.length > 24) watch.all = all.filter(function (old) { return !old.lifted; });
       };
       ["touchstart", "touchmove", "touchend", "touchcancel"].forEach(function (name) {
         window.addEventListener(name, look, { capture: true, passive: true });

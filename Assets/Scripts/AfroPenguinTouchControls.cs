@@ -192,10 +192,11 @@ public class AfroPenguinTouchControls : MonoBehaviour
         pausePicture.color = Rest;
     }
 
-    /// <summary>In the level, being played.</summary>
+    /// <summary>In the level, being played. (2026-12-30 #RESUME-CD1) Also during the count after the pause: the player sees where the
+    /// buttons are before the level moves. The penguin reads nothing until the count ends; the pause button already works.</summary>
     private static bool Wanted()
     {
-        return InUse && Jugador1.instance != null && GameManager.Playing
+        return InUse && Jugador1.instance != null && (GameManager.Playing || GameManager.Counting)
             && !AfroPenguinVibration.PlayedWithGamepad && !AfroPenguinCheatPanel.BlocksGameInput;
     }
 

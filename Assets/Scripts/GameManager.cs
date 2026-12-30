@@ -12,6 +12,8 @@ using UnityEngine.LowLevel;
 /// Win, game over, pause and score go to the diagnostics log.
 /// (2026-12-26 #AUTO-PAUSE1) In a browser, a page that was hidden (a call, another app or tab, a locked screen) comes back with
 /// the pause open. Settings > Pause > Pause When Hidden.
+/// (2026-12-30 #RESUME-CD1) Settings > Pause > Resume Countdown: with more than 0, closing the pause shows a number that counts down
+/// and the level goes on only when it reaches zero. All that time the level is still paused (time stopped, music waiting).
 /// </summary>
 public class GameManager : MonoBehaviour
 {
@@ -24,6 +26,13 @@ public class GameManager : MonoBehaviour
     public bool ended;
 
     public static GameManager instance;
+
+    // (2026-12-30 #RESUME-CD1) The pause menu is closed and the number counts down; "paused" stays true until it ends.
+    private bool counting;
+    private float countLeft;
+
+    /// <summary>(#RESUME-CD1) The count after the pause is on the screen: still frozen, but the finger buttons show.</summary>
+    public static bool Counting { get { return instance != null && instance.counting; } }
 
     /// <summary>True while the level is being played: not paused, not over (true with no level at all).</summary>
     public static bool Playing { get { return instance == null || (!instance.paused && !instance.ended); } }
@@ -68,7 +77,8 @@ public class GameManager : MonoBehaviour
             Jugador1.instance.ForgetHeldKeys();
         AfroPenguinTouchControls.ForgetFingers();
         // The cheat panel does not stop it: the pause waits behind.
-        if (instance == null || instance.paused || instance.ended || !AfroPenguinSettings.PauseWhenHiddenOn)
+        // (2026-12-30 #RESUME-CD1) Hidden during the count: the pause menu comes back.
+        if (instance == null || (instance.paused && !instance.counting) || instance.ended || !AfroPenguinSettings.PauseWhenHiddenOn)
             return;
         GameDiagnostics.Event("Pause", "The page was hidden");
         instance.SetPaused(true);
@@ -91,22 +101,78 @@ public class GameManager : MonoBehaviour
         if (Input.GetButtonDown("Cancel") || AfroPenguinTouchControls.PauseDown)   // (#TOUCH1)
         {
             TogglePauseGame();
-            MenuButtons.PauseSound(paused);
+            MenuButtons.PauseSound(paused && !counting);   // (#RESUME-CD1) the menu closed and the count began: the closing sound
         }
+        // (2026-12-30 #RESUME-CD1) Real time (the game's time is stopped). It waits while the cheat panel is open. A long frame
+        // (the page came back) is not worth more than a tenth of a second.
+        if (counting)
+        {
+            countLeft -= Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+            if (countLeft > 0f)
+            {
+                if (GameUI.instance != null)
+                    GameUI.instance.ShowResumeCount(countLeft);
+            }
+            else
+            {
+                EndCount();
+                ApplyPaused(false);
+            }
+        }
+    }
+
+    // (2026-12-30 #RESUME-CD1)
+    private void EndCount()
+    {
+        counting = false;
+        if (GameUI.instance != null)
+            GameUI.instance.HideResumeCount();
     }
 
     /// <summary>Pauses or resumes (Esc, the pause screen's Resume).</summary>
     public void TogglePauseGame()
     {
-        SetPaused(!paused);
+        SetPaused(counting || !paused);   // (2026-12-30 #RESUME-CD1) during the count: the menu again
     }
 
     public void SetPaused(bool value)
     {
         if (ended && value)
             return;
+        // (2026-12-30 #RESUME-CD1) During the count the level is still paused: a pause (its key, its finger button, a hidden page)
+        // opens the menu again; nothing else to resume.
+        if (counting)
+        {
+            if (!value)
+                return;
+            EndCount();
+            if (GameUI.instance != null)
+                GameUI.instance.TogglePauseScreen(true);
+            GameDiagnostics.Event("Pause", "Paused again during the resume countdown");
+            return;
+        }
         if (paused == value)
             return;
+        // (2026-12-30 #RESUME-CD1) Settings > Pause > Resume Countdown above 0: the menu closes, the number counts, and only then
+        // the level goes on (below). 0 = as before.
+        if (!value && AfroPenguinSettings.ResumeCountdown > 0f)
+        {
+            counting = true;
+            countLeft = AfroPenguinSettings.ResumeCountdown;
+            AfroPenguinTouchControls.ForgetFingers();   // the finger that pressed Resume is not a thumb on the stick or the jump
+            if (GameUI.instance != null)
+            {
+                GameUI.instance.TogglePauseScreen(false);
+                GameUI.instance.ShowResumeCount(countLeft);
+            }
+            GameDiagnostics.Event("Pause", "Resume countdown: " + countLeft.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + " s");
+            return;
+        }
+        ApplyPaused(value);
+    }
+
+    private void ApplyPaused(bool value)
+    {
         paused = value;
         MusicControl music = FindObjectOfType<MusicControl>();
         if (music != null)
@@ -149,6 +215,7 @@ public class GameManager : MonoBehaviour
             return;
         ended = true;
         paused = false;
+        EndCount();   // (#RESUME-CD1)
         MusicControl music = FindObjectOfType<MusicControl>();
         if (music != null)
             music.YouWinMusicCode();
@@ -165,6 +232,7 @@ public class GameManager : MonoBehaviour
             return;
         ended = true;
         paused = false;
+        EndCount();   // (#RESUME-CD1)
         MusicControl music = FindObjectOfType<MusicControl>();
         if (music != null)
             music.GameOverMusicCode();

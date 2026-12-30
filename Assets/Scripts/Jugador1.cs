@@ -177,7 +177,9 @@ public class Jugador1 : MonoBehaviour
 
         if (punch && !pressLeftover && !MenuButtons.PressStillHeld)
             SetAnim(3);
-        else if (Input.GetButton("Fire2") && !pressLeftover)
+        // (2026-12-30 #REVIEW-PHONE1) With two fingers down (stick and jump) the second one can come as the right mouse button, which
+        // is this punch: with fingers it is not one, as the left button is not (#TOUCH1).
+        else if (Input.GetButton("Fire2") && !pressLeftover && !(AfroPenguinTouchControls.InUse && Input.GetMouseButton(1)))
             SetAnim(5);
     }
 

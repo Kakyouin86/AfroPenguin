@@ -1,0 +1,58 @@
+# Changelog 2026-12-30: the phone work read again, line by line
+
+The version is the same. Nothing was published. Asked by Leo: "revisa todo lo que hicimos en mobile... sin bugs, ni escapes, todo bien documentado".
+
+## What was read (#REVIEW-PHONE1)
+
+Every line of the finger buttons, the stick, the lighter picture for phones, the vibration, the pause, the page of the web build and its browser files, and every note about them. No crash, no button that stays pressed and no screen without a way out for a player with only fingers was found. What was found is below.
+
+## Two fingers are not a punch
+
+- **Before:** the second punch is on the right mouse button, and with two fingers down (stick and jump, the normal way to play) the second one can come as that button: the punch animation over the walk or the jump. The left button already had its guard (#TOUCH1).
+- **Now:** with fingers, the right mouse button is not a punch either.
+- **Where:** `Jugador1.cs`.
+- **Checked:** by reading and by compiling. Whether this Unity gives the second finger as the right button on the web could not be seen here: this closes it if it does.
+
+## A browser that refuses the sound still loads the game
+
+- **Before:** on a phone the page makes the sound output before anything else. If the browser refused it, the page stopped there: black, no TAP TO PLAY, no game.
+- **Now:** the refusal is caught and the game loads (without sound, as that browser wants).
+- **Where:** `Assets/WebGLTemplates/Itch Embed/index.html`.
+- **Checked:** the script of the page has no syntax error. A browser that refuses was not at hand.
+
+## The list of fingers of the page does not grow
+
+- **Before:** each tap stayed in the page's list until the game asked for the fingers. Where nobody asks (a scene that reads none, Touch Controls off) the list grew with every tap, and an old tap could be told later as a new one.
+- **Now:** past 24 waiting, the ones already lifted are dropped.
+- **Where:** `Assets/Plugins/WebGL/GameFingers.jslib`.
+
+## A countdown after the pause (#RESUME-CD1)
+
+- **Before:** closing the pause put the level in motion in the same instant. There was no setting for a wait.
+- **Now:** Settings > Pause > **Resume Countdown** (0 to 5 seconds, with decimals). The default is 0: no countdown, exactly as before. Above 0, closing the pause (Resume, Esc, the gamepad, the finger button) hides the menu and shows a big number in the middle of the screen that counts down with one decimal. The level stays frozen, the music waits, and on a phone the finger buttons are already on the screen, in their place, so the player sees where to press. At zero the level goes on. Pause during the count opens the menu again; so does a hidden page. Restart, Menu and a scene change are not counted.
+- **Where:** `AfroPenguinSettings.cs` and its asset, `GameManager.cs`, `GameUI.cs` (the number, made when needed with the font of the pause menu), `AfroPenguinTouchControls.cs`.
+- **Checked:** by reading only, not compiled, not played. Whether the font of the pause menu has the dot and every digit was not seen.
+
+## A phone that says it is a computer is still a phone (#DESKTOP-SITE1)
+
+Leo, 2026-12-30: Chrome on Android with "Desktop site" ticked. "Arreglá si hay que arreglar", the same in every game.
+
+- **Before:** with "Desktop site" ticked, Chrome on Android says it is a computer (an iPad says so always). The page had two answers: the tap to play and the full screen button asked the touch screen and came; the phone picture, the loading bar and the sound care asked the browser's name and did not. The game (`Application.isMobilePlatform`) only heard the browser's name: no buttons on the screen until a finger touched the game, and everything else for phones (pause when the page hides, the phone pace, the texts for fingers) stayed off, on an iPad only half on.
+- **Now:** one answer, asked once in the page (`fingerDevice`): the browser says phone or tablet, or it is an iPad, or it has a touch screen and its main pointer is a finger (`pointer: coarse`). Every part of the page reads it, and before the game starts it is handed to Unity, so `Application.isMobilePlatform` says the same in every script: such a phone or tablet plays as the same one without the tick. A computer with mouse and keys sees no change, a laptop with a touch screen and a mouse is still a computer. The rules for the iPhone alone (no full screen button, the silent mode line) are as they were.
+- **Where:** `Assets/WebGLTemplates/Itch Embed/index.html` (`fingerDevice`, `window.gameFingerDevice`), `Assets/Plugins/WebGL/GamePageHidden.jslib` (`GamePageWasHidden__postset`, `phone`). No C# changed.
+- **Checked:** by reading (the page's script parses; Unity's own `SystemInfo.js` and loader of this version read to see where `isMobilePlatform` comes from). Not built, not on a phone: to try on Android with "Desktop site" ticked and on an iPad.
+
+## The page says it plays on a phone (#MOBILE-FRIENDLY1)
+
+- **Asked by Leo (2026-12-30):** every game is mobile friendly now, and the heavy ones ask for Wi-Fi. The page text and the devlog already said "on your phone"; only the Wi-Fi line was missing.
+- **Now:** "En el celular, usá Wi-Fi: la descarga es de unos 100 MB." / "On a phone, use Wi-Fi: the download is about 100 MB.", after the iPhone line, in `Marketing/Itch.io Page/Description (next build).html` and in `Marketing/Itch.io Devlogs/AfroPenguin - Devlog 02 (2026-12-25, ES-EN).md`. The devlog's note on top says "Mobile friendly": yes.
+- **Measured:** the files of the web build, 103 MB. The web page already announces 100 MB on a phone (#WEB-HEAVY1). The texts that record what is on the page today were not touched.
+
+## Known, left as it is (for Leo to decide)
+
+1. **TAP TO PLAY and its lines (desktop first, about 100 MB, Wi-Fi) show only if the sound is asleep** a quarter of a second after the page opens. A phone whose browser already lets the page sound downloads without the notice. The README and #WEB-HEAVY1 say the player is always told.
+2. **A Windows computer with a touch screen:** after one touch the finger buttons stay over the level, and the left click no longer punches, until the game is opened again. Left Ctrl still does.
+3. **After a gamepad, the first tap on the pause button can be lost;** the second one opens it.
+4. **Lighter On Phones** takes the lights per pixel to 0 and never gives them back in that session, and it turns off whole campfires (not only glows) farther than 65 units; they come back under 60. The note says "more than 60".
+5. Notes behind the code: the README says the Touch settings have size and how much they are seen (they are Touch Controls, Lighter On Phones and Glow Distance), and does not list Vibration. `Changelog-2026-12-25.md` says to undo by deleting `Assets/Plugins/WebGL`: that folder now holds what the web build needs. `Changelog-2026-12-26.md` point 4 (the notice "for a computer", "Load it anyway") was replaced on 12-28.
+6. `GameVibrationPhoneCan` and `GameVibrationStop` of the browser file are used by nothing.

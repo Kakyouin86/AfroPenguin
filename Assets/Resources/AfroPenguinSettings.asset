@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: AfroPenguinSettings
   m_EditorClassIdentifier: 
   pauseWhenHidden: 1
+  resumeCountdown: 0
   touchControls: 1
   lighterOnPhones: 1
   glowDistanceOnPhones: 60

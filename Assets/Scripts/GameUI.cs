@@ -164,6 +164,56 @@ public class GameUI : MonoBehaviour
         pauseScreen.SetActive(paused);
     }
 
+    // (2026-12-30 #RESUME-CD1) The number that counts down after the pause, in the middle of the screen. Made here the first time
+    // it is needed, with the font of the pause menu; nothing to place in the scene.
+    private TextMeshProUGUI resumeCount;
+    private int resumeCountShown = -1;
+
+    /// <summary>(#RESUME-CD1) Shows the seconds left, with one decimal.</summary>
+    public void ShowResumeCount(float seconds)
+    {
+        if (resumeCount == null)
+        {
+            if (pauseScreen == null || pauseScreen.transform.parent == null)
+                return;
+            GameObject go = new GameObject("Resume Countdown", typeof(RectTransform));
+            go.transform.SetParent(pauseScreen.transform.parent, false);
+            RectTransform rect = (RectTransform)go.transform;
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            resumeCount = go.AddComponent<TextMeshProUGUI>();
+            TextMeshProUGUI like = pauseScreen.GetComponentInChildren<TextMeshProUGUI>(true);
+            if (like != null)
+            {
+                resumeCount.font = like.font;
+                resumeCount.color = like.color;
+            }
+            resumeCount.fontSize = 220f;
+            resumeCount.alignment = TextAlignmentOptions.Center;
+            resumeCount.enableWordWrapping = false;
+            resumeCount.raycastTarget = false;
+        }
+        int tenths = Mathf.Max(1, Mathf.CeilToInt(seconds * 10f));   // it never shows 0.0 while it still waits
+        if (tenths != resumeCountShown)
+        {
+            resumeCountShown = tenths;
+            resumeCount.text = (tenths / 10) + "." + (tenths % 10);
+        }
+        if (!resumeCount.gameObject.activeSelf)
+        {
+            resumeCount.transform.SetAsLastSibling();
+            resumeCount.gameObject.SetActive(true);
+        }
+    }
+
+    /// <summary>(#RESUME-CD1) The count is over, or the pause opened again.</summary>
+    public void HideResumeCount()
+    {
+        if (resumeCount != null)
+            resumeCount.gameObject.SetActive(false);
+    }
+
     /// <summary>The "Resume" button.</summary>
     public void OnResumeButton()
     {

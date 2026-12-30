@@ -236,7 +236,14 @@
       // the canvas DOM size and WebGL render target sizes yourself.
       // config.matchWebGLToCanvasSize = false;
 
-      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+      // (2026-12-30 #DESKTOP-SITE1) A phone or tablet, asked once for the whole page and for the game: its browser says so, or it
+      // has a touch screen and its main pointer is a finger. Android with "Desktop site" ticked says it is a computer (so does an
+      // iPad): the game showed no buttons on the screen. A laptop with a touch screen and a mouse stays a computer.
+      var fingerDevice = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
+          || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
+          || (navigator.maxTouchPoints > 0 && !!window.matchMedia && matchMedia("(pointer: coarse)").matches);
+      window.gameFingerDevice = fingerDevice;   // the game reads it (Plugins/WebGL/GamePageHidden.jslib)
+      if (fingerDevice) {
         container.className = "unity-mobile";
         // (2026-12-26 #WEB-PHONE1) A phone has 2 or 3 dots per point. At 1 (Unity's default) the picture was drawn small and
         // stretched: blurry texts. 2 is sharp; more would only cost time. If a phone runs slow, put 1.5 here.
@@ -319,7 +326,7 @@
       // looked cut. On a computer it goes at once, as before.
       function endLoading(bar) {
         loading.ready = true;
-        if (!(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1))) { bar.style.display = "none"; return; }
+        if (!fingerDevice) { bar.style.display = "none"; return; }
         loading.shown = 1;
         document.querySelector("#unity-progress-bar-full").style.width = "100%";
         setTimeout(function () { bar.style.display = "none"; }, 250);
@@ -356,11 +363,11 @@
       document.body.appendChild(script);
       }
 
-      var fingers = navigator.maxTouchPoints > 0 && window.matchMedia && matchMedia("(pointer: coarse)").matches;
+      var fingers = fingerDevice;   // (2026-12-30 #DESKTOP-SITE1) one answer for the whole page
       if (fingers && SoundOutput) {
-        new AudioContext();
+        try { new AudioContext(); } catch (refused) {}   // (2026-12-30 #REVIEW-PHONE1) a browser that refuses the sound still loads the game
         setTimeout(function () {   // a page that may sound already is awake by now
-          if (sound.state === "running") { loadGame(); return; }
+          if (!sound || sound.state === "running") { loadGame(); return; }
           var tap = document.querySelector("#tap-to-play");
           // (2026-12-27 #WEB-LANG1) These texts follow the language of the phone; English for any other.
           var words = {

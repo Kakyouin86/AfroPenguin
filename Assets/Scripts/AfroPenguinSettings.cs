@@ -97,6 +97,10 @@ public class AfroPenguinSettings : ScriptableObject
         + "Off = the game goes on as soon as the page is seen again. The Windows, Mac and Linux builds do not use it. Live in Play.")]
     public OnOff pauseWhenHidden = OnOff.On;
 
+    // (2026-12-30 #RESUME-CD1)
+    [Tooltip("Seconds counted down, with decimals, after the pause is closed. The game stays frozen until it reaches zero. 0 = no countdown.")]
+    [Range(0f, 5f)] public float resumeCountdown = 0f;
+
     [Header("Touch")]
     [Tooltip("(2026-12-28 #TOUCH1) On (default) = on a phone or a tablet, or when a finger touches the screen, the level has buttons for fingers: a stick "
         + "or four arrows (the pause has a button that changes one for the other), jump and pause. Off = no buttons. Live in Play.")]
@@ -222,6 +226,9 @@ public class AfroPenguinSettings : ScriptableObject
 
     /// <summary>On the web, a hidden page pauses the level (no asset: on).</summary>
     public static bool PauseWhenHiddenOn { get { return Current.pauseWhenHidden == OnOff.On; } }
+
+    /// <summary>(#RESUME-CD1) Seconds counted down after the pause is closed (no asset: 0 = no countdown).</summary>
+    public static float ResumeCountdown { get { return Current.resumeCountdown; } }
 
     /// <summary>(#TOUCH1) The level with fingers (no asset: on).</summary>
     public static bool TouchControlsOn { get { return Current.touchControls == OnOff.On; } }
