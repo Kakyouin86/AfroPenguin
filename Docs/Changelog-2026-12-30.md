@@ -86,3 +86,11 @@ Leo: "el corazón da MUY poca vida". Each of the 7 hearts of `06 - Level 01` gav
 ## The itch page says today as its last update (#ITCH-LASTUPDATE-1230)
 
 Leo: "Hoy vamos a actualizar todos los itch asi que documenta hoy como last update en todos". In `Marketing/Itch.io Page/Description (next build).html`, the text to paste on itch: "Última actualización: 30 de diciembre de 2026." and "Last update: December 30, 2026." (both languages). The copy/paste page for the upload was made again with it.
+
+## Build window: the version always comes from Project Settings (#BUILD-VER1)
+
+Leo: "no esta reflejando la NUEVA VERSION que vamos a buildear. Deberia tomar siempre la de Project Settings."
+
+- **Before:** Tools ▸ Build opened with the last version typed in that window (kept in EditorPrefs); Project Settings ▸ Version was used only the first time. After the .01 bump of 2026-12-25 the window still offered the old number, so the zips came out with the old version in their names.
+- **Now:** the window (and the batch build without `-buildVersion`) always starts from Project Settings ▸ Version, and the typed version is no longer remembered. Name, folder, platforms and zip are still remembered as before.
+- File: `BuildAllPlatformsTools.cs` (the same file in every game).

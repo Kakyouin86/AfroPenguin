@@ -20,7 +20,8 @@ using UnityEngine;
 /// converted name.</para>
 /// <para>Every item first opens the <b>Build</b> window (Leo: "Tendría SIEMPRE que salir un prompt para poner el nombre de
 /// archivo, versión, etc."): Name, Version, which platforms, zip or not, output folder, and a preview of every file name.
-/// It remembers what was typed last (EditorPrefs, per game). The version typed there is only for the file names unless
+/// It remembers what was typed last (EditorPrefs, per game), except the version: (#BUILD-VER1) it ALWAYS starts from
+/// Project Settings ▸ Version (Leo 2026-12-30). The version typed there is only for the file names unless
 /// "Also write it into Player Settings ▸ Version" is ticked.</para>
 ///
 /// <para>Each platform gives, in the output folder:</para>
@@ -230,7 +231,7 @@ public static class BuildAllPlatformsTools
         Request r = new Request
         {
             Name = Argument("-buildName", EditorPrefs.GetString(PrefKey("Name", id), DefaultName(set))),
-            Version = Argument("-buildVersion", EditorPrefs.GetString(PrefKey("Version", id), PlayerSettings.bundleVersion)),
+            Version = Argument("-buildVersion", PlayerSettings.bundleVersion), // (#BUILD-VER1) always Project Settings, never the last one typed
             Output = Argument("-buildOutput", EditorPrefs.GetString(PrefKey("Output", id), DefaultOutput(set))),
             Zip = true, Profile = id
         };
@@ -684,7 +685,7 @@ public class BuildAllPlatformsWindow : EditorWindow
         w.titleContent = new GUIContent(string.IsNullOrEmpty(set.Title) ? "Build" : "Build: " + set.Title);
         w.profile = id;
         w.buildName = EditorPrefs.GetString(BuildAllPlatformsTools.PrefKey("Name", id), BuildAllPlatformsTools.DefaultName(set));
-        w.version = EditorPrefs.GetString(BuildAllPlatformsTools.PrefKey("Version", id), PlayerSettings.bundleVersion);
+        w.version = PlayerSettings.bundleVersion; // (#BUILD-VER1) always Project Settings ▸ Version, never the last one typed
         w.setPlayerVersion = EditorPrefs.GetBool(BuildAllPlatformsTools.PrefKey("SetPlayerVersion", id), false);
         w.zip = EditorPrefs.GetBool(BuildAllPlatformsTools.PrefKey("Zip", id), true);
         w.output = EditorPrefs.GetString(BuildAllPlatformsTools.PrefKey("Output", id), BuildAllPlatformsTools.DefaultOutput(set));
@@ -804,7 +805,6 @@ public class BuildAllPlatformsWindow : EditorWindow
                 };
                 for (int i = 0; i < 4; i++) if (ticked[i]) r.Platforms.Add(BuildAllPlatformsTools.All[i]);
                 EditorPrefs.SetString(BuildAllPlatformsTools.PrefKey("Name", profile), r.Name);
-                EditorPrefs.SetString(BuildAllPlatformsTools.PrefKey("Version", profile), r.Version);
                 EditorPrefs.SetBool(BuildAllPlatformsTools.PrefKey("SetPlayerVersion", profile), r.SetPlayerVersion);
                 EditorPrefs.SetBool(BuildAllPlatformsTools.PrefKey("Zip", profile), r.Zip);
                 EditorPrefs.SetString(BuildAllPlatformsTools.PrefKey("Output", profile), r.Output);
