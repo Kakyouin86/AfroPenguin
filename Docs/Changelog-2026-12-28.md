@@ -176,3 +176,10 @@ The version is the same. Nothing was published.
 - **Only in the editor:** the game does not change and no build has to be made again.
 - **Where:** `MissingReferenceCheckerTools.cs`, `MissingScriptCheckerTools.cs`, `PlayModeRunSettings.cs`. The same change in every project.
 - **Checked:** on copies, in Unity 2019, 2020, 2022 and 6: it compiles, and a broken reference in the scene is still found. Not checked: pressing Play by hand.
+
+## Only this game in its notes (#ONLY-THIS-GAME1, 2026-12-30)
+
+- Leo: "cada juego TIENE y DEBE tener solo lo suyo" and "Ningun juego debe nombrar a otro en notas. Son INDEPENDIENTES".
+- The notes and the Marketing of this repository name no other game. Where an older note did, it says "the other project"; a shared font that has a game's name is a "display font".
+- Only notes were changed: no code, no scene, no picture, no sound. The game is the same.
+- To undo: `git revert` of this commit.
