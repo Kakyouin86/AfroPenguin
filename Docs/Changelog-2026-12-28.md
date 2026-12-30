@@ -14,10 +14,10 @@ The version is the same. Nothing was published.
 ## The game on a phone (#TOUCH1, #TOUCH-SWAP1)
 
 - **Before:** no buttons for fingers. The web page told a phone that the game was for a computer.
-- **Now, in the level:** a stick at the left (up and down walk, the sides turn), the jump at the right, the pause at the top right. A thumb can land anywhere on its half of the screen. They sit on the black bars beside the picture, and go below it with the phone upright.
-- **In the pause:** on a phone or a tablet, one more button over Menu, "Move: Stick" or "Move: D-Pad", changes the stick for four arrows at once. The game remembers it.
+- **Now, in the level:** a stick at the left (up and down walk, the sides turn), the jump at the right, the pause at the top right. A thumb can land anywhere on its half of the screen. They sit on the black bars beside the picture (#TOUCH-EDGES1), and go below it with the phone upright (#TOUCH-UPRIGHT1). On an iPhone, a finger that is still down is no longer lost when another one lifts (#TOUCH-LIFT1).
+- **In the pause:** on a phone or a tablet, one more button over Menu, "Move: Stick" or "Move: D-Pad", changes the stick for four arrows at once (#TOUCH-STICK1). It starts with the stick (#TOUCH-STICK2). The game remembers it.
 - **No punch button:** the punches are off in the level (#AFRO-PUNCH-OFF1). The browser also reports a finger as the left mouse button, which is the punch key: with fingers it no longer plays that animation.
-- **The page (#WEB-PHONE1, #WEB-FULL1, #WEB-LANG1):** it loads on a phone, asks for a tap first (for the sound), in the language of the phone, draws sharp, and has a full screen button where the phone allows it. The notice "for a computer" is gone.
+- **The page (#WEB-PHONE1, #WEB-FULL1, #WEB-LANG1):** it loads on a phone, asks for a tap first (for the sound), in the language of the phone, draws sharp, and has a full screen button where the phone allows it. The notice "for a computer" is gone; a small line says that it was made for a computer first (#WEB-DESKTOP1), and on an iPhone or iPad another one speaks of the silent mode (#WEB-SILENT1).
 - **Settings:** AfroPenguin Settings > Touch > Touch Controls, On or Off.
 - **Where:** `AfroPenguinTouchControls.cs` (new), `GameTouchStick.cs`, `GameTouchFit.cs`, `GameFingers.cs` and `GameFingers.jslib` (new here, the same files in every game that has them), the pictures of `Resources/Touch Controls`; `Jugador1.cs`, `Golpe.cs`, `GameManager.cs`, `GameUI.cs`, `AfroPenguinVibration.cs`, `AfroPenguinSettings.cs`; the web page.
 - **The story and the endings:** on a phone the button says "tocá para cont." and not "click para cont." (`ChangebtwScenes.cs`).
