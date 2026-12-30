@@ -94,3 +94,14 @@ Leo: "no esta reflejando la NUEVA VERSION que vamos a buildear. Deberia tomar si
 - **Before:** Tools ▸ Build opened with the last version typed in that window (kept in EditorPrefs); Project Settings ▸ Version was used only the first time. After the .01 bump of 2026-12-25 the window still offered the old number, so the zips came out with the old version in their names.
 - **Now:** the window (and the batch build without `-buildVersion`) always starts from Project Settings ▸ Version, and the typed version is no longer remembered. Name, folder, platforms and zip are still remembered as before.
 - File: `BuildAllPlatformsTools.cs` (the same file in every game).
+
+## itch.io: v3.01 up, devlog 02 posted (#ITCH-UP-301)
+
+Leo: "Podes ir subiendo AfroPenguin comun. Acordate el devlog." / "si, mobile friendly todos."
+
+- **Files:** the four `Builds/AfroPenguin v3.01 (...)` zips uploaded with their own names (web uploader); the four v3.0 rows deleted. Order Windows, Mac, Linux, Web; the Web zip is the one played in the browser.
+- **Odd thing seen:** itch put "Hide this file" on the four new rows by itself; unticked before saving. Check this on every upload.
+- **Mobile friendly:** ticked (Leo, 2026-12-30: every game).
+- **Description:** `Marketing/Itch.io Page/Description (next build).html` pasted; the live one still said "¡No anda en celulares!" / "Not mobile friendly!". Last update: 30 de diciembre de 2026 / December 30, 2026.
+- **Screenshots:** itch still showed the seven old ones (today's `Not Used` 10 to 16, among them 16, the pickups card that says "+5 Vida": the heart gives 40 since #HEART-40). They were replaced by `Itch.io Screenshots` 01 to 09, checked byte by byte and in order on the public page.
+- **Devlog 02:** https://osakastudios.itch.io/afropenguin/devlog/1941606 (Update; tags penguin, platformer, update).
