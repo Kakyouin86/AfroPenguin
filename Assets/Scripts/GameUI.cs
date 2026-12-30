@@ -55,7 +55,7 @@ public class GameUI : MonoBehaviour
         moveText = move.GetComponentInChildren<TextMeshProUGUI>(true);
         UnityEngine.UI.Button button = move.GetComponent<UnityEngine.UI.Button>();
         button.onClick = new UnityEngine.UI.Button.ButtonClickedEvent();   // not Menu's
-        button.onClick.AddListener(() => { GameTouchStick.Swap(); ShowMove(); });
+        button.onClick.AddListener(() => { GameTouchStick.Swap(); ShowMove(); GameButtonPress.Blink(button); });   // (2026-12-29 #MENU-BLINK3) it blinks as the others
         rows.Insert(rows.Count - 1, move);
         for (int i = 0; i < rows.Count; i++)
             rows[i].anchoredPosition = new Vector2(rows[i].anchoredPosition.x, FirstRow - i * RowSpacing);

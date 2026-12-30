@@ -159,3 +159,10 @@ The version is the same. Nothing was published.
 - **If Unity closes in the middle of a Web build,** the files are put back when the project is opened again.
 - **Where:** `WebBuildForPhones.cs` and `Web Build For Phones.txt`, beside `BuildAllPlatformsTools.cs`.
 - **In this game:** the list is empty: it fits as it is.
+
+## The Move button blinks (2026-12-29, #MENU-BLINK3)
+
+- **What:** on a phone, the button of the pause that changes the arrows for the stick was the only one that did not blink. It changes at once and blinks.
+- **On a computer** nothing changes: that button is not there.
+- **Where:** `GameUI.cs`.
+- **Checked:** it compiles. Not checked: a phone.
