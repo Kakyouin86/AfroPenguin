@@ -804,7 +804,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: +5 Vida
+  m_text: +40 Vida
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 12c2e5de735bd2b4ba194d697ae6fbcc, type: 2}
   m_sharedMaterial: {fileID: -6484488036702951996, guid: 12c2e5de735bd2b4ba194d697ae6fbcc,

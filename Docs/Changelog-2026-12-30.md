@@ -81,3 +81,4 @@ Leo: "se activa la animacion de dolor, cuando me pegan pero le cuesta salir si s
 Leo: "el corazón da MUY poca vida". Each of the 7 hearts of `06 - Level 01` gave 5 of the penguin's 100, while an enemy takes 40 and a fire 20. Leo chose +40: one heart gives back one enemy hit.
 - **Changed:** the scene's 7 `DarVida` (Energía 5 → 40) and the script's default (`DarVida.cs`).
 - **Unchanged:** the top of 100. A heart does nothing while health is full (#AFRO-HEALTH1).
+- **The heart's text too:** Leo, "acordaste en afropenguin actualizar el TEXTO del corazon tambien": in `04 - Intro 03`, the story screen that shows each pickup, the heart's line changed from "+5 Vida" to "+40 Vida". It is the only place the amount is written (the intros are in Spanish only).
