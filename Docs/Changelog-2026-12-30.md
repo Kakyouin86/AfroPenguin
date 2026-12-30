@@ -82,3 +82,7 @@ Leo: "el corazón da MUY poca vida". Each of the 7 hearts of `06 - Level 01` gav
 - **Changed:** the scene's 7 `DarVida` (Energía 5 → 40) and the script's default (`DarVida.cs`).
 - **Unchanged:** the top of 100. A heart does nothing while health is full (#AFRO-HEALTH1).
 - **The heart's text too:** Leo, "acordaste en afropenguin actualizar el TEXTO del corazon tambien": in `04 - Intro 03`, the story screen that shows each pickup, the heart's line changed from "+5 Vida" to "+40 Vida". It is the only place the amount is written (the intros are in Spanish only).
+
+## The itch page says today as its last update (#ITCH-LASTUPDATE-1230)
+
+Leo: "Hoy vamos a actualizar todos los itch asi que documenta hoy como last update en todos". In `Marketing/Itch.io Page/Description (next build).html`, the text to paste on itch: "Última actualización: 30 de diciembre de 2026." and "Last update: December 30, 2026." (both languages). The copy/paste page for the upload was made again with it.
