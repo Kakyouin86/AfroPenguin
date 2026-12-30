@@ -1690,7 +1690,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea5a43f4545659a45831d89dc65c7b47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  "Energ\xEDa": 5
+  "Energ\xEDa": 40
 --- !u!212 &63750629
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -5741,7 +5741,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea5a43f4545659a45831d89dc65c7b47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  "Energ\xEDa": 5
+  "Energ\xEDa": 40
 --- !u!212 &308805828
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -14743,7 +14743,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea5a43f4545659a45831d89dc65c7b47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  "Energ\xEDa": 5
+  "Energ\xEDa": 40
 --- !u!212 &503356726
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -17283,7 +17283,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea5a43f4545659a45831d89dc65c7b47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  "Energ\xEDa": 5
+  "Energ\xEDa": 40
 --- !u!212 &665700931
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -31113,7 +31113,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea5a43f4545659a45831d89dc65c7b47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  "Energ\xEDa": 5
+  "Energ\xEDa": 40
 --- !u!212 &1469749117
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -38063,7 +38063,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea5a43f4545659a45831d89dc65c7b47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  "Energ\xEDa": 5
+  "Energ\xEDa": 40
 --- !u!4 &1876019776 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4556474692385358, guid: 51124bb250d8f2d4eb16bc165c55409e,
@@ -38364,7 +38364,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea5a43f4545659a45831d89dc65c7b47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  "Energ\xEDa": 5
+  "Energ\xEDa": 40
 --- !u!212 &1880931984
 SpriteRenderer:
   m_ObjectHideFlags: 0

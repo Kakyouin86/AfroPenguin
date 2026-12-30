@@ -65,3 +65,19 @@ Found in a phone play test (with a log of every finger): holding the stick to th
 - **Now:** a reading more than 2.5 ring radii from the last one is skipped, unless the finger stays there 3 frames (a real fast slide is still taken).
 - **Where:** `Assets/Scripts/GameTouchStick.cs` (`Follow`), the same file in every game with the touch stick.
 - **Checked:** by reading; to be seen on the phone.
+
+## The hurt animation lasts 1.2 seconds, then the penguin goes on (#HURT-THEN-MOVE1)
+
+Leo: "se activa la animacion de dolor, cuando me pegan pero le cuesta salir si sigo caminando. solo si para", then "caminar, saltar etc. Que dure un segundito y pico el dolor pero que transicione".
+- **Cause:** in `Personaje/Animador.controller` the `Armature v2|Hit` state had no transition to Walk. Its only way back was to Idle (AnimaParam 0), or to Jump, Attack and Spin. Walking sets AnimaParam 1 every frame, so the penguin stayed hurt until it stopped.
+- **Now:**
+  - The Hit state has a transition to Walk (AnimaParam 1).
+  - `Jugador1` has a new `hurtSeconds` field, 1.2 s by default. For that long after an enemy touches the penguin, nothing but the hurt (or death) is sent to the Animator.
+  - After that, the penguin goes to whatever it is doing: walking, jumping, idle or punching.
+  - The Hit clip is 3 frames in a loop, so the hurt now plays for that time, whatever its length.
+
+## A heart gives 40 health (#HEART-40)
+
+Leo: "el corazón da MUY poca vida". Each of the 7 hearts of `06 - Level 01` gave 5 of the penguin's 100, while an enemy takes 40 and a fire 20. Leo chose +40: one heart gives back one enemy hit.
+- **Changed:** the scene's 7 `DarVida` (Energía 5 → 40) and the script's default (`DarVida.cs`).
+- **Unchanged:** the top of 100. A heart does nothing while health is full (#AFRO-HEALTH1).

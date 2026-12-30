@@ -7,8 +7,8 @@ using UnityEngine;
 /// </summary>
 public class DarVida : MonoBehaviour
 {
-    [Tooltip("Health given back.")]
-    public int Energía = 5;
+    [Tooltip("Health given back, of the penguin's 100. (2026-12-30 #HEART-40) Leo: the heart gave very little; 5 -> 40, one enemy hit.")]
+    public int Energía = 40;
 
     public void OnTriggerEnter(Collider AumentoVida)
     {

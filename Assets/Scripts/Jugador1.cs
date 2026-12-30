@@ -190,8 +190,18 @@ public class Jugador1 : MonoBehaviour
         walkWaits = turnWaits = turnLeftover = pressLeftover = true;
     }
 
+    // (2026-12-30 #HURT-THEN-MOVE1) Leo: the hurt animation "le cuesta salir si sigo caminando, solo si para", then "Que dure
+    // un segundito y pico el dolor pero que transicione". The Animator's Hit state only went back to Idle (AnimaParam 0): walking
+    // set 1 every frame and the penguin stayed hurt until it stopped. Now Hit also goes to Walk, and for Hurt Seconds after a
+    // hit nothing but the hurt (or death) is asked of the Animator; then it goes to whatever the penguin is doing.
+    [Tooltip("Seconds the hurt animation stays after an enemy touches the penguin; then walking, jumping, idle or punching take over.")]
+    [Min(0f)] public float hurtSeconds = 1.2f;
+    float hurtUntil = -1f;
+
     void SetAnim(int value)
     {
+        if (value != 4 && Time.time < hurtUntil)
+            return;   // (#HURT-THEN-MOVE1) still hurt
         if (anim != null)
             anim.SetInteger("AnimaParam", value);
     }
@@ -258,6 +268,7 @@ public class Jugador1 : MonoBehaviour
         if (other.CompareTag("Enemy"))
         {
             SetAnim(4);
+            hurtUntil = Time.time + hurtSeconds;   // (#HURT-THEN-MOVE1)
             return;   // the damage itself comes from the enemy's Damage script (TakeDamage)
         }
 
