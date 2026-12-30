@@ -11,7 +11,13 @@ public static class MissingScriptCheckerTools
     // comes from SharedToolsProject.cs (Rev-2026-11-06 #TOOLS-IDENT). It has the try/catch + prefab
     // guards (Rewired skip, for projects with a Rewired input manager, and a safe unload), so one bad prefab
     // no longer aborts the whole check.
-    public static void RunCheck()
+    /// <summary>Full check: active scene + every prefab (Tools ▸ Checkers ▸ Run … Now).</summary>
+    public static void RunCheck() => Run(withPrefabs: true);
+
+    /// <summary>(2026-12-30 #PLAY-FAST1) Play entry: only the active scene.</summary>
+    public static void RunCheckOnPlay() => Run(withPrefabs: false);
+
+    private static void Run(bool withPrefabs)
     {
         try
         {
@@ -20,7 +26,7 @@ public static class MissingScriptCheckerTools
             int skipped = 0; // (Rev-2026-11-06 #NC-FIX-NC9-6) prefabs that could not be loaded / scanned
 
             CheckScene(ref total, reportLines);
-            CheckPrefabs(ref total, reportLines, ref skipped);
+            if (withPrefabs) CheckPrefabs(ref total, reportLines, ref skipped);
 
             // (Rev-2026-11-06 #NC-FIX-NC9-6) The green "none found" only when EVERYTHING was scanned; a prefab that
             // failed to load is not a clean result (#TOOLS-SYNC had made that skip silent).
@@ -30,7 +36,8 @@ public static class MissingScriptCheckerTools
             if (total == 0)
             {
                 if (skipped == 0)
-                    Debug.Log("<color=green><b>[MissingScriptChecker]</b> No missing scripts found in scene or prefabs.</color>");
+                    Debug.Log("<color=green><b>[MissingScriptChecker]</b> No missing scripts found in the scene" +
+                              (withPrefabs ? " or the prefabs.</color>" : ".</color> (Prefabs: Tools ▸ Checkers ▸ Run Missing Script Check Now.)"));
                 else
                     Debug.LogWarning("<color=yellow><b>[MissingScriptChecker]</b></color> No missing scripts in what was checked, but"
                         + skippedNote);

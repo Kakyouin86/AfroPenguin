@@ -166,3 +166,13 @@ The version is the same. Nothing was published.
 - **On a computer** nothing changes: that button is not there.
 - **Where:** `GameUI.cs`.
 - **Checked:** it compiles. Not checked: a phone.
+
+## The first Play after a change is faster (2026-12-30, #PLAY-FAST1)
+
+- **Asked by Leo:** Play took too long.
+- **Why:** on the first Play after any change, the Missing Reference Checker opened every prefab of the project, one by one.
+- **Now:** on Play it only looks at the open scene, and so does the Missing Script Checker.
+- **To check the prefabs:** Tools > Checkers > Run Missing Reference Check Now. Good to do before a release.
+- **Only in the editor:** the game does not change and no build has to be made again.
+- **Where:** `MissingReferenceCheckerTools.cs`, `MissingScriptCheckerTools.cs`, `PlayModeRunSettings.cs`. The same change in every project.
+- **Checked:** on copies, in Unity 2019, 2020, 2022 and 6: it compiles, and a broken reference in the scene is still found. Not checked: pressing Play by hand.

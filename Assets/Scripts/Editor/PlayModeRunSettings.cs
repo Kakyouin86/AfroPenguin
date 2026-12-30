@@ -9,8 +9,8 @@ using UnityEngine;
 /// Scene Defaults, Missing Reference, Missing Script and Scene Integrity checkers are ON by
 /// default; the others are OFF. (Rev-2026-09-23 #SEPT-ED12 / #AED-12: Scene Integrity was missing here.)
 /// (Rev-2026-10-03 #AED-2) On Play the Missing Script Checker only runs when the Missing Reference
-/// Checker is OFF (the Reference one already reports missing scripts), and the Reference one
-/// re-scans the prefabs only when something changed this session.
+/// Checker is OFF (the Reference one already reports missing scripts).
+/// (2026-12-30 #PLAY-FAST1) On Play both look only at the open scene; Run … Now also opens every prefab.
 /// (Rev-2026-11-05 #TOOLS-SYNC) Same file in every project that has it, byte-identical (Rev-2026-11-06
 /// #TOOLS-IDENT): KeyPrefix and the BeforeCheckers / AfterCheckers hooks come from SharedToolsProject.cs
 /// (a project with a run trace makes it wait for the checkers; otherwise they do nothing).
@@ -65,13 +65,12 @@ public static class PlayModeRunSettings
 
         // (Rev-2026-10-03 #AED-2) One checker, one count on Play: the Missing Reference Checker
         // already reports missing scripts, so the Missing Script Checker only auto-runs when the
-        // Reference one is OFF (both used to load every prefab, every Play). The Reference checker
-        // re-scans the prefabs only when one changed this session. Both toggles keep working;
-        // Run … Now = full scans.
+        // Reference one is OFF. (2026-12-30 #PLAY-FAST1) On Play only the open scene: opening every prefab made
+        // the first Play after a change very slow. Both toggles keep working; Run … Now = scene and prefabs.
         bool referenceCheckerOn = EditorPrefs.GetBool(KeyMissingReferenceChecker, true);
         SafeRun(KeyMissingReferenceChecker, true, "MissingReferenceChecker", MissingReferenceCheckerTools.RunCheckOnPlay);
         if (!referenceCheckerOn)
-            SafeRun(KeyMissingScriptChecker, true, "MissingScriptChecker", MissingScriptCheckerTools.RunCheck);
+            SafeRun(KeyMissingScriptChecker, true, "MissingScriptChecker", MissingScriptCheckerTools.RunCheckOnPlay);
         SafeRun(KeyPrefabDefaultsChecker, false, "PrefabDefaultsChecker", SceneDefaultsCheckerTools.RunPrefabCheck);
         SafeRun(KeySpritePivotChecker, false, "SpritePivotChecker", SpritePivotCheckerTools.RunCheck);
         SafeRun(KeySpriteSettingsChecker, false, "SpriteSettingsChecker", SpriteSettingsCheckerTools.RunCheck);

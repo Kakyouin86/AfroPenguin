@@ -7,29 +7,20 @@ using UnityEngine.SceneManagement;
 
 public static class MissingReferenceCheckerTools
 {
-    // (Rev-2026-10-03 #AED-2) The all-prefab half of the check (LoadPrefabContents on every prefab)
-    // runs once per Editor session on Play; it runs again only after a prefab or script is imported
-    // or any asset is deleted (MissingReferencePrefabWatcher). Run … Now always scans everything.
+    // (2026-12-30 #PLAY-FAST1) On Play only the open scene is checked. The prefabs (LoadPrefabContents on every one: it took
+    // close to a minute in a big project, on the first Play after any change) are checked with Run … Now.
     // (Rev-2026-11-05 #TOOLS-SYNC) Same file in every project that has it, byte-identical:
-    // KeyPrefix and ShouldSkip come from SharedToolsProject.cs (Rev-2026-11-06 #TOOLS-IDENT).
+    // ShouldSkip comes from SharedToolsProject.cs (Rev-2026-11-06 #TOOLS-IDENT).
     // The merged copy has the fixes of both older copies: the try/catch + prefab guards (Rewired skip, NotAPrefab /
     // MissingAsset skip, safe unload) and the #OCE-3 ShouldEnter walk.
     // (Rev-2026-11-11 #TEX-IMPORT1) The prefab half also finds textures whose import failed and reimports them.
-    private const string KeyPrefix = SharedToolsProject.PrefsPrefix + "MissingReferenceChecker."; // (Rev-2026-11-06 #TOOLS-IDENT) same key as before
-    internal const string PrefabsScannedKey  = KeyPrefix + "PrefabsScanned";
-    private const string PrefabScriptsKey    = KeyPrefix + "PrefabScripts";
-    private const string PrefabReferencesKey = KeyPrefix + "PrefabReferences";
-    private const string PrefabFailedTexturesKey = KeyPrefix + "PrefabFailedTextures"; // (Rev-2026-11-12 #WEEK-AUDIT R5)
-    private const string PrefabSkippedKey = KeyPrefix + "PrefabSkipped"; // (2026-12-24 #TOOLS-FIX24)
-
     /// <summary>Full check: active scene + every prefab (Tools ▸ Checkers ▸ Run … Now).</summary>
-    public static void RunCheck() => Run(forcePrefabScan: true);
+    public static void RunCheck() => Run(withPrefabs: true);
 
-    /// <summary>(Rev-2026-10-03 #AED-2) Play entry: the scene every time, the prefabs only when
-    /// something changed since the last scan this session.</summary>
-    public static void RunCheckOnPlay() => Run(forcePrefabScan: false);
+    /// <summary>(2026-12-30 #PLAY-FAST1) Play entry: only the active scene.</summary>
+    public static void RunCheckOnPlay() => Run(withPrefabs: false);
 
-    private static void Run(bool forcePrefabScan)
+    private static void Run(bool withPrefabs)
     {
         try
         {
@@ -41,37 +32,12 @@ public static class MissingReferenceCheckerTools
 
             CheckScene(ref missingScripts, ref missingReferences, reportLines);
 
-            if (forcePrefabScan || !SessionState.GetBool(PrefabsScannedKey, false))
-            {
-                int prefabScripts = 0, prefabReferences = 0, prefabFailedTextures = 0;
-                CheckPrefabs(ref prefabScripts, ref prefabReferences, ref prefabFailedTextures, ref skipped, reportLines);
-                SessionState.SetInt(PrefabSkippedKey, skipped);
-                SessionState.SetInt(PrefabScriptsKey, prefabScripts);
-                SessionState.SetInt(PrefabReferencesKey, prefabReferences);
-                SessionState.SetInt(PrefabFailedTexturesKey, prefabFailedTextures);
-                SessionState.SetBool(PrefabsScannedKey, true);
-                missingScripts += prefabScripts;
-                missingReferences += prefabReferences;
-                failedTextures += prefabFailedTextures;
-            }
-            else
-            {
-                skipped = SessionState.GetInt(PrefabSkippedKey, 0);
-                int prefabScripts = SessionState.GetInt(PrefabScriptsKey, 0);
-                int prefabReferences = SessionState.GetInt(PrefabReferencesKey, 0);
-                int prefabFailedTextures = SessionState.GetInt(PrefabFailedTexturesKey, 0);
-                if (prefabScripts > 0 || prefabReferences > 0 || prefabFailedTextures > 0)
-                    reportLines.Add($"Prefabs unchanged since the last scan this session: {prefabScripts} missing script(s), " +
-                                    $"{prefabReferences} missing reference(s), {prefabFailedTextures} texture(s) that do not import " +
-                                    "(details: Tools ▸ Checkers ▸ Run Missing Reference Check Now).");
-                missingScripts += prefabScripts;
-                missingReferences += prefabReferences;
-                failedTextures += prefabFailedTextures;
-            }
+            if (withPrefabs)
+                CheckPrefabs(ref missingScripts, ref missingReferences, ref failedTextures, ref skipped, reportLines);
 
             // (2026-12-24 #TOOLS-FIX24) The green line only when every prefab was opened, as the Missing Script checker does.
             string skippedNote = skipped > 0
-                ? $" <color=orange><b>{skipped}</b> prefab(s) could NOT be checked</color> (their names are in the warnings of the last full scan)."
+                ? $" <color=orange><b>{skipped}</b> prefab(s) could NOT be checked</color> (their names are in the warnings above)."
                 : "";
             if (missingScripts == 0 && missingReferences == 0 && failedTextures == 0 && skipped > 0)
             {
@@ -79,7 +45,8 @@ public static class MissingReferenceCheckerTools
             }
             else if (missingScripts == 0 && missingReferences == 0 && failedTextures == 0)
             {
-                Debug.Log("<color=green><b>[MissingReferenceChecker]</b> No missing scripts or references found.</color>");
+                Debug.Log("<color=green><b>[MissingReferenceChecker]</b> No missing scripts or references found in the scene" +
+                          (withPrefabs ? " or the prefabs.</color>" : ".</color> (Prefabs: Tools ▸ Checkers ▸ Run Missing Reference Check Now.)"));
             }
             else
             {
@@ -131,9 +98,8 @@ public static class MissingReferenceCheckerTools
     /// Runs with the prefab half (before the prefab scan, so the prefabs see the fixed sprites).</summary>
     private static void CheckFailedTextureImports(ref int failedTextures, List<string> reportLines)
     {
-        // (Rev-2026-11-12 #WEEK-AUDIT R4) Never reimport while the game runs: the first Play of a session
-        // reaches here through RunCheckOnPlay, and a synchronous reimport mid-Play is not safe. The next
-        // Edit-mode scan (Tools ▸ Checkers ▸ Run Missing Reference Check Now) does the repair.
+        // (Rev-2026-11-12 #WEEK-AUDIT R4) Never reimport while the game runs (Run … Now pressed during Play): a synchronous
+        // reimport mid-Play is not safe. The same check in Edit mode does the repair.
         if (Application.isPlaying)
         {
             reportLines.Add("Failed-texture-import check skipped in Play mode (run it from Tools ▸ Checkers in Edit mode).");
@@ -359,58 +325,6 @@ public static class MissingReferenceCheckerTools
             t = t.parent;
         }
         return path;
-    }
-}
-
-/// <summary>(Rev-2026-10-03 #AED-2) Re-arms the prefab half of the Play-entry check when a prefab or
-/// script is imported or any asset is deleted (that is how a reference or script goes missing).</summary>
-internal sealed class MissingReferencePrefabWatcher : AssetPostprocessor
-{
-    // (Rev-2026-10-03 #AED-2 verify VA3-4) Not only prefabs and scripts: a reimported sprite sheet
-    // (.png / .aseprite) can drop sub-sprites a prefab points at, and animations, controllers,
-    // ScriptableObjects and materials are referenced by prefabs too. Scenes are not here on
-    // purpose: saving one would re-arm the full prefab scan on every Play.
-    // (Rev-2026-11-06 #NC-FIX-NC9-7) + every other asset type a prefab field can point at (audio mixers first: removing a
-    // mixer group left prefabs on a missing group while Play kept reporting the cached "0").
-    static readonly string[] s_rearmExtensions =
-    {
-        ".prefab", ".cs", ".png", ".aseprite", ".ase", ".anim", ".controller",
-        ".overrideController", ".asset", ".mat", ".asmdef", ".dll",
-        ".mixer", ".physicsMaterial2D", ".physicMaterial", ".shader", ".shadergraph", ".spriteatlas", ".spriteatlasv2",
-        ".renderTexture", ".playable", ".signal", ".mask", ".fontsettings", ".ttf", ".otf",
-        ".wav", ".mp3", ".ogg", ".aif", ".aiff", ".jpg", ".jpeg", ".psd", ".tga", ".fbx", ".inputactions",
-    };
-
-    private static void OnPostprocessAllAssets(string[] imported, string[] deleted, string[] moved, string[] movedFrom)
-    {
-        if (!SessionState.GetBool(MissingReferenceCheckerTools.PrefabsScannedKey, false)) return;
-
-        bool dirty = deleted != null && deleted.Length > 0;
-        if (!dirty && imported != null)
-        {
-            foreach (string path in imported)
-            {
-                if (HasRearmExtension(path))
-                {
-                    dirty = true;
-                    break;
-                }
-            }
-        }
-
-        if (dirty)
-            SessionState.SetBool(MissingReferenceCheckerTools.PrefabsScannedKey, false);
-    }
-
-    static bool HasRearmExtension(string path)
-    {
-        if (string.IsNullOrEmpty(path)) return false;
-        foreach (string ext in s_rearmExtensions)
-        {
-            if (path.EndsWith(ext, StringComparison.OrdinalIgnoreCase))
-                return true;
-        }
-        return false;
     }
 }
 #endif
