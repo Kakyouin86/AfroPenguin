@@ -116,6 +116,15 @@ public sealed class GameTouchStick
         Rest(new Vector2(corners[0].x + width * 0.5f, corners[0].y + width * 0.5f), width);
     }
 
+    // (2026-12-30 #STICK-JUMP1) On a phone's browser, when another finger comes down or lifts, the stick's finger can be read for a frame
+    // at the other finger's place. The ring followed it and came back on the wrong side of the thumb: the stick pushed the other way (a
+    // player walked backwards while holding right and shooting). A reading more than Jump radii from the last one is skipped, unless
+    // the finger stays there for Jump Frames frames (a real fast slide). Found in one game's play test; the same file in every game.
+    private const float Jump = 2.5f;
+    private const int JumpFrames = 3;
+    private Vector2 lastPoint, wildPoint;
+    private int wildFrames;
+
     /// <summary>Every frame, with a finger that is for moving. False: another finger has the stick.</summary>
     public bool Follow(int id, Vector2 point)
     {
@@ -125,8 +134,19 @@ public sealed class GameTouchStick
         {
             finger = id;
             centre = (point - rest).magnitude <= radius * Near ? rest : point;
+            lastPoint = point;
+            wildFrames = 0;
         }
         seen = true;
+        if ((point - lastPoint).magnitude > radius * Jump)
+        {
+            wildFrames = wildFrames > 0 && (point - wildPoint).magnitude <= radius ? wildFrames + 1 : 1;
+            wildPoint = point;
+            if (wildFrames < JumpFrames)
+                return true;   // still this finger's, the stick stays as it was
+        }
+        wildFrames = 0;
+        lastPoint = point;
         Vector2 offset = point - centre;
         if (offset.magnitude > radius)
         {

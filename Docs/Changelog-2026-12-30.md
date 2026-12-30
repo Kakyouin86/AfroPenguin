@@ -56,3 +56,12 @@ Leo, 2026-12-30: Chrome on Android with "Desktop site" ticked. "Arreglá si hay 
 4. **Lighter On Phones** takes the lights per pixel to 0 and never gives them back in that session, and it turns off whole campfires (not only glows) farther than 65 units; they come back under 60. The note says "more than 60".
 5. Notes behind the code: the README says the Touch settings have size and how much they are seen (they are Touch Controls, Lighter On Phones and Glow Distance), and does not list Vibration. `Changelog-2026-12-25.md` says to undo by deleting `Assets/Plugins/WebGL`: that folder now holds what the web build needs. `Changelog-2026-12-26.md` point 4 (the notice "for a computer", "Load it anyway") was replaced on 12-28.
 6. `GameVibrationPhoneCan` and `GameVibrationStop` of the browser file are used by nothing.
+
+## The touch stick no longer flips when another finger comes down (#STICK-JUMP1)
+
+Found in a phone play test (with a log of every finger): holding the stick to the right while tapping a button with the other thumb, the player sometimes walked the other way.
+
+- **Why:** when the other finger comes down or lifts, the phone's browser can give the stick's finger, for one frame, the other finger's place (far to the side). The ring followed it there; when the finger was read back in its place, the ring was dragged back past it, so the stick pushed the opposite way until the thumb moved one more ring width.
+- **Now:** a reading more than 2.5 ring radii from the last one is skipped, unless the finger stays there 3 frames (a real fast slide is still taken).
+- **Where:** `Assets/Scripts/GameTouchStick.cs` (`Follow`), the same file in every game with the touch stick.
+- **Checked:** by reading; to be seen on the phone.
