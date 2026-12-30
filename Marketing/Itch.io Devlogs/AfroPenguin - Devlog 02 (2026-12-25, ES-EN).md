@@ -21,7 +21,7 @@ Posted 2026-12-30 with the 3.01 builds (Leo: "Podes ir subiendo AfroPenguin comu
 ```text
 TÍTULO: AfroPenguin v3.01: El Pingüino Ahora Camina Con Los Dedos
 
-Ahora se juega en el celular, y el joystick vibra.
+Ahora se juega en el celular y el joystick vibra.
 
 - En el celular: un stick (o cuatro flechas, se elige en la pausa) para caminar y girar, un botón para saltar y uno para la pausa.
 - En iPhone, tocá la pantalla una vez al empezar para que haya sonido.
@@ -31,12 +31,12 @@ Ahora se juega en el celular, y el joystick vibra.
 - Si el navegador no da sonido, el juego carga igual.
 - El joystick vibra cuando te lastiman, al morir y al llegar a la meta.
 - El pingüino ya camina con el stick del joystick: antes solo giraba.
-- Los menús andan con teclas y joystick, y tienen sonidos: el principal, la pausa y la pantalla final.
-- Los botones de los menús titilan al apretarlos, y su sonido se llega a escuchar antes de cambiar de pantalla.
+- Los menús andan con teclas y joystick y tienen sonidos: el principal, la pausa y la pantalla final.
+- Los botones de los menús titilan al apretarlos y su sonido se llega a escuchar antes de cambiar de pantalla.
 - La pausa suena al abrirla y al cerrarla.
 - La pausa y la pantalla final son más del doble de grandes.
 - El brillo de las fogatas se funde con el piso.
-- La barra de vida entra en su marco, y el puntaje se lee sobre la nieve.
+- La barra de vida entra en su marco y el puntaje se lee sobre la nieve.
 - Las fotos del menú y de los finales se ven más nítidas.
 - El puntero se esconde cuando usás las teclas.
 - En el navegador, salir ya no deja la página muerta: volvés al logo.
@@ -50,7 +50,7 @@ Ahora se juega en el celular, y el joystick vibra.
 
 TITLE: AfroPenguin v3.01: The Penguin Now Walks With Your Fingers
 
-Play it on your phone now, and feel it on a gamepad.
+Play it on your phone now and feel it on a gamepad.
 
 - On a phone: a stick (or four arrows, chosen in the pause) to walk and turn, a button to jump and one for the pause.
 - On an iPhone, tap the screen once at the start to get the sound.
@@ -60,12 +60,12 @@ Play it on your phone now, and feel it on a gamepad.
 - If the browser refuses the sound, the game still loads.
 - The gamepad vibrates when you get hurt, when you die and when you reach the goal.
 - The penguin now walks with the gamepad stick: before, it could only turn.
-- Menus work with keys and gamepad, and have sounds: main menu, pause and end screen.
-- Menu buttons blink when you press them, and you get to hear their sound before the screen changes.
+- Menus work with keys and gamepad and have sounds: main menu, pause and end screen.
+- Menu buttons blink when you press them and you get to hear their sound before the screen changes.
 - The pause has a sound when it opens and when it closes.
 - The pause and the end screen are more than twice as big.
 - The glow of the campfires blends into the ground.
-- The health bar fits its frame, and the score can be read over the snow.
+- The health bar fits its frame and the score can be read over the snow.
 - The pictures of the menu and the endings look sharper.
 - The mouse pointer hides while you use the keys.
 - In the browser, quitting no longer leaves a dead page: you go back to the logo.
