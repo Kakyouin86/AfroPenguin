@@ -104,7 +104,7 @@ Leo: "Podes ir subiendo AfroPenguin comun. Acordate el devlog." / "si, mobile fr
 - **Mobile friendly:** ticked (Leo, 2026-12-30: every game).
 - **Description:** `Marketing/Itch.io Page/Description (next build).html` pasted; the live one still said "¡No anda en celulares!" / "Not mobile friendly!". Last update: 30 de diciembre de 2026 / December 30, 2026.
 - **Screenshots:** itch still showed the seven old ones (today's `Not Used` 10 to 16, among them 16, the pickups card that says "+5 Vida": the heart gives 40 since #HEART-40). They were replaced by `Itch.io Screenshots` 01 to 09, checked byte by byte and in order on the public page.
-- **Devlog 02:** https://osakastudios.itch.io/afropenguin/devlog/1941606 (Update; tags penguin, platformer, update).
+- **Devlog 02:** https://osakastudios.itch.io/afropenguin/devlog/1941606/afropenguin-v301-el-pingino-ahora-camina-con-los-dedos-the-penguin-now-walks-with-your-fingers (Update; tags penguin, platformer, update).
 
 
 ## Archive copies outside the repo: names with version and date (#ARCHIVE-NAMES1)
@@ -150,3 +150,9 @@ Leo: "Todos con fecha. Mantengamos UN formato para repo y ejecutable". The copie
 - **Checked on itch.io, the same day:** only the three new zips, the nine pictures 01-09 in order, the new devlog first, the "Last update" date, Mobile friendly on, 960 x 540.
 - **How to undo:** `git revert` of this commit (renames only).
 - **Also found and fixed on itch.io:** the fullscreen button under the game was off on this page; turned on (Edit project, Embed options), like on every other page of the studio.
+
+## Devlog notes put right (#ITCH-FIX1, 2026-12-31)
+
+- **What (Leo, 2026-12-31: "Sí, corregilos"):** itch.io answers 404 to a devlog link without the title at the end. The devlog links of these notes are complete now.
+- **The note of the last devlog** still read as a list of things to do before posting: it says it is done.
+- **How to undo:** `git revert` of this commit (text only; nothing of the game changed).

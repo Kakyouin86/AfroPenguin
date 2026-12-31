@@ -2,7 +2,7 @@
 
 Posted on itch.io with the v3.0 upload of 2026-12-18 (Leo: "subir a itch todos los juegos de nuevo, actualizar la pagina, notas (devnotes) si hace falta"). Written for players: only what changes when you play; editor tools, infotips, logs and docs are left out, and nothing about the punches (off on purpose since v1.0, #AFRO-PUNCH-OFF1). Every line comes from the changelogs and revision docs of 2026-12-16 / 17 / 18 (tags: #AFRO-ENDINGS1, #AFRO-DEATH1, #AFRO-FALL1, #AFRO-CHEATS1, #SCREEN-SHAPE1, #UI-EXPAND1, #SOCIAL-ROW1, #VERSION-LABEL1, #AFRO-GM1, #AFRO-HEALTH1, #AFRO-PAUSE1, #AFRO-TIME1, #AFRO-TEXT-MARGIN1, #OSAKA-INTRO2, #AFRO-LOGO1, #CREDITS-LEO3, #AFRO-WEB1, #UNITY-2020-49). Button names are the labels in `06 - Level 01` (Restart, Menu, View Ending).
 
-Posted 2026-12-18: https://osakastudios.itch.io/afropenguin/devlog/1878744. **Post type:** Update. **Tags:** penguin, platformer, update. **Title:** `AfroPenguin v3.0: Los Botones Del Final Ya Abren Lo Que Dicen / The End Screen Buttons Finally Open What They Say`
+Posted 2026-12-18: https://osakastudios.itch.io/afropenguin/devlog/1878744/afropenguin-v30-los-botones-del-final-ya-abren-lo-que-dicen-the-end-screen-buttons-finally-open-what-they-say. **Post type:** Update. **Tags:** penguin, platformer, update. **Title:** `AfroPenguin v3.0: Los Botones Del Final Ya Abren Lo Que Dicen / The End Screen Buttons Finally Open What They Say`
 
 ## Text
 
