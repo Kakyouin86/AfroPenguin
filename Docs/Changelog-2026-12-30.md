@@ -105,3 +105,15 @@ Leo: "Podes ir subiendo AfroPenguin comun. Acordate el devlog." / "si, mobile fr
 - **Description:** `Marketing/Itch.io Page/Description (next build).html` pasted; the live one still said "¡No anda en celulares!" / "Not mobile friendly!". Last update: 30 de diciembre de 2026 / December 30, 2026.
 - **Screenshots:** itch still showed the seven old ones (today's `Not Used` 10 to 16, among them 16, the pickups card that says "+5 Vida": the heart gives 40 since #HEART-40). They were replaced by `Itch.io Screenshots` 01 to 09, checked byte by byte and in order on the public page.
 - **Devlog 02:** https://osakastudios.itch.io/afropenguin/devlog/1941606 (Update; tags penguin, platformer, update).
+
+
+## Archive copies outside the repo: names with version and date (#ARCHIVE-NAMES1)
+
+Leo: "Todos con fecha. Mantengamos UN formato para repo y ejecutable". The copies kept in `C:\Leo\Coding\Projects & Assets\Project Files & Misc\AfroPenguin` now follow one format: `AfroPenguin - Build [Label] vX (Platform, YYYY-MM-DD).zip` and `AfroPenguin - Project [Label] vX (GitHub, YYYY-MM-DD).zip`. A project zip carries the date of the last commit inside it; a version is read from the zip itself (ProjectSettings or the game settings), never guessed. Old copies replaced by a newer one went to the Recycle Bin.
+
+| Now | Before 2026-12-30 |
+|---|---|
+| `AfroPenguin - Build v3.01 (Windows, 2026-12-30).zip` | new: the same zip as on itch.io |
+| `AfroPenguin - Project v3.01 (GitHub, 2026-12-30).zip` | new: `git archive` of the pushed repo, folder `AfroPenguin v3.01 (GitHub)` inside |
+| (Recycle Bin) | `AfroPenguin - Build v3.0 (Windows, 2026-12-19).zip` and `AfroPenguin - Project v3.0 (GitHub).zip` |
+| `AfroPenguin - Project Goes 2D v1.0 RC 01 (2021-10-30).zip / RC 02` | unchanged on purpose (Leo: a beta of what came later) |
