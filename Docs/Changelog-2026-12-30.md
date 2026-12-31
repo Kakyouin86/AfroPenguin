@@ -117,3 +117,10 @@ Leo: "Todos con fecha. Mantengamos UN formato para repo y ejecutable". The copie
 | `AfroPenguin - Project v3.01 (GitHub, 2026-12-30).zip` | new: `git archive` of the pushed repo, folder `AfroPenguin v3.01 (GitHub)` inside |
 | (Recycle Bin) | `AfroPenguin - Build v3.0 (Windows, 2026-12-19).zip` and `AfroPenguin - Project v3.0 (GitHub).zip` |
 | `AfroPenguin - Project Goes 2D v1.0 RC 01 (2021-10-30).zip / RC 02` | unchanged on purpose (Leo: a beta of what came later) |
+
+## Screenshot names: `<Game> - Screenshot - NN` (#SHOT-NAMES1, 2026-12-31)
+
+- **What:** Leo's rule for every repository: the screenshots are named `<Game> - Screenshot - 01`, `- 02`, `- 03`... (a dash before the number, as every other numbered file). The old names were `<Game> - Screenshot 01` or `<Game> - Itch Screenshot - 01`. 19 files renamed with `git mv` in `Marketing/Itch.io Screenshots` and its `Not Used` folder; the pictures did not change.
+- **Order:** 01 to 09 are the ones on itch.io, in the order of the page; the Not Used ones go on from 10 with no gaps and keep their `(Detail) (Not Used)` ending.
+- **References:** every script and current note that named a screenshot was changed to the new name; dated changelogs keep the names of their day.
+- **How to undo:** `git revert` of this commit (renames only).
