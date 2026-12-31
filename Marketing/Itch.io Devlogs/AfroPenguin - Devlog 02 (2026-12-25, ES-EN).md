@@ -4,7 +4,7 @@ Posted 2026-12-30 with the 3.01 builds (Leo: "Podes ir subiendo AfroPenguin comu
 
 **Before posting:** the changes of 2026-12-28 played by hand and heard; Leo's try on a real phone ("Mobile friendly": **yes**, Leo 2026-12-30: tick it on the itch.io page with these builds and not before); the vibration felt on a real gamepad; the Space key after a menu button (Changelog-2026-12-24).
 
-**The page, the same day:** the text of `Marketing/Itch.io Page/Description (next build).html` with its "Last update" date in both languages, and the nine screenshots of `Marketing/Itch.io Screenshots`, 01 to 09.
+**The page, the same day:** the text of `Marketing/Itch.io Page/Description (itch).html` (called `Description (next build).html` until 2026-12-31) with its "Last update" date in both languages, and the nine screenshots of `Marketing/Itch.io Screenshots`, 01 to 09.
 
 **Where every line comes from:** `Docs/`: Changelog-2026-12-24.md, Changelog-2026-12-25.md, Changelog-2026-12-26.md, Changelog-2026-12-28.md. Left out on purpose (tools, not for players): the cheat panel, the settings and the editor tools.
 

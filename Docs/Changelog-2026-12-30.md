@@ -143,3 +143,11 @@ Leo: "Todos con fecha. Mantengamos UN formato para repo y ejecutable". The copie
 - **What (Leo, 2026-12-31):** the name of the code assistant must not show anywhere. After the commit history (#HISTORY-CLEAN1), every text file of the repository was searched: 2 files of notes reworded. its name became "the assistant" ("el asistente" in Spanish) or "the code assistant"; co-author lines copied into notes were deleted; work-folder paths that carried the name were replaced by neutral ones.
 - **Check:** `git grep -i` finds the name in no file and no path of the repository.
 - **How to undo:** `git revert` of this commit (text only).
+
+## No "next build" text left: the itch.io page text is the live one (#ITCH-OLD-OUT1, 2026-12-31)
+
+- **What (Leo, 2026-12-31):** nothing "old" may stay next to the new builds. The page text that went live with the new builds was still called `(next build)`.
+- **Now:** in `Marketing/Itch.io Page`, the text live on itch.io has the plain name (`Description (itch).html`, or `Racer X - Itch Description.html`) and is byte-for-byte the one on itch. The texts before it moved to `Not Used`, with the next ladder number and " (Not Used)" (`- 01 (Older Text)`, `- 02 (Live Until 2026-12-30)`). Devlog notes that named the `(next build)` file now name the live one.
+- **Checked on itch.io, the same day:** only the three new zips, the nine pictures 01-09 in order, the new devlog first, the "Last update" date, Mobile friendly on, 960 x 540.
+- **How to undo:** `git revert` of this commit (renames only).
+- **Also found and fixed on itch.io:** the fullscreen button under the game was off on this page; turned on (Edit project, Embed options), like on every other page of the studio.
