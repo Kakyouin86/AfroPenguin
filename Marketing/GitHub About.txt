@@ -4,5 +4,7 @@ Visibility: public
 About (the description under the repository name):
 AfroPenguin: a 3D third-person adventure starring my original character. One level, three different endings. My first game (January 2021): not a AAA, but the beginning of everything. Unity 2020.3.
 
-Website, topics: none.
-Saved on 2026-12-31 (#GITHUB-ABOUT1). Change it here and on GitHub together; the studio's folder (AkumaNoYoru/Osaka Studios (All Games)/Marketing/GitHub/) has every repository in one file.
+Website: https://osakastudios.itch.io/afropenguin
+Topics: 3d, adventure, game, osaka-studios, platformer, third-person, unity
+
+Read again on GitHub on 2026-12-31 (#GITHUB-ABOUT1). Change it here and on GitHub together; the studio's folder (AkumaNoYoru/Osaka Studios (All Games)/Marketing/GitHub/) has every repository in one file.

@@ -136,6 +136,7 @@ Leo: "Todos con fecha. Mantengamos UN formato para repo y ejecutable". The copie
 - **What (Leo, 2026-12-31):** old commit messages ended with an extra trailer line, so GitHub listed a second contributor on this repository. That line was taken out of every commit message (`git filter-branch --msg-filter`, branches and tags) and the history was pushed again with force. Files, authors and dates did not change; only the commit numbers did.
 - **Commit numbers:** `Docs/Commit-Hash-Map-2026-12-31.txt` has the old number, the new number and the title of all 93 commits. Notes written before today quote the old numbers: look them up there.
 - **GitHub About:** `Marketing/GitHub About.txt` keeps the text under the repository name on GitHub, which was saved nowhere before. On 2026-12-31: not changed; checked against GitHub on 2026-12-31. The studio's folder has every repository in `Osaka Studios (All Games)/Marketing/GitHub/GitHub Repos - 01.md`.
+- **GitHub About, read again later on 2026-12-31:** the website (https://osakastudios.itch.io/afropenguin) and the topics are on GitHub, and `Marketing/GitHub About.txt` has them now. The description did not change.
 - **How to undo:** the history before today was kept in a `git bundle` of the repository (made before the rewrite); the old commits are also kept in the local `refs/original/`.
 
 ## Notes reworded: no tool names (#NOTES-CLEAN1, 2026-12-31)
