@@ -95,5 +95,5 @@ The whole change and all the game's scripts read again. No bug found in the leve
 
 **To test (Leo)**
 
-1. In the level hold D, press Esc, let go of D, click Resume. The penguin should not turn by itself. If it turns a little, tell Claude: Unity does not refresh that key's value while the game is stopped.
+1. In the level hold D, press Esc, let go of D, click Resume. The penguin should not turn by itself. If it turns a little, tell the assistant: Unity does not refresh that key's value while the game is stopped.
 2. Esc: Resume, Restart and Menu, each one does what it says.
