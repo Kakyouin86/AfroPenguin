@@ -1,0 +1,93 @@
+236b01256e  50207e410a  The itch.io short description saved in the repository (#PROFILE-ORDER1, 2026-12-31)
+1227167c49  53b8207c60  Screenshots named '<Game> - Screenshot - NN', as in every repository (2026-12-31)
+1405755be6  0e088d9870  Docs: archive copies in Project Files & Misc named with version and date (#ARCHIVE-NAMES1)
+3e8b49b695  8ab134509c  Devlogs: no comma before y / and (Leo, 2026-12-30)
+83e1cffc50  6ebded99e3  AfroPenguin v3.01 on itch.io: files, mobile friendly, description, nine screenshots, devlog 02 (#ITCH-UP-301, 2026-12-30)
+bd86acbb53  2ac91ca841  Build window: version always from Project Settings (#BUILD-VER1, 2026-12-30)
+85446cf336  073c7ee617  Itch page: last update 2026-12-30
+8af93432bd  735f49c68c  Itch devlog draft: the afternoon and evening of 2026-12-30, ES and EN
+b5eb01756a  48028b6048  Notes: the heart's intro text in the README (2026-12-30)
+0dda31ba10  b5d40a0d4c  Intro 03: the heart's text says +40 Vida (2026-12-30)
+a86b133a38  5094a0335b  Hurt animation lasts 1.2 s then walking and the rest take over; a heart gives 40 health (2026-12-30)
+9af0b7595e  807e11b717  Notes: the afternoon of 2026-12-30 in the README
+3cf37b4e88  4e2553ec5b  Touch stick: a reading that jumps to the other finger is ignored (2026-12-30)
+c28ed7b21c  da32f9f1bd  Phone review: fixes, finger buttons in the resume count, resume countdown setting, fingers on desktop-site phones, page texts (2026-12-30)
+2c50ff0d2f  118cc6399c  Notes: only this game in its notes and its Marketing (2026-12-30)
+5f82d7016d  c2877aec3b  Editor: the first Play after a change no longer opens every prefab (2026-12-30)
+01c0cfccbd  ae07a41107  Pause on a phone: the Move button blinks (2026-12-29)
+37c0a49c96  b5d3f32c24  Notes up to date (2026-12-29)
+48b5f275cd  af341cd685  Web step for phones: every sound of the list takes its change (2026-12-29)
+1524fbb3c8  b83d735773  What a phone needs goes into the Web build from inside the project (2026-12-29)
+95fe87ad83  3b1f28d9c6  Web page: on a phone the loading bar gets to the end before it goes (2026-12-29)
+67606a4d46  e0937a1576  Reviewed: phone fixes only on phones; notes and infotips up to date (2026-12-29)
+04c0144f0a  2241b6c731  Web page: on an iPhone the game sounds in silent mode too (2026-12-29)
+d7a98a1473  dc58bc76c0  Notes: what was seen in the new web build (2026-12-28)
+8b91ecbdba  94454aa685  Phone: one tap skips the logo from its first moment, and does not press the menu behind it (2026-12-28)
+50386d9601  68613a2515  Phone: the short sounds are whole on an iPhone; one tap skips the logo (2026-12-28) (2026-12-28)
+cd1a0ff2a1  b43d685280  Phone: a tap made while the game loads does not skip the logo; the notes of the first screen of one size (2026-12-28)
+164d564d89  ec1b825593  Font values that Unity calculates and saves by itself (2026-12-28)
+7c804f190e  a5562fffff  Devlog and page texts up to date, not posted (2026-12-28)
+386592b774  2aca09d197  Every button of the menus blinks, always (2026-12-28)
+b753253c4f  6bd762fa05  Another sound when a button is pressed (2026-12-28)
+598a69e157  c7cb5ea898  A pressed button is seen, and one that changes the scene blinks while its sound is heard; the pause has its sounds (2026-12-28)
+1fe14b8196  b93f0c1e8b  Phone: a lighter level (one sun with shadows, far glows stop) (2026-12-28)
+1fd2227acf  5aac4bf4f2  Notes: the phone upright and the tap text, checked (2026-12-28)
+e8284b06d5  127c38aaf3  The game on a phone: a stick or arrows, jump and pause with fingers, and a web page for phones (2026-12-28)
+e9bf98a6b5  fd7e08f956  No hover sound with a finger (2026-12-28)
+5ba3c46e9c  388b528cd0  Notes of the day: phone, loading bar and F2 panel (2026-12-28)
+bc1c21200b  4efb38538c  Web: a loading bar that only goes forward; the F2 panel no longer writes in capitals (2026-12-28)
+ac56ef256b  e33048da6f  One file, one name: files renamed so the same file has the same name everywhere (2026-12-27)
+7d46131c14  9cc69f9623  No diagnostics in the browser of a phone (2026-12-27)
+9d50d39e44  ab0c795d76  List: every picture the game draws re-scaled (2026-12-26)
+7453a1bb2e  779921a3fd  Marketing ready for the next build: YouTube text, devlog notes, page text (2026-12-26)
+30c7220e27  1c54fc24fe  Marketing: no number twice in the page pictures (2026-12-26)
+a6911ebc9d  3e363bd811  No name twice: the stored fire material has its own number (2026-12-26)
+3014706dbb  ef9de63eb5  Last full pass: walking with the stick, automatic pause, sharper pictures, a third less to download, new icon (2026-12-26)
+262018f675  30b787ad7c  Vibration, health bar and score fixed, softer campfire glow, version 3.01 (2026-12-25 and 26)
+5b851daf71  d2461a0daf  Last review: Pause Screen infotip names Restart, two comments of the F2 panel (#LAST-REVIEW1)
+1f89aacb24  57e872dad6  Space jumps and the gamepad punches again after Play or Resume with a key (#MENU-KEYHELD1)
+aa5a1ca233  faf7ce72d3  Menus with keys, gamepad and sounds, bigger pause and end screen; shared tools, fonts, F2 panel, music streams, Quit on the web, mouse pointer (#AFRO-MENUKEYS1 #AFRO-MENUSIZE1 #SFX-RELEASE1 #TOOLS-FIX24 #FONTS-EVEN1 #CHEAT-CLICK1 #AUDIO-LOAD1 #WEB-EXIT1 #CURSOR-HIDE1 #EDIT-BLACK1)
+a2159a20f8  1f2ece4e1d  itch.io: Last update December 19, 2026 on the page and its copies (#ITCH-UP9)
+4b6f5b8467  edad9b1926  itch.io: tonight's builds uploaded in place, no devlog (#ITCH-UP9)
+e679eefed2  48b325f9e1  Arcade Tall 6x11 marked "(Not Used)" (Atlas + Bitmap, same GUIDs; not used in this game); generator keeps that name (#ARCADE-TALL-NOTUSED1)
+098116fc57  4b7e0ba430  Bitmap Colored shader compiles in Unity 2019 / 2020: UIGammaToLinear (2022+ only) carried in the shader (#ARCADE-TALL-FONT2)
+f419ebe84a  d138b29d9b  Arcade Tall 6x11: original arcade bitmap font + its generator Tools/arcade_tall_font.py (#ARCADE-TALL-FONT1)
+e361b2360a  c9e227c3ed  Transform scale audit doc (2026-12-18): pixel-art objects drawn through a scaled Transform, by category, with prefab usage
+413a1d587a  9adcea059a  itch.io: 7 gameplay screenshots, no menu and no ending; files renumbered to the page order (#ITCH-SHOTS7)
+b793f6a4f3  54b0e1b28b  itch.io: the rebuilt v3.0 zips without the W.I.P. badge uploaded in place (#AFRO-WIP1, #ITCH-UP6)
+0b71acfbb1  f232be8e10  Main menu without the W.I.P. badge (#AFRO-WIP1); Screenshot 02 under itch's 3 MB; old v2.0 files deleted from itch, 2021 screenshots deleted (#ITCH-UP6)
+19229b6a22  3465b291c6  itch.io: v3.0 up (v2.0 hidden), frame 960 x 540, 16:9 screenshots (2021 ones kept as Not Used), Last update December 18, devlog 01 (#ITCH-UP5)
+41874c3a42  94fae5c3bc  UserSettings (this computer's Unity editor preferences) ignored by git, as in every other game (#GIT-USERSETTINGS1)
+7afb32dabf  4fcbdd30c0  Notes name no other game: generic wording in today's changelogs and docs (#NO-CROSS-NAMES1)
+34a72665f0  20496ee505  Web Gzip + decompression fallback and memory 32 like every game (#WEB-GZIP1, #WEB-MEM1); README Marketing section complete (#MARKETING-README1)
+89dacad123  4606510dc2  itch.io screenshots in 16:9: menu, level, two intro cards, the Good Ending (#AFRO-SHOTS1)
+2f27491166  219ebc3442  Story texts off the screen edges: Intro 01 and the three endings with 60-unit side margins, Good / Bad Ending clear of "click para cont." (#AFRO-TEXT-MARGIN1); Not Used fonts reserialized by Unity
+a0bc0f93cb  d4c191b75a  Package lock lists the 2D Sprite package the manifest already asks for (written by Unity on open)
+ee6c677c4f  87fc166eec  12 unused font assets out of Resources, about 3 MB less per build (#AFRO-FONTS1); TMP line-breaking files back (#AFRO-TMP1); audit_animators reads old controllers (#TOOLS-ANIM1)
+9c02bb9144  13fe6aa990  Mountains 07 back on: the duplicate is part of the v1.0 look (it doubles the light on the slopes; off, they came out darker) (#AFRO-PERF1)
+df540c4104  0037e30a75  Scenes in English as the other games: Main Menu, PreLoad, Level 01 (#AFRO-SCENES3); the Osaka Studios logo keeps its shape (#AFRO-LOGO1); web size 960x540, incremental GC (#AFRO-PROJECT1); Leo's decisions recorded
+2c386c8b25  13f8d108d9  Docs: Leo's call, the punches stay off as in every version so far (#AFRO-PUNCH-OFF1)
+8154c94c0d  6b1db601bb  Second review, the whole game: the punches are off in the level since v1.0, shots made safe for when they are on (trigger, Enemies Only default), itch controls corrected (#AFRO-PUNCH-OFF1); duplicate Mountains 07 off, terrain drawn instanced (#AFRO-PERF1)
+8c66b365d8  aac7fcc9a1  Review of the revision: the punches hit for the first time, a kinematic Rigidbody on the shots (#AFRO-SHOTS2); falling out of the level is a game over (#AFRO-FALL1); a cheat jump from the pause no longer freezes the game (#AFRO-CHEATS2); Play's default scene (#AFRO-SCENES2); itch page controls complete
+868648bd07  5eb7c13dfd  Revision: end screen buttons open the right scenes (#AFRO-ENDINGS1), fires and hits end the game at 0 health (#AFRO-DEATH1), punches no longer destroy the level (#AFRO-SHOTS1); F2 cheat panel and settings; diagnostics; infotips; shared tools; intro and scenes like the other games; Itch Embed web template; 16:9 picture (#SCREEN-SHAPE1); unused assets to Not Used
+f6cd25d7c8  810b809d3f  Menu icons chosen in the settings (#SOCIAL-ROW1); version 3.0 on the screen (#VERSION-LABEL1); credits and names
+5df22b9714  807c3d45da  Unity 2020.3.27f1 > 2020.3.49f1, the version with the security fix (#UNITY-2020-49)
+5c8e41b46e  9e427ef3e3  Fonts: five more in the shared set, as "(Not Used)" (#FONTS-SYNC3)
+7283b63563  37d246bf1d  Docs: README, a guide to the build tool, marketing, fonts and (Not Used)
+a09ff33cc9  d9d6079617  Project at the root of the repo; console clean (#CONSOLE-CLEAN1); shared fonts (#FONTS-SYNC2); marketing; build tool (#BUILD-ALL11)
+9b28f13cc6  8abfba91b7  v2.0
+4d76dc5d84  177df13162  Updated Unity
+ce4d161437  d49a6cd4a9  Update EditorUserSettings.asset
+fd985bebe4  47cd1d9e1b  Delete .vsconfig
+5e56d0e634  12b582dc73  Removed the v1.0
+4913164e12  4bf8fd9d77  Added HTML support
+c397c62e35  aec04d739f  Updated packages
+3e99f623d8  f0a1b4437a  1
+d837e35cec  6bb58b5213  1
+fcab7063b1  7fb8bdb2ea  1
+147c0083fb  49101ff045  1
+f8c08c3b9e  45c53be503  1
+8c853b5774  96f423527a  1
+0683791887  6a60ad6109  1
+a3350ed123  588ff18ca9  1
+ab7c89b105  6e7cad7694  Initial commit

@@ -130,3 +130,10 @@ Leo: "Todos con fecha. Mantengamos UN formato para repo y ejecutable". The copie
 - **What:** `Marketing/Itch.io Page/Itch Short Description.txt`: the short description (the line under the title on the studio profile and in itch's search), the genre, the release status, the page and the itch id, copied from Edit project. It was saved nowhere before. The same file is in the studio's folder (`Osaka Studios (All Games)/Marketing/Itch.io Pages/<game>/`).
 - **Fixed on itch.io (Edit project ▸ Short description or tagline):** "3D Adventure game based on my original character AfroPenguin." → "A 3D adventure game based on my original character AfroPenguin." (the English was wrong). Checked on the public page and on the profile after saving; the game frame is still 960 x 540.
 - **How to undo:** delete the file; paste the old line back in Edit project.
+
+## The commit history cleaned and the GitHub "About" saved (#HISTORY-CLEAN1, #GITHUB-ABOUT1, 2026-12-31)
+
+- **What (Leo, 2026-12-31):** old commit messages ended with a co-author line, so GitHub listed a second contributor on this repository. That line was taken out of every commit message (`git filter-branch --msg-filter`, branches and tags) and the history was pushed again with force. Files, authors and dates did not change; only the commit numbers did.
+- **Commit numbers:** `Docs/Commit-Hash-Map-2026-12-31.txt` has the old number, the new number and the title of all 93 commits. Notes written before today quote the old numbers: look them up there.
+- **GitHub About:** `Marketing/GitHub About.txt` keeps the text under the repository name on GitHub, which was saved nowhere before. On 2026-12-31: not changed; checked against GitHub on 2026-12-31. The studio's folder has every repository in `Osaka Studios (All Games)/Marketing/GitHub/GitHub Repos - 01.md`.
+- **How to undo:** the history before today was kept in a `git bundle` of the repository (made before the rewrite); the old commits are also kept in the local `refs/original/`.
