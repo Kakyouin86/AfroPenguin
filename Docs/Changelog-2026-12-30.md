@@ -156,3 +156,10 @@ Leo: "Todos con fecha. Mantengamos UN formato para repo y ejecutable". The copie
 - **What (Leo, 2026-12-31: "Sí, corregilos"):** itch.io answers 404 to a devlog link without the title at the end. The devlog links of these notes are complete now.
 - **The note of the last devlog** still read as a list of things to do before posting: it says it is done.
 - **How to undo:** `git revert` of this commit (text only; nothing of the game changed).
+
+## Archive copy outside the repo brought up to date (#ARCHIVE-UPDATE1, 2026-12-31)
+
+- **What (Leo, 2026-12-31: "Ultimo build, ultimo Github"):** in `Project Files & Misc/AfroPenguin`, `AfroPenguin - Project v3.01 (GitHub, 2026-12-31).zip` is this repository as it is on GitHub with this note (`git archive` of the last commit). The project zip before it went to the Recycle Bin.
+- **Build:** the Windows zip there is byte for byte the one of `Builds/`, the same that is on itch.io.
+- **Texts and pictures there:** the page text, the devlogs, the nine screenshots, the covers and the YouTube text are the ones of `Marketing/` today. What they replaced went to the Recycle Bin; what had no other copy went to a `Not Used` folder.
+- **How to undo:** restore the old files from the Recycle Bin. Nothing of the game changed.
