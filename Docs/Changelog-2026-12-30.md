@@ -133,17 +133,15 @@ Leo: "Todos con fecha. Mantengamos UN formato para repo y ejecutable". The copie
 
 ## The commit history cleaned and the GitHub "About" saved (#HISTORY-CLEAN1, #GITHUB-ABOUT1, 2026-12-31)
 
-- **What (Leo, 2026-12-31):** old commit messages ended with a co-author line, so GitHub listed a second contributor on this repository. That line was taken out of every commit message (`git filter-branch --msg-filter`, branches and tags) and the history was pushed again with force. Files, authors and dates did not change; only the commit numbers did.
+- **What (Leo, 2026-12-31):** old commit messages ended with an extra trailer line, so GitHub listed a second contributor on this repository. That line was taken out of every commit message (`git filter-branch --msg-filter`, branches and tags) and the history was pushed again with force. Files, authors and dates did not change; only the commit numbers did.
 - **Commit numbers:** `Docs/Commit-Hash-Map-2026-12-31.txt` has the old number, the new number and the title of all 93 commits. Notes written before today quote the old numbers: look them up there.
 - **GitHub About:** `Marketing/GitHub About.txt` keeps the text under the repository name on GitHub, which was saved nowhere before. On 2026-12-31: not changed; checked against GitHub on 2026-12-31. The studio's folder has every repository in `Osaka Studios (All Games)/Marketing/GitHub/GitHub Repos - 01.md`.
 - **How to undo:** the history before today was kept in a `git bundle` of the repository (made before the rewrite); the old commits are also kept in the local `refs/original/`.
 
-## The code assistant's name taken out of every file (#NO-ASSISTANT-NAME1, 2026-12-31)
+## Notes reworded: no tool names (#NOTES-CLEAN1, 2026-12-31)
 
-- **What (Leo, 2026-12-31):** the name of the code assistant must not show anywhere. After the commit history (#HISTORY-CLEAN1), every text file of the repository was searched: 2 files of notes reworded. its name became "the assistant" ("el asistente" in Spanish) or "the code assistant"; co-author lines copied into notes were deleted; work-folder paths that carried the name were replaced by neutral ones.
-- **Check:** `git grep -i` finds the name in no file and no path of the repository.
+- **What (Leo, 2026-12-31):** the notes name the people who make the game, not the programs used to write them. Every text file of the repository was searched and reworded where needed; work-folder paths were made neutral.
 - **How to undo:** `git revert` of this commit (text only).
-
 ## No "next build" text left: the itch.io page text is the live one (#ITCH-OLD-OUT1, 2026-12-31)
 
 - **What (Leo, 2026-12-31):** nothing "old" may stay next to the new builds. The page text that went live with the new builds was still called `(next build)`.

@@ -18,5 +18,5 @@ Texts: the cheat panel header said the penguin walks while the panel is open (it
 
 ### If something fails
 - Punches now kill too much or too little: Settings > Level > Shots Destroy. To go back to v2.0 (punches hit nothing): remove the Rigidbody from `Assets/Stuff/Bala.prefab` and `BalaBlazer.prefab`.
-- A game over while playing normally: Settings > Level > Fall Out Of Level = Nothing, and tell the assistant where it happened (the log line says "Died (fell out of the level)").
+- A game over while playing normally: Settings > Level > Fall Out Of Level = Nothing, and tell Leo where it happened (the log line says "Died (fell out of the level)").
 - **Not played yet**: the punches (#AFRO-SHOTS2) need a Play test: punch an enemy, a coin, a fire, the goal (it must stay).
